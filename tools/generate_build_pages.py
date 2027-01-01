@@ -192,6 +192,7 @@ h3 { margin: 0 0 8px; font-size: 1rem; }
 .panel {
   background: linear-gradient(180deg, var(--panel), #141a21);
   border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+  overflow-x: auto;
 }
 .stat-card { min-height: 108px; display: flex; flex-direction: column; justify-content: space-between; }
 .stat-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
@@ -484,19 +485,8 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
   .inventory-details { position: static; min-height: 0; }
 }
 @media (max-width: 760px) {
-  .equip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-    grid-template-areas:
-      "weapon1 weapon2"
-      "helmet amulet"
-      "body body"
-      "gloves boots"
-      "ring1 ring2"
-      "belt belt";
-  }
-  .slot-tooltip { display: none; }
   .skill-order-grid { grid-template-columns: 1fr; }
+  .rolls-table { min-width: 560px; }
 }
 
 .footer { margin-top: 24px; color: var(--muted); font-size: .78rem; }
@@ -530,7 +520,6 @@ def render_tree_overview_svg(meta: dict[str, object]) -> str:
     title = str(meta.get("title", "PoE2 Build"))
     ascendancy = meta.get("ascendancy", []) if isinstance(meta.get("ascendancy"), list) else []
     notables = [str(x) for x in meta.get("key_notables", [])] if isinstance(meta.get("key_notables"), list) else []
-    next_asc = str(meta.get("next_ascendancy", "")).split(" (")[0]
     left = notables[:5]
     mid = notables[5:8]
     right = notables[8:]
@@ -569,18 +558,20 @@ def render_tree_overview_svg(meta: dict[str, object]) -> str:
 <text x="60" y="190" class="head">Ascendancy (4 points)</text>
 {lines_text(asc_lines, 60, 218, 26)}
 <text x="60" y="290" class="muted">Next 4 points (third trial):</text>
-<text x="60" y="312" class="muted">{esc(next_asc)}</text>
-<text x="60" y="346" class="muted">Core: Lethal Venom + Reaper's Touch</text>
+<text x="60" y="312" class="muted">#25344 -&gt; #11312 Into the Shadows</text>
+<text x="60" y="330" class="muted">#40007 Stealth MS -&gt; #63282 Dark Fortune</text>
+<text x="60" y="360" class="muted">Core: Lethal Venom + Reaper's Touch</text>
 
 <rect class="panel" x="410" y="160" width="360" height="230" rx="12"/>
 <text x="430" y="190" class="head">Poison scaling cluster</text>
 {lines_text(left, 430, 218, 25)}
-<text x="430" y="356" class="muted">Dual-wield daggers + Plaguefinger poison magnitude</text>
+<text x="430" y="356" class="muted">Daggers + Plaguefinger = all-hit poison scaling</text>
 
 <rect class="panel" x="800" y="160" width="360" height="230" rx="12"/>
 <text x="820" y="190" class="head">Crit, ambush and utility</text>
 {lines_text(mid + right, 820, 218, 25)}
-<text x="820" y="356" class="muted">Viper Strike - Deadly Poison II - Swift Affliction II - Escalating Poison</text>
+<text x="820" y="344" class="muted">Viper Strike + Deadly Poison II</text>
+<text x="820" y="362" class="muted">Swift Affliction II + Escalating Poison</text>
 
 <rect class="panel" x="40" y="420" width="1120" height="66" rx="12"/>
 <text x="60" y="447" class="head">Gameplay loop</text>
@@ -681,7 +672,6 @@ def render_allocated_skills(meta: dict[str, object]) -> str:
     if not isinstance(groups, list) or not groups:
         return ""
     cards = []
-    total_gems = 0
     active_count = 0
     support_count = 0
     for group in groups:
@@ -690,7 +680,6 @@ def render_allocated_skills(meta: dict[str, object]) -> str:
         gems = group.get("gems", []) if isinstance(group.get("gems"), list) else []
         if not gems:
             continue
-        total_gems += len(gems)
         active = next(
             (g for g in gems if isinstance(g, dict) and str(g.get("kind", "")).lower() == "active"),
             gems[0],
@@ -738,7 +727,8 @@ def render_allocated_skills(meta: dict[str, object]) -> str:
         '<section class="panel section">'
         '<h2>Allocated skills and gems</h2>'
         f'<p class="muted" style="margin-top:0;font-size:.84rem">Everything currently allocated in the saved level-50 build: '
-        f'{active_count} active skills ({active_count - 1} slotted skill gems + weapon default {esc(meta.get("weapon_default_skill", "attack"))}) '
+        f'{active_count} active skills ({int(meta.get("skill_slot_count", max(0, active_count - 1)))} slotted skill gems + '
+        f'{active_count - int(meta.get("skill_slot_count", max(0, active_count - 1)))} item/weapon-granted skills) '
         f'+ {support_count} support gems across {len(cards)} groups.</p>'
         f'<div class="allocated-grid">{"".join(cards)}</div>'
         '</section>'
