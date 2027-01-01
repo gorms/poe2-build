@@ -682,6 +682,8 @@ def render_allocated_skills(meta: dict[str, object]) -> str:
         return ""
     cards = []
     total_gems = 0
+    active_count = 0
+    support_count = 0
     for group in groups:
         if not isinstance(group, dict):
             continue
@@ -701,6 +703,8 @@ def render_allocated_skills(meta: dict[str, object]) -> str:
             g for g in gems
             if isinstance(g, dict) and str(g.get("kind", "")).lower() == "support"
         ]
+        active_count += 1
+        support_count += len(supports)
         support_html = []
         for gem in supports:
             gem_name = str(gem.get("name", "Support"))
@@ -734,7 +738,8 @@ def render_allocated_skills(meta: dict[str, object]) -> str:
         '<section class="panel section">'
         '<h2>Allocated skills and gems</h2>'
         f'<p class="muted" style="margin-top:0;font-size:.84rem">Everything currently allocated in the saved level-50 build: '
-        f'{total_gems} gems across {len(cards)} skill group(s).</p>'
+        f'{active_count} active skills ({active_count - 1} slotted skill gems + weapon default {esc(meta.get("weapon_default_skill", "attack"))}) '
+        f'+ {support_count} support gems across {len(cards)} groups.</p>'
         f'<div class="allocated-grid">{"".join(cards)}</div>'
         '</section>'
     )
