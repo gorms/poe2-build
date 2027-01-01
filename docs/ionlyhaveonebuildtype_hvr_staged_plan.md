@@ -140,6 +140,27 @@ Researched against 1.0 patch notes and build guides:
 
 ---
 
+## Unique costs and leveling windows (live snapshot)
+
+**Price snapshot:** checked live on **2027-01-01 13:29 UTC** via `poe2brain econ price` (poe2scout, TTL 120s, `stale=false`, data age 15–23s) and `pob2 trade search` (international realm, Conquerors of Wraeclast, guest securable listings). Reference rates at that time: **1 Divine = 336 Exalted**, **1 Chaos = 17.66 Exalted**, **1 Regal ≈ 1.1 Exalted**. Prices move constantly; treat these as expected-cost bands, not fixed quotes.
+
+| Unique | Req. level | Best leveling / use window | Expected cost (live) | Buy note |
+|---|---:|---|---|---|
+| **Rampart Raptor** | 5 | **Lv 5–65** — campaign through early maps; keep until a rare crossbow clearly beats it | **~1–3 Ex** (cheapest 1 Regal ≈ 1.1 Ex) | Buy at Lv 5; high attack-speed roll is nice but not required |
+| **Ryslatha's Coil** | 31 | **Lv 31–65** leveling belt; later optional boss-swap belt | **~10–25 Ex** (cheapest 10 Ex; poe2scout avg ~22 Ex) | Optional at Lv 31; replace with Belmund at 65 unless you want boss max-hit Riven snapshots |
+| **Myris Uxor** | 57 | **Lv 57–70** only if pivoting Witchhunter; otherwise skip or use as cheap filler | **~2–5 Ex** (cheapest 2 Ex) | Part of the Witchhunter culling package; not a Tactician priority |
+| **Cradle of Blood** | 60 | **Lv 60+** if using; not needed before maps | **~0.8–1.2 Div** (260–400 Ex; cheapest 15 Chaos ≈ 262 Ex) | Optional utility flask; low priority |
+| **Belmund's Bandolier** | 65 | **Lv 65+** — early maps through endgame | **~1–5 Ex** (cheapest 1 Ex; better rolls 2+ Ex) | Equip immediately at Lv 65; huge reload/ammo comfort |
+| **Sine Aequo** | 65 | **Lv 65+ endgame** — top Tactician pin unique | **~0.45–0.6 Div** (150–200 Ex; cheapest 9 Chaos ≈ 157 Ex; poe2scout avg ~166 Ex) | Top Tactician purchase at Lv 65 |
+| **Morior Invictus** | 65 | **Lv 65+ endgame** — defensive body armour | **~1.8–3 Div** for random socket mods; **~3–4+ Div** for life/all-res per socket; poe2scout avg ~5 Div | Buy after Sine Aequo; socket modifiers matter more than the base roll |
+| **Heart of the Well** | none | **Lv 65+ Witchhunter only** — not a leveling item | **~70–90 Ex** for a culling-threshold roll (cheapest 4 Chaos ≈ 70 Ex); generic 5 Chaos ≈ 87 Ex | Buy the specific desecrated roll; skip unless committed to Witchhunter |
+| **Horror's Flight** | 65 | **Lv 65+ Witchhunter endgame** | **~18–35 Ex** (cheapest 1 Chaos ≈ 17.5 Ex; poe2scout avg ~26 Ex) | Only with the Witchhunter culling pivot |
+| **Mageblood** | 55 | **Lv 85+ / endgame luxury only** — do not use while leveling | **~560–670 Div** (cheapest ~567 Div; poe2scout avg ~663 Div) | Skip until every other item and resistance/life fix is done |
+
+**Practical leveling budget:** before Lv 65, spend only on **Rampart Raptor** (~1–3 Ex), optionally **Ryslatha's Coil** (~10–25 Ex) at Lv 31, and rare resistance/life gear plus Lv 38/55 crossbow upgrades. The real unique spike is **Lv 65**: Tactician buys **Belmund's Bandolier** + **Sine Aequo** + **Morior Invictus** first (~2–4 Div total depending on Morior rolls); Witchhunter adds **Myris Uxor** at 57 and **Heart of the Well** + **Horror's Flight** at 65.
+
+---
+
 ## Unique item gallery and effects
 
 Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. Effects are from 1.0 local PoE2 data and current unique pages; check in-game tooltips for exact rolls.
@@ -148,7 +169,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/rampart_raptor.webp" width="96" alt="Rampart Raptor">
 
-**Tense Crossbow · Lv 5 · 2H Crossbow**
+**Tense Crossbow · Lv 5 · 2H Crossbow**  
+**Use window:** Lv 5–65 (campaign through early maps; keep if the free-ammo loop beats a marginal rare). **Expected cost:** ~1–3 Ex (cheapest 1 Regal ≈ 1.1 Ex).
 
 - `(20–30)% increased Bolt Speed`
 - `(40–60)% increased Physical Damage`
@@ -161,7 +183,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/belmunds_bandolier.webp" width="96" alt="Belmund's Bandolier">
 
-**Loaded Belt · Lv 65**
+**Loaded Belt · Lv 65**  
+**Use window:** Lv 65+ (early maps through endgame). **Expected cost:** ~1–5 Ex (cheapest 1 Ex; better rolls 2+ Ex).
 
 - Implicit: `Grenade Skills have +1 Cooldown Use` — nice for Flash Grenade
 - Implicit: `Ammunition Skills load (100–150)% increased number of Bolts`
@@ -175,7 +198,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/sine_aequo.webp" width="96" alt="Sine Aequo">
 
-**Grand Manchettes · Lv 65**
+**Grand Manchettes · Lv 65**  
+**Use window:** Lv 65+ endgame Tactician pin unique. **Expected cost:** ~0.45–0.6 Div (150–200 Ex; cheapest 9 Chaos ≈ 157 Ex).
 
 - `(10–15)% increased Skill Speed`
 - `(150–200)% increased Armour, Evasion and Energy Shield`
@@ -187,7 +211,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/morior_invictus.webp" width="96" alt="Morior Invictus">
 
-**Grand Regalia · Lv 65**
+**Grand Regalia · Lv 65**  
+**Use window:** Lv 65+ endgame defensive body armour. **Expected cost:** ~1.8–3 Div for random socket mods, ~3–4+ Div for life/all-res per socket; poe2scout avg ~5 Div.
 
 - `(300–400)% increased Armour, Evasion and Energy Shield`
 - Socket-scaled modifiers; useful examples:
@@ -201,7 +226,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/rysla_ryslathas_coil.webp" width="96" alt="Ryslatha's Coil">
 
-**Ornate Belt · Lv 31**
+**Ornate Belt · Lv 31**  
+**Use window:** Lv 31–65 while leveling; later optional boss-swap belt. **Expected cost:** ~10–25 Ex (cheapest 10 Ex; poe2scout avg ~22 Ex).
 
 - `+(80–100) to maximum Life`
 - `(30–50)% increased Flask Life Recovery rate`
@@ -213,7 +239,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/cradle_of_blood.webp" width="96" alt="Cradle of Blood">
 
-**Anemic Flask · Lv 60**
+**Anemic Flask · Lv 60**  
+**Use window:** Lv 60+ if using; not needed before maps. **Expected cost:** ~0.8–1.2 Div (260–400 Ex; cheapest 15 Chaos ≈ 262 Ex).
 
 - `No Mana Recovery`
 - Gains charges when you use a skill per 1% of maximum Life in that skill’s upfront cost
@@ -227,7 +254,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/myris_uxor.webp" width="96" alt="Myris Uxor">
 
-**Covert Hood · Lv 57**
+**Covert Hood · Lv 57**  
+**Use window:** Lv 57–70 only if pivoting Witchhunter; otherwise skip or use as cheap filler. **Expected cost:** ~2–5 Ex (cheapest 2 Ex).
 
 - `(40–60)% increased Evasion Rating`
 - `+(100–150) to Accuracy Rating`
@@ -239,7 +267,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/heart_of_the_well.webp" width="96" alt="Heart of the Well">
 
-**Unique Diamond Jewel**
+**Unique Diamond Jewel**  
+**Use window:** Lv 65+ Witchhunter only; not a leveling item. **Expected cost:** ~70–90 Ex for a culling-threshold roll (cheapest 4 Chaos ≈ 70 Ex); generic 5 Chaos ≈ 87 Ex.
 
 - Rolls a **desecrated** modifier; relevant high-value rolls include:
   - **`(15–25)% increased Culling Strike Threshold`** — pairs with Witchhunter culling and Myris Uxor
@@ -252,7 +281,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/horrors_flight.webp" width="96" alt="Horror's Flight">
 
-**Engraved Bracers · Lv 65**
+**Engraved Bracers · Lv 65**  
+**Use window:** Lv 65+ Witchhunter endgame only. **Expected cost:** ~18–35 Ex (cheapest 1 Chaos ≈ 17.5 Ex; poe2scout avg ~26 Ex).
 
 - Implicit: Grants Skill **Crushing Fear** (Lv 1–20)
 - `(200–300)% increased Evasion Rating`
@@ -267,7 +297,8 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 <img src="assets/hvr-uniques/mageblood.webp" width="96" alt="Mageblood">
 
-**Utility Belt · Lv 55**
+**Utility Belt · Lv 55**  
+**Use window:** Lv 85+ / endgame luxury only; not a leveling item. **Expected cost:** ~560–670 Div (cheapest ~567 Div; poe2scout avg ~663 Div).
 
 - `20% of Flask Recovery applied Instantly`
 - `All Mage's Legacies have (25–50)% increased effect per duplicate Mage's Legacy you have`
@@ -277,20 +308,20 @@ Images are local copies under `docs/assets/hvr-uniques/` for GitHub rendering. E
 
 ## Suggested buy order and budget tiers
 
-| Priority | Item | Stage | Why |
-|---|---|---|---|
-| 1 | **Rampart Raptor** | Lv 5 / Act 1 | Cheap unique that enables free ammo after reload and makes the HVR/Frag loop functional early |
-| 2 | Rare crossbows (Lv 38/55 bases) | Acts 4–6 | Flat physical damage + attack speed + reload; don’t overpay before Lv 65 |
-| 3 | **Ryslatha's Coil** | Lv 31 | Optional high-variance physical belt for max-hit Riven snapshots |
-| 4 | **Cradle of Blood** | Lv 60 | Optional utility flask; low priority |
-| 5 | **Belmund's Bandolier** | Lv 65 | Reload speed + extra bolts + free-ammo proc + Flash Grenade cooldown use |
-| 6 | **Sine Aequo** | Lv 65 | Tactician pin/immobilise payoff — top priority if staying Tactician |
-| 7 | **Morior Invictus** | Lv 65 | Socket-scaled life/res/attribute/spirit defensive armour |
-| 8 | High-phys rare crossbow | Lv 65+ | 650 → 750 → 850+ pDPS targets |
-| 9 | **Myris Uxor** + **Heart of the Well** + **Horror's Flight** | Lv 57–65 | Only if pivoting Witchhunter; culling/Riven boss package |
-| 10 | **Mageblood** | Lv 55 | Luxury min-max only |
+| Priority | Item | Level / use window | Expected cost | Why |
+|---|---|---|---|---|
+| 1 | **Rampart Raptor** | Lv 5–65 | **~1–3 Ex** | Cheap unique that enables free ammo after reload and makes the HVR/Frag loop functional early |
+| 2 | Rare crossbows (Lv 38/55 bases) | Acts 4–6 | Budget rares, avoid overpaying before 65 | Flat physical damage + attack speed + reload |
+| 3 | **Ryslatha's Coil** | Lv 31–65 | **~10–25 Ex** | Optional high-variance physical belt for max-hit Riven snapshots |
+| 4 | **Cradle of Blood** | Lv 60+ | **~0.8–1.2 Div** | Optional utility flask; low priority |
+| 5 | **Belmund's Bandolier** | Lv 65+ | **~1–5 Ex** | Reload speed + extra bolts + free-ammo proc + Flash Grenade cooldown use |
+| 6 | **Sine Aequo** | Lv 65+ | **~0.45–0.6 Div** | Tactician pin/immobilise payoff — top priority if staying Tactician |
+| 7 | **Morior Invictus** | Lv 65+ | **~1.8–3 Div** basic; **~3–4+ Div** for life/all-res; avg ~5 Div | Socket-scaled life/res/attribute/spirit defensive armour |
+| 8 | High-phys rare crossbow | Lv 65+ | Market-dependent | 650 → 750 → 850+ pDPS targets |
+| 9 | **Myris Uxor** + **Heart of the Well** + **Horror's Flight** | Lv 57–65, Witchhunter only | **~2–5 Ex** + **~70–90 Ex** + **~18–35 Ex** | Only if pivoting Witchhunter; culling/Riven boss package |
+| 10 | **Mageblood** | Lv 55 req, use Lv 85+ endgame only | **~560–670 Div** | Luxury min-max only; not a leveling item |
 
-**Budget note:** Market prices move constantly; this plan intentionally avoids fixed price quotes. Check live trade before buying, especially for unique rolls (Rampart Raptor attack speed roll, Morior socket mods, Heart of the Well desecrated mod, and high-phys rare crossbows).
+**Budget note:** Snapshot above is live as of **2027-01-01 13:29 UTC** (1 Div = 336 Ex, 1 Chaos = 17.66 Ex). Market prices move constantly; re-check live trade before buying, especially for unique rolls (Rampart Raptor attack speed, Morior socket mods, Heart of the Well desecrated mod, and high-phys rare crossbows). The cheapest listing on a unique is often a low-roll or unwanted-mod copy; the expected-cost bands above call out where useful rolls (Morior life/all-res, Heart culling threshold) cost more.
 
 ---
 
