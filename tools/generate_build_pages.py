@@ -439,6 +439,24 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
 .details-stats li strong { color: #fff2cc; }
 .rolls-table td:first-child { white-space: nowrap; color: var(--muted); }
 .rolls-table .roll-val { color: #f0d48a; }
+.allocated-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.allocated-group { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.allocated-head { display: flex; gap: 12px; align-items: flex-start; }
+.allocated-active-icon { width: 64px; height: 64px; border: 2px solid #6b5522; border-radius: 8px; padding: 3px; background: radial-gradient(circle at 50% 40%, #2a2110, #100d08 75%); flex: 0 0 auto; }
+.allocated-active-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 5px; }
+.allocated-title { font-size: 1.05rem; font-weight: 750; color: #f1e6ce; }
+.allocated-sublabel { font-size: .78rem; margin-top: 2px; }
+.allocated-role { color: #cfd8e3; font-size: .8rem; margin-top: 6px; }
+.allocated-supports { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #26303a; }
+.allocated-support { display: flex; gap: 9px; align-items: center; }
+.allocated-support-icon { width: 34px; height: 34px; border: 1px solid #285a40; border-radius: 6px; padding: 2px; background: #10251a; flex: 0 0 auto; }
+.allocated-support-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.allocated-support-name { font-size: .84rem; color: #f1e6ce; font-weight: 650; }
+.rotation-icon { width: 44px; height: 44px; border: 2px solid #6b5522; border-radius: 7px; padding: 2px; background: radial-gradient(circle at 50% 40%, #2a2110, #100d08 75%); flex: 0 0 auto; }
+.rotation-icon-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.gem-icon-img { width: 22px; height: 22px; flex: 0 0 auto; object-fit: contain; border-radius: 4px; border: 1px solid #3d5a4a; padding: 1px; background: #0c1410; }
+.gem-pill.active .gem-icon-img { border-color: #6b5522; background: #1b1508; }
+@media (max-width: 760px) { .allocated-grid { grid-template-columns: 1fr; } }
 /* Maxroll-style skill order */
 .skill-order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .skill-plan { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
@@ -650,6 +668,78 @@ def gem_icon_svg(kind: str) -> str:
     )
 
 
+def skill_icon_html(meta: dict[str, object], name: str, kind: str, css_class: str) -> str:
+    icons = meta.get("skill_icons", {}) if isinstance(meta.get("skill_icons"), dict) else {}
+    href = str(icons.get(name, "")) if isinstance(icons, dict) else ""
+    if href:
+        return f'<img class="{esc(css_class)}" src="{esc(href)}" alt="{esc(name)} icon" loading="lazy">'
+    return gem_icon_svg(kind)
+
+
+def render_allocated_skills(meta: dict[str, object]) -> str:
+    groups = meta.get("allocated_groups")
+    if not isinstance(groups, list) or not groups:
+        return ""
+    cards = []
+    total_gems = 0
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        gems = group.get("gems", []) if isinstance(group.get("gems"), list) else []
+        if not gems:
+            continue
+        total_gems += len(gems)
+        active = next(
+            (g for g in gems if isinstance(g, dict) and str(g.get("kind", "")).lower() == "active"),
+            gems[0],
+        )
+        if not isinstance(active, dict):
+            continue
+        active_name = str(active.get("name", "Active Skill"))
+        active_icon = skill_icon_html(meta, active_name, "Active", "allocated-active-img")
+        supports = [
+            g for g in gems
+            if isinstance(g, dict) and str(g.get("kind", "")).lower() == "support"
+        ]
+        support_html = []
+        for gem in supports:
+            gem_name = str(gem.get("name", "Support"))
+            gem_icon = skill_icon_html(meta, gem_name, "Support", "allocated-support-img")
+            support_html.append(
+                '<div class="allocated-support">'
+                f'<span class="allocated-support-icon">{gem_icon}</span>'
+                '<div>'
+                f'<div class="allocated-support-name">{esc(gem_name)} '
+                f'<span class="muted">Lv {esc(gem.get("level", "?"))} · Q{esc(gem.get("quality", "0"))} · Support</span></div>'
+                f'<div class="allocated-role">{esc(gem.get("role", ""))}</div>'
+                '</div></div>'
+            )
+        supports_block = "".join(support_html) if support_html else '<div class="muted">No support gems allocated.</div>'
+        cards.append(
+            '<article class="allocated-group">'
+            '<div class="allocated-head">'
+            f'<div class="allocated-active-icon">{active_icon}</div>'
+            '<div>'
+            f'<div class="allocated-title">{esc(active_name)}</div>'
+            f'<div class="muted allocated-sublabel">{esc(group.get("label", "Allocated group"))} · '
+            f'Lv {esc(active.get("level", "?"))} · Q{esc(active.get("quality", "0"))}</div>'
+            f'<div class="allocated-role">{esc(group.get("role", ""))}</div>'
+            '</div></div>'
+            f'<div class="allocated-supports">{supports_block}</div>'
+            '</article>'
+        )
+    if not cards:
+        return ""
+    return (
+        '<section class="panel section">'
+        '<h2>Allocated skills and gems</h2>'
+        f'<p class="muted" style="margin-top:0;font-size:.84rem">Everything currently allocated in the saved level-50 build: '
+        f'{total_gems} gems across {len(cards)} skill group(s).</p>'
+        f'<div class="allocated-grid">{"".join(cards)}</div>'
+        '</section>'
+    )
+
+
 def render_skill_order(meta: dict[str, object]) -> str:
     order = meta.get("skill_order")
     if not isinstance(order, dict) or not order:
@@ -673,14 +763,18 @@ def render_skill_order(meta: dict[str, object]) -> str:
                 kind_class = "active" if kind.lower() == "active" else "support"
                 gem_pills.append(
                     f'<span class="gem-pill {kind_class}" title="{esc(gem.get("note", ""))}">'
-                    f'{gem_icon_svg(kind)}<span>{esc(gem.get("name", "?"))}</span></span>'
+                    f'{skill_icon_html(meta, str(gem.get("name", "?")), kind, "gem-icon-img")}'
+                    f'<span>{esc(gem.get("name", "?"))}</span></span>'
                 )
+            active_name = str(step.get("skill", "Skill"))
+            step_icon = skill_icon_html(meta, active_name, "Active", "rotation-icon-img")
             step_html.append(
                 '<div class="rotation-step">'
                 f'<div class="rotation-num">{esc(step.get("order", ""))}</div>'
+                f'<div class="rotation-icon">{step_icon}</div>'
                 '<div class="rotation-body">'
                 '<div class="rotation-head">'
-                f'<strong>{esc(step.get("skill", "Skill"))}</strong>'
+                f'<strong>{esc(active_name)}</strong>'
                 f'<span class="muted">Lv {esc(step.get("gem_level", "?"))} · {esc(step.get("role", ""))}</span>'
                 '</div>'
                 f'<div class="gem-row">{"".join(gem_pills)}</div>'
@@ -709,7 +803,7 @@ def render_skill_order(meta: dict[str, object]) -> str:
     return (
         '<section class="panel section">'
         '<h2>Skill order - clear and single target</h2>'
-        '<p class="muted" style="margin-top:0;font-size:.84rem">Gem icons and links match the saved level-50 snapshot. Hover a gem pill for its role.</p>'
+        '<p class="muted" style="margin-top:0;font-size:.84rem">Maxroll-style rotation order with skill and support icons. The allocated gem list is in the separate section above; hover a gem pill for its role.</p>'
         '<div class="skill-order-grid">'
         f'{render_plan("clear")}{render_plan("single_target")}'
         '</div>'
@@ -1116,6 +1210,7 @@ def render_sheet(
         if isinstance(warnings, list) and warnings
         else '<li class="muted">No simulator attribute/requirement warnings.</li>'
     )
+    allocated_skills_html = render_allocated_skills(meta)
     skill_order_html = render_skill_order(meta)
     if not skill_order_html:
         skill_order_html = (
@@ -1193,6 +1288,7 @@ def render_sheet(
   </section>
 </div>
 
+{allocated_skills_html}
 {skill_order_html}
 
 <div class="grid grid-2 section">
