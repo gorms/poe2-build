@@ -245,6 +245,179 @@ ul.clean li { margin: 4px 0; }
 .callout.good { border-left-color: var(--green); background: #10251a; }
 code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; padding: 1px 5px; font-size: .86em; }
 .tree-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #0b1017; }
+/* Inventory-screen style gear panel */
+.inventory-wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr); gap: 16px; align-items: start; }
+.inventory-panel {
+  background: linear-gradient(180deg, #1b1712, #0f0c09);
+  border: 1px solid #574833;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #2a231a, var(--shadow);
+  position: relative;
+}
+.inventory-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.inventory-title { color: #ead9b8; font-size: 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.inventory-sub { color: #a99b84; font-size: .76rem; }
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(92px, auto));
+  grid-template-areas:
+    "weapon1 helmet helmet amulet weapon2"
+    "weapon1 body body belt weapon2"
+    "gloves body body belt boots"
+    "gloves ring1 ring2 . boots";
+  gap: 10px;
+}
+.slot-area-weapon1 { grid-area: weapon1; }
+.slot-area-weapon2 { grid-area: weapon2; }
+.slot-area-helmet { grid-area: helmet; }
+.slot-area-amulet { grid-area: amulet; }
+.slot-area-body { grid-area: body; }
+.slot-area-belt { grid-area: belt; }
+.slot-area-gloves { grid-area: gloves; }
+.slot-area-boots { grid-area: boots; }
+.slot-area-ring1 { grid-area: ring1; }
+.slot-area-ring2 { grid-area: ring2; }
+.inv-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 92px;
+  padding: 8px 6px;
+  border: 2px solid #3c3429;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 32%, #2b2720, #12100d 72%);
+  color: var(--text);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.inv-slot:hover, .inv-slot:focus-visible, .inv-slot.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(214,179,106,.18), 0 0 22px rgba(214,179,106,.15);
+  transform: translateY(-1px);
+  outline: none;
+}
+.inv-slot.rarity-unique { border-color: #7a4a1c; background: radial-gradient(circle at 50% 32%, #352414, #110c07 72%); }
+.inv-slot.rarity-rare { border-color: #6f5c1f; background: radial-gradient(circle at 50% 32%, #2f2a18, #110f09 72%); }
+.inv-slot.rarity-magic { border-color: #365d95; background: radial-gradient(circle at 50% 32%, #18253a, #0b1018 72%); }
+.slot-label { font-size: .6rem; text-transform: uppercase; letter-spacing: .08em; color: #a99b84; line-height: 1.1; }
+.inv-item-name { font-size: .72rem; font-weight: 750; line-height: 1.15; color: #f1e6ce; max-width: 100%; }
+.inv-slot.rarity-unique .inv-item-name { color: #ffbd7a; }
+.inv-slot.rarity-rare .inv-item-name { color: #f5e27a; }
+.inv-cost { font-size: .66rem; color: var(--accent); }
+.item-art-wrap {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: radial-gradient(circle, rgba(255,255,255,.07), transparent 68%);
+  color: #e6cf72;
+  flex: 0 0 auto;
+}
+.inv-slot.rarity-unique .item-art-wrap { color: #f0a35a; }
+.inv-slot.rarity-rare .item-art-wrap { color: #e6cf72; }
+.inv-slot.slot-large .item-art-wrap { width: 78px; height: 78px; }
+.inv-slot.slot-large .inv-item-name { font-size: .78rem; }
+.item-svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.55)); }
+.slot-tooltip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: 310px;
+  max-width: min(310px, 82vw);
+  background: #0b0e13;
+  border: 1px solid #5f513a;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.65);
+  z-index: 90;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease;
+}
+.inv-slot:hover .slot-tooltip, .inv-slot:focus-visible .slot-tooltip { visibility: visible; opacity: 1; }
+.tt-name { font-weight: 750; font-size: .9rem; color: #f1e6ce; }
+.tt-base { color: var(--muted); font-size: .74rem; margin-top: 2px; }
+.tt-mods { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: .78rem; color: #cfd8e3; }
+.tt-mods li.implicit { color: #9ecbff; }
+.tt-cost { margin-top: 8px; color: var(--accent); font-size: .76rem; font-weight: 700; }
+.inventory-details {
+  position: sticky;
+  top: 16px;
+  min-height: 360px;
+  background: linear-gradient(180deg, #17130f, #0d0b08);
+  border: 1px solid #574833;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #29221a, var(--shadow);
+}
+.details-hint { color: #a99b84; font-size: .82rem; line-height: 1.5; }
+.details-head { display: flex; gap: 12px; align-items: center; }
+.details-icon { width: 76px; height: 76px; border: 2px solid #5c4d36; border-radius: 12px; background: radial-gradient(circle at 50% 32%, #2b2720, #100d09 72%); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.details-icon .item-art-wrap { width: 62px; height: 62px; background: transparent; }
+.details-title { font-size: 1.1rem; font-weight: 750; color: #f1e6ce; }
+.details-title.unique { color: #ffbd7a; }
+.details-title.rare { color: #f5e27a; }
+.details-base { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.details-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.details-mods { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 5px; font-size: .84rem; color: #d7e0ea; }
+.details-mods li { padding-left: 10px; border-left: 2px solid #2e3946; }
+.details-mods li.implicit { color: #9ecbff; border-left-color: #2c4a6b; }
+.details-note { margin-top: 10px; color: #a99b84; font-size: .76rem; line-height: 1.45; }
+.details-source { margin-top: 10px; color: var(--muted); font-size: .76rem; }
+/* Maxroll-style skill order */
+.skill-order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.skill-plan { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.skill-plan-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 6px; }
+.skill-plan h3 { margin: 0; font-size: 1.05rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.skill-summary { color: var(--muted); font-size: .82rem; margin: 0 0 8px; }
+.rotation-step { display: flex; gap: 10px; padding: 11px; border: 1px solid #2c3540; border-radius: 10px; background: #10161f; margin-top: 10px; }
+.rotation-num { width: 28px; height: 28px; border-radius: 50%; background: #2a2110; border: 1px solid #6b5522; color: #f0d48a; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto; }
+.rotation-body { min-width: 0; flex: 1; }
+.rotation-head { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; }
+.rotation-head strong { color: #f1e6ce; }
+.rotation-head .muted { font-size: .76rem; }
+.gem-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.gem-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2c4a6b; border-radius: 999px; padding: 3px 9px 3px 5px; background: #101b27; font-size: .76rem; color: #d7e6f4; }
+.gem-pill.active { border-color: #6b5522; background: #2a2110; color: #f0d48a; }
+.gem-pill.support { border-color: #285a40; background: #10251a; color: #c6f0d4; }
+.gem-icon { width: 20px; height: 20px; flex: 0 0 auto; }
+.gem-note { color: var(--muted); font-size: .73rem; margin-top: 5px; }
+.rotation-text { color: #cfd8e3; font-size: .8rem; margin-top: 7px; }
+.plan-notes { margin-top: 12px; padding-top: 10px; border-top: 1px solid #26303a; }
+.plan-notes ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .79rem; }
+.plan-notes li { margin: 4px 0; }
+@media (max-width: 1000px) {
+  .inventory-wrap { grid-template-columns: 1fr; }
+  .inventory-details { position: static; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .equip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "weapon1 weapon2"
+      "helmet amulet"
+      "body body"
+      "gloves boots"
+      "ring1 ring2"
+      "belt belt";
+  }
+  .slot-tooltip { display: none; }
+  .skill-order-grid { grid-template-columns: 1fr; }
+}
+
 .footer { margin-top: 24px; color: var(--muted); font-size: .78rem; }
 @media (max-width: 900px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -335,6 +508,152 @@ def render_tree_overview_svg(meta: dict[str, object]) -> str:
     return svg
 
 
+def item_icon_svg(slot: str) -> str:
+    """Return a small stylized inline SVG item illustration for a slot."""
+    slot_l = slot.lower()
+    if "weapon" in slot_l:
+        flip = " scale(-1,1) translate(-64,0)" if "2" in slot_l else ""
+        art = (
+            f'<g transform="rotate(-24 32 32){flip}">'
+            '<path d="M30 4 L36 15 L34 39 L30 47 L26 39 L24 15 Z" fill="currentColor"/>'
+            '<path d="M27 15 L31 7 L30 39 L27 43 Z" fill="#fff" opacity=".24"/>'
+            '<rect x="17" y="45" width="30" height="5" rx="2" fill="currentColor" opacity=".92"/>'
+            '<rect x="29" y="50" width="6" height="10" rx="2" fill="currentColor" opacity=".72"/>'
+            '<circle cx="32" cy="61" r="2.4" fill="currentColor"/>'
+            '</g>'
+        )
+    elif "helmet" in slot_l:
+        art = (
+            '<path d="M12 32 Q14 12 32 10 Q50 12 52 32 L48 48 Q40 56 32 56 Q24 56 16 48 Z" fill="currentColor" opacity=".88"/>'
+            '<path d="M18 30 L28 33 L27 39 L19 37 Z" fill="#0b0e13" opacity=".82"/>'
+            '<path d="M36 33 L46 30 L45 37 L37 39 Z" fill="#0b0e13" opacity=".82"/>'
+            '<path d="M32 10 L38 24 L32 46 L26 24 Z" fill="#fff" opacity=".18"/>'
+        )
+    elif "body" in slot_l:
+        art = (
+            '<path d="M18 12 L28 8 L36 8 L46 12 L54 26 L47 34 L45 58 L19 58 L17 34 L10 26 Z" fill="currentColor" opacity=".84"/>'
+            '<path d="M28 8 L32 22 L36 8 Z" fill="#0b0e13" opacity=".72"/>'
+            '<path d="M32 22 L32 58" stroke="#0b0e13" stroke-width="2" opacity=".55"/>'
+            '<path d="M18 12 L12 28 L20 32 Z" fill="#fff" opacity=".15"/>'
+        )
+    elif "glove" in slot_l:
+        art = (
+            '<path d="M20 8 L24 8 L25 24 L29 12 L34 13 L34 26 L38 15 L43 17 L41 30 L45 24 L49 27 L45 42 Q41 54 31 55 Q20 55 16 43 L12 32 Q12 27 16 27 L20 34 Z" fill="currentColor" opacity=".86"/>'
+            '<path d="M20 34 L25 38 L25 24 L20 8 Z" fill="#fff" opacity=".15"/>'
+        )
+    elif "boot" in slot_l:
+        art = (
+            '<path d="M20 8 L44 8 L45 33 L55 40 Q60 44 57 50 L57 54 L16 54 L16 39 Q16 34 20 31 Z" fill="currentColor" opacity=".86"/>'
+            '<rect x="16" y="49" width="41" height="6" rx="2" fill="#fff" opacity=".15"/>'
+            '<path d="M26 12 L38 12 L38 28 L26 28 Z" fill="#fff" opacity=".12"/>'
+        )
+    elif "ring" in slot_l:
+        art = (
+            '<circle cx="32" cy="36" r="17" fill="none" stroke="currentColor" stroke-width="6" opacity=".86"/>'
+            '<path d="M32 7 L41 18 L32 29 L23 18 Z" fill="currentColor" opacity=".95"/>'
+            '<path d="M28 12 L32 17 L36 12 L32 7 Z" fill="#fff" opacity=".25"/>'
+        )
+    elif "amulet" in slot_l:
+        art = (
+            '<path d="M14 10 Q32 28 50 10" fill="none" stroke="currentColor" stroke-width="4" opacity=".75"/>'
+            '<path d="M32 26 L43 39 L32 59 L21 39 Z" fill="currentColor" opacity=".9"/>'
+            '<path d="M32 26 L36 39 L32 52 L28 39 Z" fill="#fff" opacity=".2"/>'
+        )
+    elif "belt" in slot_l:
+        art = (
+            '<rect x="8" y="24" width="48" height="16" rx="5" fill="currentColor" opacity=".8"/>'
+            '<rect x="25" y="20" width="14" height="24" rx="3" fill="currentColor" opacity=".95"/>'
+            '<rect x="28" y="24" width="8" height="16" rx="2" fill="#0b0e13" opacity=".8"/>'
+            '<circle cx="32" cy="32" r="2" fill="#fff" opacity=".35"/>'
+        )
+    else:
+        art = '<path d="M32 6 L48 24 L32 58 L16 24 Z" fill="currentColor" opacity=".88"/>'
+    return (
+        '<svg class="item-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+        f"{art}</svg>"
+    )
+
+
+def gem_icon_svg(kind: str) -> str:
+    is_active = kind.lower() == "active"
+    fill = "#f0b35a" if is_active else "#6fe0a0"
+    inner = "#fff2cc" if is_active else "#c6ffd9"
+    return (
+        '<svg class="gem-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
+        f'<polygon points="16,2 27,11 23,28 9,28 5,11" fill="{fill}" opacity=".9"/>'
+        f'<polygon points="16,6 22,12 20,23 12,23 10,12" fill="{inner}" opacity=".55"/>'
+        '<polygon points="16,2 16,28 9,28 5,11" fill="#000" opacity=".12"/>'
+        "</svg>"
+    )
+
+
+def render_skill_order(meta: dict[str, object]) -> str:
+    order = meta.get("skill_order")
+    if not isinstance(order, dict) or not order:
+        return ""
+
+    def render_plan(key: str) -> str:
+        plan = order.get(key)
+        if not isinstance(plan, dict):
+            return ""
+        steps = plan.get("steps", []) if isinstance(plan.get("steps"), list) else []
+        step_html = []
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            gems = step.get("gems", []) if isinstance(step.get("gems"), list) else []
+            gem_pills = []
+            for gem in gems:
+                if not isinstance(gem, dict):
+                    continue
+                kind = str(gem.get("kind", "Support"))
+                kind_class = "active" if kind.lower() == "active" else "support"
+                gem_pills.append(
+                    f'<span class="gem-pill {kind_class}" title="{esc(gem.get("note", ""))}">'
+                    f'{gem_icon_svg(kind)}<span>{esc(gem.get("name", "?"))}</span></span>'
+                )
+            step_html.append(
+                '<div class="rotation-step">'
+                f'<div class="rotation-num">{esc(step.get("order", ""))}</div>'
+                '<div class="rotation-body">'
+                '<div class="rotation-head">'
+                f'<strong>{esc(step.get("skill", "Skill"))}</strong>'
+                f'<span class="muted">Lv {esc(step.get("gem_level", "?"))} · {esc(step.get("role", ""))}</span>'
+                '</div>'
+                f'<div class="gem-row">{"".join(gem_pills)}</div>'
+                f'<div class="rotation-text"><span class="tag">Use</span>{esc(step.get("rotation", ""))}</div>'
+                '</div></div>'
+            )
+        notes = plan.get("notes", []) if isinstance(plan.get("notes"), list) else []
+        notes_html = (
+            '<div class="plan-notes"><strong>Notes</strong><ul>'
+            + "".join(f"<li>{esc(n)}</li>" for n in notes)
+            + "</ul></div>"
+            if notes
+            else ""
+        )
+        return (
+            '<article class="skill-plan">'
+            '<div class="skill-plan-head">'
+            f'<h3>{esc(plan.get("title", key.replace("_", " ").title()))}</h3>'
+            f'<span class="badge">{len(steps)} steps</span>'
+            '</div>'
+            f'<p class="skill-summary">{esc(plan.get("summary", ""))}</p>'
+            f'{"".join(step_html)}{notes_html}'
+            '</article>'
+        )
+
+    return (
+        '<section class="panel section">'
+        '<h2>Skill order - clear and single target</h2>'
+        '<p class="muted" style="margin-top:0;font-size:.84rem">Gem icons and links match the saved level-50 snapshot. Hover a gem pill for its role.</p>'
+        '<div class="skill-order-grid">'
+        f'{render_plan("clear")}{render_plan("single_target")}'
+        '</div>'
+        '</section>'
+    )
+
+
 def render_gear(
     items: list[dict[str, object]],
     meta: dict[str, object],
@@ -344,9 +663,23 @@ def render_gear(
     item_meta = meta.get("items", {}) if isinstance(meta.get("items"), dict) else {}
     spent = 0.0
     paid_items: list[tuple[str, float]] = []
-    cards: list[str] = []
+    slot_buttons: list[str] = []
     rows: list[str] = []
-    for item in items:
+    payload: list[dict[str, object]] = []
+    area_map = {
+        "Weapon 1": "weapon1",
+        "Weapon 2": "weapon2",
+        "Helmet": "helmet",
+        "Body Armour": "body",
+        "Gloves": "gloves",
+        "Boots": "boots",
+        "Ring 1": "ring1",
+        "Ring 2": "ring2",
+        "Amulet": "amulet",
+        "Belt": "belt",
+    }
+    large_slots = {"Weapon 1", "Weapon 2", "Body Armour", "Helmet", "Boots"}
+    for idx, item in enumerate(items):
         name = str(item["name"])
         info = item_meta.get(name, {}) if isinstance(item_meta, dict) else {}
         cost = float(info.get("cost_ex", 0)) if isinstance(info, dict) else 0.0
@@ -358,36 +691,45 @@ def render_gear(
         rarity = str(item["rarity"]).lower()
         rarity_label = str(item["rarity"]).title()
         cost_text = "Self-found" if cost == 0 else f"{cost:g} ex"
-        cost_class = "free" if cost == 0 else ""
         badge_class = rarity if rarity in {"unique", "rare", "magic"} else ""
-        mod_lines = []
-        for line in item.get("implicits", []):  # type: ignore[union-attr]
-            mod_lines.append(f'<li class="implicit"><span class="tag">Implicit</span>{esc(line)}</li>')
-        for line in item.get("mods", []):  # type: ignore[union-attr]
-            mod_lines.append(f"<li>{esc(line)}</li>")
-        mods_html = "".join(mod_lines) if mod_lines else '<li class="muted">No modifiers parsed</li>'
         slot = str(item.get("slot") or "Unassigned")
+        area = area_map.get(slot, "weapon1")
         ilvl = item.get("ilvl")
-        ilvl_text = f" · iLvl {esc(ilvl)}" if ilvl is not None else ""
-        cards.append(
-            f'''<article class="panel item-card {esc(badge_class)}">
-  <div class="item-head">
-    <div>
-      <div class="item-slot">{esc(slot)}</div>
-      <div class="item-name">{esc(name)}</div>
-      <div class="item-base">{esc(item["base"])}{ilvl_text}</div>
-    </div>
-    <div style="text-align:right">
-      <div class="cost {cost_class}">{esc(cost_text)}</div>
-      <div class="meta-row" style="justify-content:flex-end;margin-top:6px">
-        <span class="badge {esc(badge_class)}">{esc(rarity_label)}</span>
-        <span class="badge {'free' if cost == 0 else 'gold'}">{esc(source)}</span>
-      </div>
-    </div>
-  </div>
-  <ul class="mods">{mods_html}</ul>
-  {f'<div class="muted" style="font-size:.78rem;padding-left:6px">{esc(note)}</div>' if note else ''}
-</article>'''
+        ilvl_text = f"iLvl {ilvl}" if ilvl is not None else "iLvl unknown"
+        implicits = list(item.get("implicits", []))  # type: ignore[arg-type]
+        mods = list(item.get("mods", []))  # type: ignore[arg-type]
+        payload.append(
+            {
+                "slot": slot,
+                "name": name,
+                "base": str(item["base"]),
+                "rarity": rarity_label,
+                "ilvl": ilvl_text,
+                "implicits": implicits,
+                "mods": mods,
+                "cost": cost_text,
+                "source": source,
+                "note": note,
+            }
+        )
+        tooltip_mods = []
+        for line in implicits:
+            tooltip_mods.append(f'<li class="implicit"><span class="tag">Implicit</span>{esc(line)}</li>')
+        for line in mods:
+            tooltip_mods.append(f"<li>{esc(line)}</li>")
+        tt_stats = "".join(tooltip_mods) if tooltip_mods else '<li class="muted">No modifiers parsed</li>'
+        slot_buttons.append(
+            f'<div class="inv-slot slot-area-{esc(area)} {"slot-large" if slot in large_slots else ""} rarity-{esc(badge_class)}" '
+            f'role="button" tabindex="0" data-index="{idx}" aria-label="{esc(slot)}: {esc(name)}">'
+            f'<span class="slot-label">{esc(slot)}</span>'
+            f'<span class="item-art-wrap">{item_icon_svg(slot)}</span>'
+            f'<span class="inv-item-name">{esc(name)}</span>'
+            f'<span class="inv-cost">{esc(cost_text)}</span>'
+            f'<div class="slot-tooltip"><div class="tt-name">{esc(name)}</div>'
+            f'<div class="tt-base">{esc(item["base"])} · {esc(rarity_label)} · {esc(ilvl_text)}</div>'
+            f'<ul class="tt-mods">{tt_stats}</ul>'
+            f'<div class="tt-cost">{esc(cost_text)} · {esc(source)}</div></div>'
+            '</div>'
         )
         rows.append(
             f"<tr><td>{esc(slot)}</td><td><strong>{esc(name)}</strong><br><span class=\"muted\">{esc(item['base'])}</span></td>"
@@ -405,6 +747,75 @@ def render_gear(
     tree_svg_href = str(files.get("tree_en_svg", "shadow_assassin_l50_10ex_tree_en.svg"))
     plan_href = str(files.get("plan", "shadow_assassin_l50_10ex_plan.md"))
     title = str(meta.get("title", "PoE2 Build Gear"))
+    payload_json = json.dumps(payload, ensure_ascii=True).replace("</", "<\\/")
+    script = r'''
+(function () {
+  const ITEMS = __ITEMS_JSON__;
+  const slots = Array.from(document.querySelectorAll(".inv-slot"));
+  const details = document.getElementById("item-details");
+  let pinned = null;
+  function escHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function showItem(index, isPinned) {
+    const item = ITEMS[index];
+    if (!item || !details) return;
+    const icon = slots[index] ? slots[index].querySelector(".item-art-wrap").innerHTML : "";
+    const rarityClass = item.rarity.toLowerCase();
+    const mods = [];
+    item.implicits.forEach(function (line) {
+      mods.push("<li class=\"implicit\"><span class=\"tag\">Implicit</span>" + escHtml(line) + "</li>");
+    });
+    item.mods.forEach(function (line) {
+      mods.push("<li>" + escHtml(line) + "</li>");
+    });
+    const modsHtml = mods.length ? mods.join("") : "<li class=\"muted\">No modifiers parsed</li>";
+    const noteHtml = item.note ? "<div class=\"details-note\">" + escHtml(item.note) + "</div>" : "";
+    const pinLabel = isPinned ? "Pinned" : "Preview — click to pin";
+    details.innerHTML =
+      "<div class=\"details-head\"><div class=\"details-icon\">" + icon + "</div><div>" +
+      "<div class=\"details-title " + escHtml(rarityClass) + "\">" + escHtml(item.name) + "</div>" +
+      "<div class=\"details-base\">" + escHtml(item.base) + " · " + escHtml(item.ilvl) + "</div>" +
+      "<div class=\"details-meta\"><span class=\"badge " + escHtml(rarityClass) + "\">" + escHtml(item.rarity) + "</span>" +
+      "<span class=\"badge\">" + escHtml(item.slot) + "</span><span class=\"badge gold\">" + escHtml(item.cost) + "</span></div>" +
+      "</div></div><ul class=\"details-mods\">" + modsHtml + "</ul>" + noteHtml +
+      "<div class=\"details-source\">" + escHtml(item.source) + " · " + pinLabel + "</div>";
+  }
+  slots.forEach(function (el) {
+    const idx = Number(el.dataset.index);
+    el.addEventListener("mouseenter", function () { if (pinned === null) showItem(idx, false); });
+    el.addEventListener("focus", function () { if (pinned === null) showItem(idx, false); });
+    el.addEventListener("click", function () {
+      if (pinned === idx) {
+        pinned = null;
+        slots.forEach(function (s) { s.classList.remove("active"); });
+        showItem(idx, false);
+      } else {
+        pinned = idx;
+        slots.forEach(function (s) { s.classList.remove("active"); });
+        el.classList.add("active");
+        showItem(idx, true);
+      }
+    });
+    el.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        el.click();
+      }
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      pinned = null;
+      slots.forEach(function (s) { s.classList.remove("active"); });
+      showItem(0, false);
+    }
+  });
+  showItem(0, false);
+})();
+'''.replace("__ITEMS_JSON__", payload_json)
 
     body = f'''<div class="wrap">
 <header class="top">
@@ -432,6 +843,21 @@ def render_gear(
   <div class="panel stat-card"><div><div class="stat-label">Self-found slots</div><div class="stat-value">{sum(1 for i in items if float((item_meta.get(str(i['name']), {}) or {}).get('cost_ex', 0)) == 0)}</div></div><div class="stat-note">Not counted in the 10 ex</div></div>
 </div>
 
+<section class="section">
+  <div class="inventory-wrap">
+    <div class="inventory-panel">
+      <div class="inventory-top">
+        <div class="inventory-title">Equipment</div>
+        <div class="inventory-sub">Hover or click a slot to inspect item stats</div>
+      </div>
+      <div class="equip-grid">{''.join(slot_buttons)}</div>
+    </div>
+    <aside class="inventory-details" id="item-details" aria-live="polite">
+      <div class="details-hint"><strong>Item details</strong><br>Hover or click an equipment slot to inspect its stats.</div>
+    </aside>
+  </div>
+</section>
+
 <section class="panel section">
   <h2>Budget allocation</h2>
   <div class="budget-bar">{budget_bar}</div>
@@ -439,11 +865,6 @@ def render_gear(
     {''.join(f'<span class="badge">{esc(name)} · {cost:g} ex</span>' for name, cost in paid_items)}
   </div>
   <p class="muted" style="margin:10px 0 0;font-size:.84rem">Price check: {esc(meta.get("price_checked_at", ""))} · {esc(meta.get("price_sources", ""))}. {esc(meta.get("price_note", ""))}</p>
-</section>
-
-<section class="section">
-  <h2>Selected gear</h2>
-  <div class="grid grid-2">{''.join(cards)}</div>
 </section>
 
 <section class="panel section">
@@ -459,8 +880,9 @@ def render_gear(
   <ul class="clean">{''.join(f'<li>{esc(x)}</li>' for x in meta.get("upgrade_priorities", []))}</ul>
 </section>
 
-<p class="footer">Generated in English from the PoB2 XML build and summary JSON. Values are simulator outputs unless marked as live market prices. Files are in <code>builds/</code>.</p>
-</div>'''
+<p class="footer">Generated in English from the PoB2 XML build and summary JSON. Item illustrations are generated inline SVG art for this page (the local toolchain has no game icon assets). Values are simulator outputs unless marked as live market prices.</p>
+</div>
+<script>{script}</script>'''
     return page_shell(f"{title} — Gear", body)
 
 
@@ -569,6 +991,14 @@ def render_sheet(
         if isinstance(warnings, list) and warnings
         else '<li class="muted">No simulator attribute/requirement warnings.</li>'
     )
+    skill_order_html = render_skill_order(meta)
+    if not skill_order_html:
+        skill_order_html = (
+            '<section class="panel section"><h2>Skills and links</h2>'
+            '<table><thead><tr><th>Group</th><th>Gems</th></tr></thead>'
+            f'<tbody>{"".join(skill_rows)}</tbody></table>'
+            '<p class="muted" style="font-size:.8rem;margin:10px 0 0">Main skill: Viper Strike Lv 12 with Deadly Poison II, Swift Affliction II, and Escalating Poison. Gems are treated as campaign drops/uncut gems and are not counted in the 10 ex gear budget.</p></section>'
+        )
 
     body = f'''<div class="wrap">
 <header class="top">
@@ -638,14 +1068,7 @@ def render_sheet(
   </section>
 </div>
 
-<section class="panel section">
-  <h2>Skills and links</h2>
-  <table>
-    <thead><tr><th>Group</th><th>Gems</th></tr></thead>
-    <tbody>{''.join(skill_rows)}</tbody>
-  </table>
-  <p class="muted" style="font-size:.8rem;margin:10px 0 0">Main skill: Viper Strike Lv 12 with Deadly Poison II, Swift Affliction II, and Escalating Poison. Gems are treated as campaign drops/uncut gems and are not counted in the 10 ex gear budget.</p>
-</section>
+{skill_order_html}
 
 <div class="grid grid-2 section">
   <section class="panel">
