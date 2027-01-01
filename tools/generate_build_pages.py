@@ -261,22 +261,23 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
 .inventory-sub { color: #a99b84; font-size: .76rem; }
 .equip-stage { display: flex; justify-content: center; padding: 8px 0 4px; }
 .equip-grid {
-  --cell: clamp(30px, 4.9vw, 48px);
   display: grid;
-  grid-template-columns: repeat(8, var(--cell));
-  grid-template-rows: repeat(5, var(--cell));
-  gap: 5px;
+  width: min(100%, 440px);
+  aspect-ratio: 440 / 340;
+  grid-template-columns: 104fr 64fr 96fr 64fr 104fr;
+  grid-template-rows: 88fr 56fr 140fr 48fr;
+  gap: 6px;
 }
-.slot-area-weapon1 { grid-column: 1 / span 2; grid-row: 1 / span 3; }
-.slot-area-weapon2 { grid-column: 7 / span 2; grid-row: 1 / span 3; }
-.slot-area-helmet { grid-column: 3 / span 2; grid-row: 1 / span 2; }
-.slot-area-amulet { grid-column: 5; grid-row: 1; }
-.slot-area-ring1 { grid-column: 6; grid-row: 1; }
-.slot-area-ring2 { grid-column: 5; grid-row: 2; }
-.slot-area-belt { grid-column: 5 / span 2; grid-row: 3; }
-.slot-area-body { grid-column: 3 / span 2; grid-row: 3 / span 3; }
-.slot-area-gloves { grid-column: 1 / span 2; grid-row: 4 / span 2; }
-.slot-area-boots { grid-column: 7 / span 2; grid-row: 4 / span 2; }
+.slot-area-weapon1 { grid-column: 1; grid-row: 1 / span 4; }
+.slot-area-weapon2 { grid-column: 5; grid-row: 1 / span 4; }
+.slot-area-helmet { grid-column: 3; grid-row: 1; }
+.slot-area-ring1 { grid-column: 2; grid-row: 2; }
+.slot-area-amulet { grid-column: 3; grid-row: 2; }
+.slot-area-ring2 { grid-column: 4; grid-row: 2; }
+.slot-area-gloves { grid-column: 2; grid-row: 3 / span 2; }
+.slot-area-body { grid-column: 3; grid-row: 3; }
+.slot-area-boots { grid-column: 4; grid-row: 3 / span 2; }
+.slot-area-belt { grid-column: 3; grid-row: 4; }
 .inv-slot {
   position: relative;
   display: flex;
@@ -330,52 +331,7 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
 }
 .inv-slot.rarity-unique .item-art-wrap { color: #f0a35a; }
 .item-svg, .item-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 5px 5px rgba(0,0,0,.55)); }
-.inv-item-name {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
-  z-index: 4;
-  padding: 1px 3px;
-  border-radius: 4px;
-  background: rgba(0,0,0,.66);
-  color: #f1e6ce;
-  font-size: .58rem;
-  font-weight: 700;
-  line-height: 1.15;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .12s ease;
-}
-.inv-slot.rarity-unique .inv-item-name { color: #ffbd7a; }
-.inv-slot.rarity-rare .inv-item-name { color: #f5e27a; }
-.inv-slot:hover .inv-item-name, .inv-slot:focus-visible .inv-item-name, .inv-slot.active .inv-item-name { opacity: 1; }
 .inv-cost { display: none; }
-.slot-tooltip {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%);
-  width: 310px;
-  max-width: min(310px, 82vw);
-  background: #0b0e13;
-  border: 1px solid #67573d;
-  border-radius: 10px;
-  padding: 12px;
-  box-shadow: 0 14px 36px rgba(0,0,0,.68);
-  z-index: 90;
-  text-align: left;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .12s ease;
-}
-.inv-slot:hover .slot-tooltip, .inv-slot:focus-visible .slot-tooltip { visibility: visible; opacity: 1; }
-.tt-name { font-weight: 750; font-size: .9rem; color: #f1e6ce; }
-.tt-base { color: var(--muted); font-size: .74rem; margin-top: 2px; }
-.tt-mods { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: .78rem; color: #cfd8e3; }
-.tt-mods li.implicit { color: #9ecbff; }
-.tt-cost { margin-top: 8px; color: var(--accent); font-size: .76rem; font-weight: 700; }
 .utility-row {
   margin-top: 12px;
   padding-top: 10px;
@@ -430,8 +386,7 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
   .inventory-details { position: static; min-height: 0; }
 }
 @media (max-width: 760px) {
-  .slot-tooltip { display: none; }
-  .equip-grid { --cell: clamp(27px, 7.2vw, 40px); }
+  .equip-grid { gap: 4px; }
 }
 
 .tt-stats { list-style: none; margin: 8px 0 0; padding: 0 0 7px; display: grid; gap: 3px; border-bottom: 1px solid #2a3340; font-size: .78rem; color: #f0d48a; }
@@ -844,11 +799,6 @@ def render_gear(
         for stat in stat_rows:
             if isinstance(stat, dict):
                 stats_simple.append({"label": str(stat.get("label", "")), "value": str(stat.get("value", ""))})
-        stats_tt = "".join(
-            f'<li><span class="muted">{esc(x["label"])}:</span> <strong>{esc(x["value"])}</strong></li>'
-            for x in stats_simple
-        )
-        stats_tt_html = f'<ul class="tt-stats">{stats_tt}</ul>' if stats_tt else ""
         icon_html = (
             f'<img class="item-img" src="{esc(icon)}" alt="{esc(name)} item art" loading="lazy">'
             if icon
@@ -882,24 +832,11 @@ def render_gear(
                 "note": note,
             }
         )
-        tooltip_mods = []
-        for line in implicits:
-            tooltip_mods.append(f'<li class="implicit"><span class="tag">Implicit</span>{esc(line)}</li>')
-        for line in mods:
-            tooltip_mods.append(f"<li>{esc(line)}</li>")
-        tt_stats = "".join(tooltip_mods) if tooltip_mods else '<li class="muted">No modifiers parsed</li>'
         slot_buttons.append(
             f'<div class="inv-slot slot-area-{esc(area)} {"slot-large" if slot in large_slots else ""} rarity-{esc(badge_class)}" '
             f'role="button" tabindex="0" data-index="{idx}" aria-label="{esc(slot)}: {esc(name)}">'
             f'<span class="slot-label">{esc(slot)}</span>'
             f'<span class="item-art-wrap">{icon_html}</span>'
-            f'<span class="inv-item-name">{esc(name)}</span>'
-            f'<span class="inv-cost">{esc(cost_text)}</span>'
-            f'<div class="slot-tooltip"><div class="tt-name">{esc(name)}</div>'
-            f'<div class="tt-base">{esc(item["base"])} · {esc(rarity_label)} · {esc(ilvl_text)}</div>'
-            f'{stats_tt_html}'
-            f'<ul class="tt-mods">{tt_stats}</ul>'
-            f'<div class="tt-cost">{esc(cost_text)} · {esc(source)}</div></div>'
             '</div>'
         )
         rows.append(
@@ -982,8 +919,6 @@ def render_gear(
   }
   slots.forEach(function (el) {
     const idx = Number(el.dataset.index);
-    el.addEventListener("mouseenter", function () { if (pinned === null) showItem(idx, false); });
-    el.addEventListener("focus", function () { if (pinned === null) showItem(idx, false); });
     el.addEventListener("click", function () {
       if (pinned === idx) {
         pinned = null;
@@ -1046,7 +981,7 @@ def render_gear(
     <div class="inventory-panel">
       <div class="inventory-top">
         <div class="inventory-title">Equipment</div>
-        <div class="inventory-sub">In-game equipment layout · hover or click a slot to inspect item stats</div>
+        <div class="inventory-sub">In-game equipment layout · click a slot to pin item stats</div>
       </div>
       <div class="equip-stage"><div class="equip-grid">{''.join(slot_buttons)}</div></div>
       <div class="utility-row" aria-label="Utility slots not included in the 10 ex gear plan">
@@ -1058,14 +993,14 @@ def render_gear(
       </div>
     </div>
     <aside class="inventory-details" id="item-details" aria-live="polite">
-      <div class="details-hint"><strong>Item details</strong><br>Hover or click an equipment slot to inspect its stats.</div>
+      <div class="details-hint"><strong>Item details</strong><br>Click an equipment slot to pin its stats. Click again or press Escape to unpin.</div>
     </aside>
   </div>
 </section>
 
 <section class="panel section">
   <h2>Item stats and rolls</h2>
-  <p class="muted" style="margin-top:0;font-size:.82rem">Computed base stats plus selected rolls; hover or click an equipment slot for full modifiers.</p>
+  <p class="muted" style="margin-top:0;font-size:.82rem">Computed base stats plus selected rolls; click an equipment slot for full modifiers.</p>
   <table class="rolls-table">
     <thead><tr><th>Slot</th><th>Item</th><th>Stats / rolls</th></tr></thead>
     <tbody>{''.join(roll_rows)}</tbody>
