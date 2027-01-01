@@ -40,15 +40,23 @@ Use `pob2` (from `/workspace/.local/bin`, after `source /workspace/env.sh`) for 
 
 ### poe.ninja character fetching
 
-Do **not** use raw curl or the local `pob2`/`poe2brain` poe.ninja character fetchers for character data (Cloudflare-blocked; see below). Crawl the public profile page with Firecrawl, such as `https://poe.ninja/poe2/profile/<account>/<league>/character/<name>`, and use Firecrawl in-page JS actions to reach the protected character API when needed. Other public poe.ninja API usage (data/economy endpoints) is fine.
+For a character's PoB2 import string, use `firecrawl_scrape` on its public profile URL (`https://poe.ninja/poe2/profile/<account>/<league>/character/<name>`). Direct requests to poe.ninja's protected character API and the local URL importers hit Cloudflare.
 
-**PoB2 import string — tested workflow (2027-01-01):**
+Pass these `options` to `firecrawl_scrape` to click **Copy PoB code** in the page and capture its response (tested with `ionlyhaveonebuildtype`):
 
-- Do **not** fetch the PoB2 string with `pob2 load <ninja-url>` / `poe2brain ninja character` — both hit the `poe.ninja` Cloudflare challenge (`POE2-FETCH-BLOCKED`, HTTP 403 `cf-mitigated=challenge` / `POE2_BROWSER_VERIFICATION_REQUIRED`), and the public `/poe2/pob/raw/overview/code` endpoint returns 404 for unindexed/campaign characters (e.g. Lv 11 `ionlyhaveonebuildtype`).
-- Firecrawl can scrape the public profile page through the `firecrawl_scrape` tool. Per the pi-dev Firecrawl update (verified working 2027-01-01), pass v2 options in the tool's `options` object: `formats: ["rawHtml"]`, `formats: [{type:"network", urls:["https://poe.ninja/api/*"]}]`, `actions` (`executeJavascript` + `wait`), `waitFor`, `timeout`. Tool responses >48 KB are saved under `/workspace/.pi-dev/firecrawl/` and only a pointer is printed. Broker accepts `{url, options}` and forwards the options. Note: when `options` is supplied, `firecrawl_scrape` returns the raw Firecrawl JSON (e.g. `{rawHtml, metadata, ...}`), not markdown.
-- **Working PoB-code extraction (tested 2027-01-01, Lv 11 Mercenary `ionlyhaveonebuildtype`):** one `firecrawl_scrape` call on the profile URL with `options: {formats:["rawHtml"], waitFor:3000, timeout:60000, actions:[{type:"executeJavascript", script: <script>}, {type:"wait", milliseconds:4000}]}`. The JS runs in-page (passes Cloudflare): read model version from `performance.getEntriesByType('resource')` URLs matching `/api/protected/characters/poe2/profile/characters/<acct>/<league>/<char>/model/<version>` (e.g. version `2`), then `fetch('/api/protected/characters/poe2/profile/characters/<acct>/<league>/<char>/pob-export/<version>')` → JSON `{"export":"eN..."}` (7084 chars), base64-dump `btoa(unescape(encodeURIComponent(text)))` into a `<pre id="pobdump">` flanked by `B64START...B64END`. Parse that from the returned `rawHtml`, JSON-parse `export`, write to `builds/<char>_code.txt`, then `pob2 load @builds/<char>_code.txt --json` (`loaded: true`, Lv 11, `sourceKind: pob2_code`) and `pob2 diagnose --json`.
-- **Pitfalls:** direct Firecrawl scrape of `/api/protected/.../model/<v>` or `/pob-export/<v>` fails with Firecrawl HTTP 500 → broker 502 (Cloudflare challenge on top-level navigation) — the fetch must be an in-page JS action. Plain `rawHtml` of the profile page contains only the `pob2://poeninja/profile/code/<acct>/<league>/<char>` "Open in PoB" link, no code; markdown has neither; `/poe2/api/account/character-pob-export/...` and `/poe2/api/.../pob-export/...` return 404 — the correct path is `/api/protected/.../pob-export/<version>`. The page-load `/model/<version>` response has `hasPathOfBuildingExport: true` but `pathOfBuildingExport: null` — the export is only served by `pob-export/<version>`. `https://poe.ninja/api/events?...` SSE hangs Firecrawl (never closes; direct curl works but not needed). A `click` action with a `:has-text(...)` selector failed (Firecrawl 500); use `executeJavascript`. **Alternative (tested):** `formats:[{type:"network",urls:["https://poe.ninja/*"]}]` + `executeJavascript` that does `[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Copy PoB code'))?.click()` — the app's own click handler fetches `pob-export/<version>`, and the network capture contains the JSON body. Note broker only exposes `/firecrawl/scrape` and `/firecrawl/search` (`/firecrawl/interact`, `/crawl`, `/map`, `/extract` return 404 Unsupported path).
-- **Fallback:** if the browser/action path ever stops working, ask the user to click "Copy PoB code" on the profile page and paste/save it to `builds/<char>_code.txt`, then `pob2 load @builds/<char>_code.txt --json` + `pob2 diagnose`. Firecrawl markdown of the profile page is still fine for the numeric summary (level, life/ES, DPS, resists, skills).
+```json
+{
+  "formats": [{"type": "network", "urls": ["https://poe.ninja/*"]}],
+  "waitFor": 3000,
+  "timeout": 60000,
+  "actions": [
+    {"type": "executeJavascript", "script": "[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Copy PoB code'))?.click()"},
+    {"type": "wait", "milliseconds": 4000}
+  ]
+}
+```
+
+Find the `/pob-export/` entry in `network`, parse its JSON `body`, and save its `export` string to `builds/<char>_code.txt`. Run `pob2 load @builds/<char>_code.txt --json` and `pob2 diagnose --json`. Large Firecrawl responses are saved under `/workspace/.pi-dev/firecrawl/`. If capture fails, ask the user to paste the code from the page's button. Markdown scraping still works for the visible profile summary.
 
 ### When to use the web
 
