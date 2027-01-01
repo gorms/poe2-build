@@ -271,6 +271,70 @@ def page_shell(title: str, body: str) -> str:
     )
 
 
+def render_tree_overview_svg(meta: dict[str, object]) -> str:
+    """Render a compact English-only passive/ascendancy overview diagram."""
+    title = str(meta.get("title", "PoE2 Build"))
+    ascendancy = meta.get("ascendancy", []) if isinstance(meta.get("ascendancy"), list) else []
+    notables = [str(x) for x in meta.get("key_notables", [])] if isinstance(meta.get("key_notables"), list) else []
+    next_asc = str(meta.get("next_ascendancy", "")).split(" (")[0]
+    left = notables[:5]
+    mid = notables[5:8]
+    right = notables[8:]
+    asc_lines: list[str] = []
+    for entry in ascendancy:
+        if isinstance(entry, dict):
+            asc_lines.append(str(entry.get("path", "")).split("->")[-1].strip())
+
+    def lines_text(lines: list[str], x: int, y: int, step: int = 24) -> str:
+        return "".join(
+            f'<text x="{x}" y="{y + i * step}" class="item">{esc(line)}</text>'
+            for i, line in enumerate(lines)
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="English passive tree overview">
+<style>
+  .bg {{ fill: #0d1117; }}
+  .panel {{ fill: #161b22; stroke: #30363d; stroke-width: 1.5; }}
+  .title {{ fill: #e6edf3; font: 700 26px ui-sans-serif, system-ui, sans-serif; }}
+  .sub {{ fill: #9da7b3; font: 14px ui-sans-serif, system-ui, sans-serif; }}
+  .head {{ fill: #d6b36a; font: 700 16px ui-sans-serif, system-ui, sans-serif; letter-spacing: .06em; }}
+  .item {{ fill: #cfd8e3; font: 14px ui-sans-serif, system-ui, sans-serif; }}
+  .muted {{ fill: #9da7b3; font: 13px ui-sans-serif, system-ui, sans-serif; }}
+  .line {{ stroke: #3a4654; stroke-width: 2; }}
+  .dot {{ fill: #7ee0c3; }}
+</style>
+<rect class="bg" width="1200" height="520" rx="16"/>
+<text x="40" y="48" class="title">{esc(title)}</text>
+<text x="40" y="74" class="sub">English passive / ascendancy overview - 71 shared points + 4 Ascendancy points, 2 spare passives</text>
+<line x1="600" y1="100" x2="600" y2="136" class="line"/>
+<circle cx="600" cy="92" r="6" class="dot"/>
+<rect class="panel" x="420" y="92" width="360" height="42" rx="10"/>
+<text x="600" y="119" text-anchor="middle" class="head">Shadow -&gt; Assassin - Level 50</text>
+
+<rect class="panel" x="40" y="160" width="330" height="230" rx="12"/>
+<text x="60" y="190" class="head">Ascendancy (4 points)</text>
+{lines_text(asc_lines, 60, 218, 26)}
+<text x="60" y="290" class="muted">Next 4 points (third trial):</text>
+<text x="60" y="312" class="muted">{esc(next_asc)}</text>
+<text x="60" y="346" class="muted">Core: Lethal Venom + Reaper's Touch</text>
+
+<rect class="panel" x="410" y="160" width="360" height="230" rx="12"/>
+<text x="430" y="190" class="head">Poison scaling cluster</text>
+{lines_text(left, 430, 218, 25)}
+<text x="430" y="356" class="muted">Dual-wield daggers + Plaguefinger poison magnitude</text>
+
+<rect class="panel" x="800" y="160" width="360" height="230" rx="12"/>
+<text x="820" y="190" class="head">Crit, ambush and utility</text>
+{lines_text(mid + right, 820, 218, 25)}
+<text x="820" y="356" class="muted">Viper Strike - Deadly Poison II - Swift Affliction II - Escalating Poison</text>
+
+<rect class="panel" x="40" y="420" width="1120" height="66" rx="12"/>
+<text x="60" y="447" class="head">Gameplay loop</text>
+<text x="60" y="469" class="item">Ambush / Viper Strike -&gt; stack poisons -&gt; Lethal Venom converts expiring poisons into 16s Necrotic Poison -&gt; Reaper's Touch boosts Rare/Unique damage.</text>
+</svg>"""
+    return svg
+
+
 def render_gear(
     items: list[dict[str, object]],
     meta: dict[str, object],
@@ -338,8 +402,7 @@ def render_gear(
 
     files = meta.get("files", {}) if isinstance(meta.get("files"), dict) else {}
     sheet_href = str(files.get("sheet", "shadow_assassin_l50_10ex_character_sheet.html"))
-    tree_href = str(files.get("tree_html", "shadow_assassin_l50_10ex_tree.html"))
-    tree_svg_href = str(files.get("tree_svg", "shadow_assassin_l50_10ex_tree.svg"))
+    tree_svg_href = str(files.get("tree_en_svg", "shadow_assassin_l50_10ex_tree_en.svg"))
     plan_href = str(files.get("plan", "shadow_assassin_l50_10ex_plan.md"))
     title = str(meta.get("title", "PoE2 Build Gear"))
 
@@ -357,8 +420,7 @@ def render_gear(
   </div>
   <nav class="nav-links">
     <a href="{esc(sheet_href)}">Character Sheet</a>
-    <a href="{esc(tree_href)}">Interactive Tree</a>
-    <a href="{esc(tree_svg_href)}">Tree SVG</a>
+    <a href="{esc(tree_svg_href)}">Tree Overview SVG</a>
     <a href="{esc(plan_href)}">Written Plan</a>
   </nav>
 </header>
@@ -416,8 +478,7 @@ def render_sheet(
     points = build.get("points", {}) if isinstance(build.get("points"), dict) else {}
     files = meta.get("files", {}) if isinstance(meta.get("files"), dict) else {}
     gear_href = str(files.get("gear", "shadow_assassin_l50_10ex_gear.html"))
-    tree_href = str(files.get("tree_html", "shadow_assassin_l50_10ex_tree.html"))
-    tree_svg_href = str(files.get("tree_svg", "shadow_assassin_l50_10ex_tree.svg"))
+    tree_svg_href = str(files.get("tree_en_svg", "shadow_assassin_l50_10ex_tree_en.svg"))
     plan_href = str(files.get("plan", "shadow_assassin_l50_10ex_plan.md"))
     title = str(meta.get("title", "PoE2 Character Sheet"))
 
@@ -524,8 +585,7 @@ def render_sheet(
   </div>
   <nav class="nav-links">
     <a href="{esc(gear_href)}">Selected Gear</a>
-    <a href="{esc(tree_href)}">Interactive Tree</a>
-    <a href="{esc(tree_svg_href)}">Tree SVG</a>
+    <a href="{esc(tree_svg_href)}">Tree Overview SVG</a>
     <a href="{esc(plan_href)}">Written Plan</a>
   </nav>
 </header>
@@ -626,8 +686,8 @@ def render_sheet(
 
 <section class="panel section">
   <h2>Passive tree visual</h2>
-  <a href="{esc(tree_href)}"><img class="tree-img" src="{esc(tree_svg_href)}" alt="Passive tree for the level 50 Shadow Assassin"></a>
-  <p class="muted" style="font-size:.8rem;margin:8px 0 0">Click the tree image to open the interactive HTML tree. Static SVG and HTML tree files are saved beside this page in <code>builds/</code>.</p>
+  <img class="tree-img" src="{esc(tree_svg_href)}" alt="English passive tree overview for the level 50 Shadow Assassin">
+  <p class="muted" style="font-size:.8rem;margin:8px 0 0">English overview of the selected clusters and Ascendancy. The original PoB2 tree export files are kept in <code>builds/</code> if needed.</p>
 </section>
 
 <p class="footer">Generated in English from <code>{esc(xml_path.name)}</code>, <code>shadow_assassin_l50_10ex_summary.json</code>, and <code>shadow_assassin_l50_10ex_meta.json</code>. Generated at {esc(datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))}.</p>
@@ -654,10 +714,16 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     gear_path = args.out_dir / args.gear_name
     sheet_path = args.out_dir / args.sheet_name
+    files_meta = meta.get("files", {}) if isinstance(meta.get("files"), dict) else {}
+    tree_en_path = args.out_dir / str(
+        files_meta.get("tree_en_svg", "shadow_assassin_l50_10ex_tree_en.svg")
+    )
     gear_path.write_text(render_gear(items, meta, summary), encoding="utf-8")
     sheet_path.write_text(render_sheet(args.xml, items, skills, summary, meta), encoding="utf-8")
+    tree_en_path.write_text(render_tree_overview_svg(meta), encoding="utf-8")
     print(f"Wrote {gear_path}")
     print(f"Wrote {sheet_path}")
+    print(f"Wrote {tree_en_path}")
 
 
 if __name__ == "__main__":
