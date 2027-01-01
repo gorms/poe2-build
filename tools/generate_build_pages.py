@@ -433,6 +433,12 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
   .equip-grid { --cell: clamp(27px, 7.2vw, 40px); }
 }
 
+.tt-stats { list-style: none; margin: 8px 0 0; padding: 0 0 7px; display: grid; gap: 3px; border-bottom: 1px solid #2a3340; font-size: .78rem; color: #f0d48a; }
+.tt-stats li strong { color: #fff2cc; }
+.details-stats { list-style: none; margin: 12px 0 0; padding: 0 0 10px; display: grid; gap: 5px; border-bottom: 1px solid #2a3340; font-size: .84rem; color: #f0d48a; }
+.details-stats li strong { color: #fff2cc; }
+.rolls-table td:first-child { white-space: nowrap; color: var(--muted); }
+.rolls-table .roll-val { color: #f0d48a; }
 /* Maxroll-style skill order */
 .skill-order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .skill-plan { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
@@ -722,6 +728,7 @@ def render_gear(
     paid_items: list[tuple[str, float]] = []
     slot_buttons: list[str] = []
     rows: list[str] = []
+    roll_rows: list[str] = []
     payload: list[dict[str, object]] = []
     area_map = {
         "Weapon 1": "weapon1",
@@ -743,6 +750,16 @@ def render_gear(
         source = str(info.get("source", "Unknown")) if isinstance(info, dict) else "Unknown"
         note = str(info.get("note", "")) if isinstance(info, dict) else ""
         icon = str(info.get("icon", "")) if isinstance(info, dict) else ""
+        stat_rows = info.get("stats", []) if isinstance(info, dict) and isinstance(info.get("stats"), list) else []
+        stats_simple = []
+        for stat in stat_rows:
+            if isinstance(stat, dict):
+                stats_simple.append({"label": str(stat.get("label", "")), "value": str(stat.get("value", ""))})
+        stats_tt = "".join(
+            f'<li><span class="muted">{esc(x["label"])}:</span> <strong>{esc(x["value"])}</strong></li>'
+            for x in stats_simple
+        )
+        stats_tt_html = f'<ul class="tt-stats">{stats_tt}</ul>' if stats_tt else ""
         icon_html = (
             f'<img class="item-img" src="{esc(icon)}" alt="{esc(name)} item art" loading="lazy">'
             if icon
@@ -770,6 +787,7 @@ def render_gear(
                 "ilvl": ilvl_text,
                 "implicits": implicits,
                 "mods": mods,
+                "stats": stats_simple,
                 "cost": cost_text,
                 "source": source,
                 "note": note,
@@ -790,6 +808,7 @@ def render_gear(
             f'<span class="inv-cost">{esc(cost_text)}</span>'
             f'<div class="slot-tooltip"><div class="tt-name">{esc(name)}</div>'
             f'<div class="tt-base">{esc(item["base"])} · {esc(rarity_label)} · {esc(ilvl_text)}</div>'
+            f'{stats_tt_html}'
             f'<ul class="tt-mods">{tt_stats}</ul>'
             f'<div class="tt-cost">{esc(cost_text)} · {esc(source)}</div></div>'
             '</div>'
@@ -797,6 +816,13 @@ def render_gear(
         rows.append(
             f"<tr><td>{esc(slot)}</td><td><strong>{esc(name)}</strong><br><span class=\"muted\">{esc(item['base'])}</span></td>"
             f"<td>{esc(rarity_label)}</td><td class=\"num\">{esc(cost_text)}</td><td>{esc(source)}</td></tr>"
+        )
+        stat_lines = "<br>".join(
+            f'<span class="roll-val">{esc(st["label"])}: {esc(st["value"])}</span>'
+            for st in stats_simple
+        ) or '<span class="muted">—</span>'
+        roll_rows.append(
+            f"<tr><td>{esc(slot)}</td><td><strong>{esc(name)}</strong><br><span class=\"muted\">{esc(item['base'])}</span></td><td>{stat_lines}</td></tr>"
         )
 
     seg_html = []
@@ -810,6 +836,19 @@ def render_gear(
     tree_svg_href = str(files.get("tree_en_svg", "shadow_assassin_l50_10ex_tree_en.svg"))
     plan_href = str(files.get("plan", "shadow_assassin_l50_10ex_plan.md"))
     title = str(meta.get("title", "PoE2 Build Gear"))
+    char_level = meta.get("character_level")
+    level_badge = ""
+    if isinstance(char_level, (int, float)):
+        max_req = 0
+        for item in items:
+            info = item_meta.get(str(item["name"]), {}) if isinstance(item_meta, dict) else {}
+            req = info.get("level_req", 0) if isinstance(info, dict) else 0
+            if isinstance(req, (int, float)):
+                max_req = max(max_req, int(req))
+        if max_req <= int(char_level):
+            level_badge = f'<span class="badge good">All items wearable at Level {int(char_level)}</span>'
+        else:
+            level_badge = f'<span class="badge warn">Max required level {max_req} exceeds Level {int(char_level)}</span>'
     payload_json = json.dumps(payload, ensure_ascii=True).replace("</", "<\\/")
     script = r'''
 (function () {
@@ -835,6 +874,12 @@ def render_gear(
       mods.push("<li>" + escHtml(line) + "</li>");
     });
     const modsHtml = mods.length ? mods.join("") : "<li class=\"muted\">No modifiers parsed</li>";
+    const stats = Array.isArray(item.stats) ? item.stats : [];
+    const statsHtml = stats.length
+      ? "<ul class=\"details-stats\">" + stats.map(function (st) {
+          return "<li><span class=\"muted\">" + escHtml(st.label) + ":</span> <strong>" + escHtml(st.value) + "</strong></li>";
+        }).join("") + "</ul>"
+      : "";
     const noteHtml = item.note ? "<div class=\"details-note\">" + escHtml(item.note) + "</div>" : "";
     const pinLabel = isPinned ? "Pinned" : "Preview — click to pin";
     details.innerHTML =
@@ -843,7 +888,7 @@ def render_gear(
       "<div class=\"details-base\">" + escHtml(item.base) + " · " + escHtml(item.ilvl) + "</div>" +
       "<div class=\"details-meta\"><span class=\"badge " + escHtml(rarityClass) + "\">" + escHtml(item.rarity) + "</span>" +
       "<span class=\"badge\">" + escHtml(item.slot) + "</span><span class=\"badge gold\">" + escHtml(item.cost) + "</span></div>" +
-      "</div></div><ul class=\"details-mods\">" + modsHtml + "</ul>" + noteHtml +
+      "</div></div>" + statsHtml + "<ul class=\"details-mods\">" + modsHtml + "</ul>" + noteHtml +
       "<div class=\"details-source\">" + escHtml(item.source) + " · " + pinLabel + "</div>";
   }
   slots.forEach(function (el) {
@@ -890,6 +935,7 @@ def render_gear(
       <span class="badge">Realm: {esc(meta.get("realm", ""))}</span>
       <span class="badge budget">Budget: {budget:g} ex</span>
       <span class="badge {'good' if spent <= budget else 'warn'}">Selected spend: {spent:g} ex</span>
+      {level_badge}
     </div>
   </div>
   <nav class="nav-links">
@@ -926,6 +972,15 @@ def render_gear(
       <div class="details-hint"><strong>Item details</strong><br>Hover or click an equipment slot to inspect its stats.</div>
     </aside>
   </div>
+</section>
+
+<section class="panel section">
+  <h2>Item stats and rolls</h2>
+  <p class="muted" style="margin-top:0;font-size:.82rem">Computed base stats plus selected rolls; hover or click an equipment slot for full modifiers.</p>
+  <table class="rolls-table">
+    <thead><tr><th>Slot</th><th>Item</th><th>Stats / rolls</th></tr></thead>
+    <tbody>{''.join(roll_rows)}</tbody>
+  </table>
 </section>
 
 <section class="panel section">
