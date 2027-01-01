@@ -246,99 +246,122 @@ ul.clean li { margin: 4px 0; }
 code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; padding: 1px 5px; font-size: .86em; }
 .tree-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #0b1017; }
 /* Inventory-screen style gear panel */
-.inventory-wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr); gap: 16px; align-items: start; }
+.inventory-wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); gap: 16px; align-items: start; }
 .inventory-panel {
-  background: linear-gradient(180deg, #1b1712, #0f0c09);
-  border: 1px solid #574833;
+  background: linear-gradient(180deg, #1c1813, #0e0b08);
+  border: 1px solid #5a4a34;
   border-radius: 16px;
   padding: 16px;
-  box-shadow: inset 0 0 0 1px #2a231a, var(--shadow);
+  box-shadow: inset 0 0 0 1px #2b2319, var(--shadow);
   position: relative;
 }
-.inventory-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-.inventory-title { color: #ead9b8; font-size: 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.inventory-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.inventory-title { color: #ead9b8; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .inventory-sub { color: #a99b84; font-size: .76rem; }
+.equip-stage { display: flex; justify-content: center; padding: 8px 0 4px; }
 .equip-grid {
+  --cell: clamp(30px, 4.9vw, 48px);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(4, minmax(92px, auto));
-  grid-template-areas:
-    "weapon1 helmet helmet amulet weapon2"
-    "weapon1 body body belt weapon2"
-    "gloves body body belt boots"
-    "gloves ring1 ring2 . boots";
-  gap: 10px;
+  grid-template-columns: repeat(8, var(--cell));
+  grid-template-rows: repeat(5, var(--cell));
+  gap: 5px;
 }
-.slot-area-weapon1 { grid-area: weapon1; }
-.slot-area-weapon2 { grid-area: weapon2; }
-.slot-area-helmet { grid-area: helmet; }
-.slot-area-amulet { grid-area: amulet; }
-.slot-area-body { grid-area: body; }
-.slot-area-belt { grid-area: belt; }
-.slot-area-gloves { grid-area: gloves; }
-.slot-area-boots { grid-area: boots; }
-.slot-area-ring1 { grid-area: ring1; }
-.slot-area-ring2 { grid-area: ring2; }
+.slot-area-weapon1 { grid-column: 1 / span 2; grid-row: 1 / span 3; }
+.slot-area-weapon2 { grid-column: 7 / span 2; grid-row: 1 / span 3; }
+.slot-area-helmet { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+.slot-area-amulet { grid-column: 5; grid-row: 1; }
+.slot-area-ring1 { grid-column: 6; grid-row: 1; }
+.slot-area-ring2 { grid-column: 5; grid-row: 2; }
+.slot-area-belt { grid-column: 5 / span 2; grid-row: 3; }
+.slot-area-body { grid-column: 3 / span 2; grid-row: 3 / span 3; }
+.slot-area-gloves { grid-column: 1 / span 2; grid-row: 4 / span 2; }
+.slot-area-boots { grid-column: 7 / span 2; grid-row: 4 / span 2; }
 .inv-slot {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 92px;
-  padding: 8px 6px;
-  border: 2px solid #3c3429;
-  border-radius: 10px;
-  background: radial-gradient(circle at 50% 32%, #2b2720, #12100d 72%);
+  min-width: 0;
+  min-height: 0;
+  padding: 5px;
+  border: 2px solid #3d352a;
+  border-radius: 7px;
+  background: radial-gradient(circle at 50% 45%, #27221c, #100d0a 74%);
   color: var(--text);
   font-family: inherit;
   text-align: center;
   cursor: pointer;
+  box-shadow: inset 0 0 0 1px #221c15;
   transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
 }
 .inv-slot:hover, .inv-slot:focus-visible, .inv-slot.active {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(214,179,106,.18), 0 0 22px rgba(214,179,106,.15);
+  border-color: #d6b36a;
+  box-shadow: 0 0 0 2px rgba(214,179,106,.16), 0 0 20px rgba(214,179,106,.16), inset 0 0 0 1px #2b2319;
   transform: translateY(-1px);
   outline: none;
 }
-.inv-slot.rarity-unique { border-color: #7a4a1c; background: radial-gradient(circle at 50% 32%, #352414, #110c07 72%); }
-.inv-slot.rarity-rare { border-color: #6f5c1f; background: radial-gradient(circle at 50% 32%, #2f2a18, #110f09 72%); }
-.inv-slot.rarity-magic { border-color: #365d95; background: radial-gradient(circle at 50% 32%, #18253a, #0b1018 72%); }
-.slot-label { font-size: .6rem; text-transform: uppercase; letter-spacing: .08em; color: #a99b84; line-height: 1.1; }
-.inv-item-name { font-size: .72rem; font-weight: 750; line-height: 1.15; color: #f1e6ce; max-width: 100%; }
-.inv-slot.rarity-unique .inv-item-name { color: #ffbd7a; }
-.inv-slot.rarity-rare .inv-item-name { color: #f5e27a; }
-.inv-cost { font-size: .66rem; color: var(--accent); }
+.inv-slot.rarity-unique { border-color: #8a5621; background: radial-gradient(circle at 50% 45%, #352414, #110c07 74%); }
+.inv-slot.rarity-rare { border-color: #8b7528; background: radial-gradient(circle at 50% 45%, #302b18, #11100a 74%); }
+.inv-slot.rarity-magic { border-color: #365d95; background: radial-gradient(circle at 50% 45%, #18253a, #0b1018 74%); }
+.slot-label {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  z-index: 3;
+  font-size: .52rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #b9a88d;
+  line-height: 1;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
 .item-art-wrap {
-  width: 56px;
-  height: 56px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: radial-gradient(circle, rgba(255,255,255,.07), transparent 68%);
   color: #e6cf72;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
 }
 .inv-slot.rarity-unique .item-art-wrap { color: #f0a35a; }
-.inv-slot.rarity-rare .item-art-wrap { color: #e6cf72; }
-.inv-slot.slot-large .item-art-wrap { width: 78px; height: 78px; }
-.inv-slot.slot-large .inv-item-name { font-size: .78rem; }
-.item-svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.55)); }
+.item-svg, .item-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 5px 5px rgba(0,0,0,.55)); }
+.inv-item-name {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  z-index: 4;
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: rgba(0,0,0,.66);
+  color: #f1e6ce;
+  font-size: .58rem;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease;
+}
+.inv-slot.rarity-unique .inv-item-name { color: #ffbd7a; }
+.inv-slot.rarity-rare .inv-item-name { color: #f5e27a; }
+.inv-slot:hover .inv-item-name, .inv-slot:focus-visible .inv-item-name, .inv-slot.active .inv-item-name { opacity: 1; }
+.inv-cost { display: none; }
 .slot-tooltip {
   position: absolute;
   left: 50%;
-  top: calc(100% + 8px);
+  bottom: calc(100% + 8px);
   transform: translateX(-50%);
   width: 310px;
   max-width: min(310px, 82vw);
   background: #0b0e13;
-  border: 1px solid #5f513a;
+  border: 1px solid #67573d;
   border-radius: 10px;
   padding: 12px;
-  box-shadow: 0 14px 36px rgba(0,0,0,.65);
+  box-shadow: 0 14px 36px rgba(0,0,0,.68);
   z-index: 90;
   text-align: left;
   visibility: hidden;
@@ -352,20 +375,45 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
 .tt-mods { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: .78rem; color: #cfd8e3; }
 .tt-mods li.implicit { color: #9ecbff; }
 .tt-cost { margin-top: 8px; color: var(--accent); font-size: .76rem; font-weight: 700; }
+.utility-row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #30271d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.utility-slot {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #3a3024;
+  border-radius: 6px;
+  background: #0f0c09;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f6250;
+  font-size: .5rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.utility-sep { width: 10px; }
 .inventory-details {
   position: sticky;
   top: 16px;
   min-height: 360px;
   background: linear-gradient(180deg, #17130f, #0d0b08);
-  border: 1px solid #574833;
+  border: 1px solid #5a4a34;
   border-radius: 16px;
   padding: 16px;
   box-shadow: inset 0 0 0 1px #29221a, var(--shadow);
 }
 .details-hint { color: #a99b84; font-size: .82rem; line-height: 1.5; }
 .details-head { display: flex; gap: 12px; align-items: center; }
-.details-icon { width: 76px; height: 76px; border: 2px solid #5c4d36; border-radius: 12px; background: radial-gradient(circle at 50% 32%, #2b2720, #100d09 72%); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-.details-icon .item-art-wrap { width: 62px; height: 62px; background: transparent; }
+.details-icon { width: 82px; height: 82px; border: 2px solid #5c4d36; border-radius: 10px; background: radial-gradient(circle at 50% 45%, #2b2720, #100d09 72%); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+.details-icon .item-art-wrap { width: 100%; height: 100%; padding: 4px; background: transparent; }
 .details-title { font-size: 1.1rem; font-weight: 750; color: #f1e6ce; }
 .details-title.unique { color: #ffbd7a; }
 .details-title.rare { color: #f5e27a; }
@@ -376,6 +424,15 @@ code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; paddi
 .details-mods li.implicit { color: #9ecbff; border-left-color: #2c4a6b; }
 .details-note { margin-top: 10px; color: #a99b84; font-size: .76rem; line-height: 1.45; }
 .details-source { margin-top: 10px; color: var(--muted); font-size: .76rem; }
+@media (max-width: 1000px) {
+  .inventory-wrap { grid-template-columns: 1fr; }
+  .inventory-details { position: static; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .slot-tooltip { display: none; }
+  .equip-grid { --cell: clamp(27px, 7.2vw, 40px); }
+}
+
 /* Maxroll-style skill order */
 .skill-order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .skill-plan { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
@@ -685,6 +742,12 @@ def render_gear(
         cost = float(info.get("cost_ex", 0)) if isinstance(info, dict) else 0.0
         source = str(info.get("source", "Unknown")) if isinstance(info, dict) else "Unknown"
         note = str(info.get("note", "")) if isinstance(info, dict) else ""
+        icon = str(info.get("icon", "")) if isinstance(info, dict) else ""
+        icon_html = (
+            f'<img class="item-img" src="{esc(icon)}" alt="{esc(name)} item art" loading="lazy">'
+            if icon
+            else item_icon_svg(slot)
+        )
         spent += cost
         if cost > 0:
             paid_items.append((name, cost))
@@ -722,7 +785,7 @@ def render_gear(
             f'<div class="inv-slot slot-area-{esc(area)} {"slot-large" if slot in large_slots else ""} rarity-{esc(badge_class)}" '
             f'role="button" tabindex="0" data-index="{idx}" aria-label="{esc(slot)}: {esc(name)}">'
             f'<span class="slot-label">{esc(slot)}</span>'
-            f'<span class="item-art-wrap">{item_icon_svg(slot)}</span>'
+            f'<span class="item-art-wrap">{icon_html}</span>'
             f'<span class="inv-item-name">{esc(name)}</span>'
             f'<span class="inv-cost">{esc(cost_text)}</span>'
             f'<div class="slot-tooltip"><div class="tt-name">{esc(name)}</div>'
@@ -848,9 +911,16 @@ def render_gear(
     <div class="inventory-panel">
       <div class="inventory-top">
         <div class="inventory-title">Equipment</div>
-        <div class="inventory-sub">Hover or click a slot to inspect item stats</div>
+        <div class="inventory-sub">In-game equipment layout · hover or click a slot to inspect item stats</div>
       </div>
-      <div class="equip-grid">{''.join(slot_buttons)}</div>
+      <div class="equip-stage"><div class="equip-grid">{''.join(slot_buttons)}</div></div>
+      <div class="utility-row" aria-label="Utility slots not included in the 10 ex gear plan">
+        <span class="utility-slot">Life</span><span class="utility-slot">Mana</span>
+        <span class="utility-sep"></span>
+        <span class="utility-slot">Charm 1</span><span class="utility-slot">Charm 2</span>
+        <span class="utility-slot">Charm 3</span><span class="utility-slot">Charm 4</span>
+        <span class="utility-slot">Charm 5</span><span class="utility-slot">Charm 6</span>
+      </div>
     </div>
     <aside class="inventory-details" id="item-details" aria-live="polite">
       <div class="details-hint"><strong>Item details</strong><br>Hover or click an equipment slot to inspect its stats.</div>
@@ -880,7 +950,7 @@ def render_gear(
   <ul class="clean">{''.join(f'<li>{esc(x)}</li>' for x in meta.get("upgrade_priorities", []))}</ul>
 </section>
 
-<p class="footer">Generated in English from the PoB2 XML build and summary JSON. Item illustrations are generated inline SVG art for this page (the local toolchain has no game icon assets). Values are simulator outputs unless marked as live market prices.</p>
+<p class="footer">Generated in English from the PoB2 XML build and summary JSON. Item art is from the poe2db.tw CDN and stored locally under <code>builds/item_icons/</code>; equipment layout follows the Path of Exile 2 inventory screen. Values are simulator outputs unless marked as live market prices.</p>
 </div>
 <script>{script}</script>'''
     return page_shell(f"{title} — Gear", body)
