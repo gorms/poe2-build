@@ -1,0 +1,278 @@
+From ccd3e14069fddfc86dfe1d95e113634f601b4304 Mon Sep 17 00:00:00 2001
+From: Pi Agent <pi@localhost>
+Date: Sat, 2 Jan 2027 09:17:47 +0000
+Subject: [PATCH] feat(poe2): add ilvl/corrupted trade search filters and
+ chance valuation
+
+---
+ .../src/cli/commands/command_specs_domain.ts  |  3 +-
+ poe2/apps/cli/src/cli/commands/trade/trade.ts | 30 +++++++++++++-
+ poe2/packages/market/src/prices/cx_tables.ts  |  2 +
+ poe2/packages/market/src/trade/securable.ts   | 38 +++++++++++++++++
+ .../test/cx_valuation_and_fetch.test.ts       | 26 ++++++++++++
+ ...trade_filters_and_rate_limit_retry.test.ts | 41 +++++++++++++++++++
+ 6 files changed, 137 insertions(+), 3 deletions(-)
+
+diff --git a/poe2/apps/cli/src/cli/commands/command_specs_domain.ts b/poe2/apps/cli/src/cli/commands/command_specs_domain.ts
+index 137a14ef..cef13390 100644
+--- a/poe2/apps/cli/src/cli/commands/command_specs_domain.ts
++++ b/poe2/apps/cli/src/cli/commands/command_specs_domain.ts
+@@ -298,12 +298,13 @@ export const DOMAIN_COMMAND_SPECS: readonly LazyCommandSpec[] = [
+       {
+         name: "search",
+         usage:
+-          "(--query <json|@file> | --category <C> | --type <B> | --name <U> | --slot <S> | --stat <phrase|id> | --stat-filter <spec>) [--stat <phrase|id>]... [--stat-filter <spec>]... [--stat-group and|count|not] [--stat-min-match N] [--no-slot-mods] [--realm intl|tw|cn] [--budget <N>] [--currency any|exalted|chaos|divine] [--target <slot>] [--top 10|--fetch 10]",
++          "(--query <json|@file> | --category <C> | --type <B> | --name <U> | --slot <S> | --stat <phrase|id> | --stat-filter <spec>) [--stat <phrase|id>]... [--stat-filter <spec>]... [--stat-group and|count|not] [--stat-min-match N] [--ilvl-min N] [--ilvl-max N] [--uncorrupted] [--no-slot-mods] [--realm intl|tw|cn] [--budget <N>] [--currency any|exalted|chaos|divine] [--target <slot>] [--top 10|--fetch 10]",
+         summary:
+           "Dual-mode Auth/Guest L1 securable Trade2 search with EN/CN stat-name resolution and graceful L0 degradation.",
+         examples: [
+           'pob2 trade search --category accessory.ring --stat-filter "explicit.stat_3299347043<=80"  # upper-bound (<=) filter',
+           'pob2 trade search --type "Gold Ring" --stat-filter "explicit.stat_3299347043"            # bare-flag presence filter (no bound)',
++          'pob2 trade search --type "Inscribed Ultimatum" --ilvl-min 76 --ilvl-max 76 --uncorrupted  # fix item level + no corruption',
+           'pob2 trade search --category armour.boots --stat-group count --stat-min-match 2 --stat-filter "explicit.stat_3299347043>=60" --stat-filter "explicit.stat_2250533757>=25"',
+         ],
+       },
+diff --git a/poe2/apps/cli/src/cli/commands/trade/trade.ts b/poe2/apps/cli/src/cli/commands/trade/trade.ts
+index 54e10d5c..5ba8188d 100644
+--- a/poe2/apps/cli/src/cli/commands/trade/trade.ts
++++ b/poe2/apps/cli/src/cli/commands/trade/trade.ts
+@@ -192,7 +192,7 @@ async function handleTradeSearch(ctx: CliCommandContext, args: readonly string[]
+   const parsed = parseSubFlags(
+     args,
+     {
+-      booleans: ["--no-slot-mods", "--include-rage"],
++      booleans: ["--no-slot-mods", "--include-rage", "--uncorrupted"],
+       multiples: ["--stat-filter", "--stat"],
+       strings: [
+         "--query",
+@@ -210,6 +210,8 @@ async function handleTradeSearch(ctx: CliCommandContext, args: readonly string[]
+         "--budget",
+         "--currency",
+         "--max-level",
++        "--ilvl-min",
++        "--ilvl-max",
+         "--fetch",
+         "--target",
+         "--meta-dir",
+@@ -249,6 +251,23 @@ async function handleTradeSearch(ctx: CliCommandContext, args: readonly string[]
+     min: 1,
+     max: 100,
+   });
++  const ilvlMin = parseIntFlag(parsed.strings.get("--ilvl-min"), "--ilvl-min", {
++    min: 1,
++    max: 100,
++  });
++  const ilvlMax = parseIntFlag(parsed.strings.get("--ilvl-max"), "--ilvl-max", {
++    min: 1,
++    max: 100,
++  });
++  if (ilvlMin !== undefined && ilvlMax !== undefined && ilvlMin > ilvlMax) {
++    throw new AppError(
++      "POE2-INVALID-ARGS",
++      "InvalidArgs",
++      "--ilvl-min must be <= --ilvl-max.",
++      { exitCode: EXIT_CODES.INVALID_ARGS },
++    );
++  }
++  const uncorrupted = parsed.booleans.get("--uncorrupted") === true;
+   const fetchLimit =
+     parseIntFlag(parsed.strings.get("--fetch"), "--fetch", { min: 0, max: 50, fallback: 10 }) ?? 10;
+ 
+@@ -309,7 +328,14 @@ async function handleTradeSearch(ctx: CliCommandContext, args: readonly string[]
+     rawStatMinMatch: parsed.strings.get("--stat-min-match"),
+   });
+   const slotWarnings = [...resolvedSearch.warnings];
+-  const filteredQuery = applyTradeFilters(resolvedSearch.query, { budget, currency, maxLevel });
++  const filteredQuery = applyTradeFilters(resolvedSearch.query, {
++    budget,
++    currency,
++    maxLevel,
++    ilvlMin,
++    ilvlMax,
++    uncorrupted,
++  });
+   const localized = await localizeCliTrade2Query(ctx, session, realm, filteredQuery, metaDir);
+ 
+   const priceBook = await resolveCliCxPriceBook(ctx, league, realm);
+diff --git a/poe2/packages/market/src/prices/cx_tables.ts b/poe2/packages/market/src/prices/cx_tables.ts
+index ab9fba10..f334e1f2 100644
+--- a/poe2/packages/market/src/prices/cx_tables.ts
++++ b/poe2/packages/market/src/prices/cx_tables.ts
+@@ -19,6 +19,7 @@ export const CX_METADATA_TO_CANONICAL_KEY: Readonly<Record<string, string>> = {
+   "Metadata/Items/Currency/CurrencyRerollRare2": "greater_chaos_orb",
+   "Metadata/Items/Currency/CurrencyRerollRare3": "perfect_chaos_orb",
+   "Metadata/Items/Currency/CurrencyUpgradeToMagic": "orb_of_transmutation",
++  "Metadata/Items/Currency/CurrencyUpgradeRandomly": "orb_of_chance",
+   "Metadata/Items/Currency/CurrencyUpgradeToMagic2": "greater_orb_of_transmutation",
+   "Metadata/Items/Currency/CurrencyUpgradeToMagic3": "perfect_orb_of_transmutation",
+   "Metadata/Items/Currency/CurrencyAddModToMagic": "orb_of_augmentation",
+@@ -56,6 +57,7 @@ const SLUG_ALIASES: Readonly<Record<string, string>> = {
+   regal: "regal_orb",
+   annul: "orb_of_annulment",
+   alch: "orb_of_alchemy",
++  chance: "orb_of_chance",
+   transmute: "orb_of_transmutation",
+   aug: "orb_of_augmentation",
+   vaal: "vaal_orb",
+diff --git a/poe2/packages/market/src/trade/securable.ts b/poe2/packages/market/src/trade/securable.ts
+index d82ccc63..c2d9634a 100644
+--- a/poe2/packages/market/src/trade/securable.ts
++++ b/poe2/packages/market/src/trade/securable.ts
+@@ -306,6 +306,9 @@ export interface ApplyTradeFiltersOptions {
+   readonly budget?: number | undefined;
+   readonly currency?: Trade2CurrencyFilterOption | undefined;
+   readonly maxLevel?: number | undefined;
++  readonly ilvlMin?: number | undefined;
++  readonly ilvlMax?: number | undefined;
++  readonly uncorrupted?: boolean | undefined;
+   readonly collapse?: boolean | undefined;
+ }
+ 
+@@ -397,6 +400,41 @@ export function applyTradeFilters(
+     filters.req_filters = reqFilters;
+   }
+ 
++  const hasIlvlBound =
++    (options.ilvlMin !== undefined && Number.isInteger(options.ilvlMin) && options.ilvlMin > 0) ||
++    (options.ilvlMax !== undefined && Number.isInteger(options.ilvlMax) && options.ilvlMax > 0);
++  if (hasIlvlBound || options.uncorrupted === true) {
++    const miscFilters: Record<string, unknown> = isRecord(filters.misc_filters)
++      ? { ...filters.misc_filters }
++      : {};
++    const miscInner: Record<string, unknown> = isRecord(miscFilters.filters)
++      ? { ...miscFilters.filters }
++      : {};
++    if (hasIlvlBound) {
++      const existingIlvl = isRecord(miscInner.ilvl) ? { ...miscInner.ilvl } : {};
++      if (
++        options.ilvlMin !== undefined &&
++        Number.isInteger(options.ilvlMin) &&
++        options.ilvlMin > 0
++      ) {
++        existingIlvl.min = options.ilvlMin;
++      }
++      if (
++        options.ilvlMax !== undefined &&
++        Number.isInteger(options.ilvlMax) &&
++        options.ilvlMax > 0
++      ) {
++        existingIlvl.max = options.ilvlMax;
++      }
++      miscInner.ilvl = existingIlvl;
++    }
++    if (options.uncorrupted === true) {
++      miscInner.corrupted = { option: "false" };
++    }
++    miscFilters.filters = miscInner;
++    filters.misc_filters = miscFilters;
++  }
++
+   const nextQuery: Record<string, unknown> = { ...locked.query };
+   if (Object.keys(filters).length > 0) {
+     nextQuery.filters = filters;
+diff --git a/poe2/packages/market/test/cx_valuation_and_fetch.test.ts b/poe2/packages/market/test/cx_valuation_and_fetch.test.ts
+index 160a9800..d8b9f795 100644
+--- a/poe2/packages/market/test/cx_valuation_and_fetch.test.ts
++++ b/poe2/packages/market/test/cx_valuation_and_fetch.test.ts
+@@ -17,6 +17,7 @@ import {
+   parsePoe2ScoutPayload,
+   parsePoeNinjaExchangePayload,
+ } from "../src/prices/cx_valuation.js";
++import { convertPriceToExalted } from "../src/trade/live/listings_valuation.js";
+ 
+ function makeTempDir(prefix: string): string {
+   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+@@ -48,6 +49,12 @@ describe("@pob4agents/market Official CDN CX Valuation", () => {
+       resolveCxCanonicalKey("Metadata/Items/Currency/CurrencyRerollRare3"),
+       "perfect_chaos_orb",
+     );
++    assert.equal(
++      resolveCxCanonicalKey("Metadata/Items/Currency/CurrencyUpgradeRandomly"),
++      "orb_of_chance",
++    );
++    assert.equal(resolveCxCanonicalKey("chance"), "orb_of_chance");
++    assert.equal(resolveCxCanonicalKey("Orb of Chance"), "orb_of_chance");
+ 
+     const snapshot = {
+       markets: [
+@@ -135,6 +142,25 @@ describe("@pob4agents/market Official CDN CX Valuation", () => {
+     assert.ok((book.pricesByKey.vaal_orb ?? 0) > 0);
+   });
+ 
++  it("maps Orb of Chance (trade currency id 'chance') to orb_of_chance and converts listing prices to Exalted", () => {
++    const ninja = parsePoeNinjaExchangePayload({
++      core: { rates: { exalted: 336.4 } },
++      items: [{ id: "chance", name: "Orb of Chance" }],
++      lines: [{ id: "chance", primaryValue: 0.1263, volumePrimaryValue: 5000 }],
++    });
++    const book = buildCxPriceBook([], {
++      league: "Conquerors of Wraeclast",
++      secondaryFeeds: [ninja],
++    });
++    assert.ok(
++      Math.abs((book.pricesByKey.orb_of_chance ?? 0) - 42.49) < 0.1,
++      `Expected Orb of Chance ~42.49 Ex, got ${book.pricesByKey.orb_of_chance}`,
++    );
++    assert.ok(
++      Math.abs((convertPriceToExalted(3, "chance", book.pricesByKey) ?? 0) - 127.47) < 0.1,
++    );
++  });
++
+   it("aligns GGG CDN CX to sealed hours, rolls back on 404, caches hourly .json.gz, and falls back with [cx-stale]", async () => {
+     const nowMs = Date.UTC(2026, 11, 1, 12, 1, 0);
+     const closed = computeClosedHourTs(nowMs);
+diff --git a/poe2/packages/market/test/trade_filters_and_rate_limit_retry.test.ts b/poe2/packages/market/test/trade_filters_and_rate_limit_retry.test.ts
+index a98a447e..08f1d6b8 100644
+--- a/poe2/packages/market/test/trade_filters_and_rate_limit_retry.test.ts
++++ b/poe2/packages/market/test/trade_filters_and_rate_limit_retry.test.ts
+@@ -89,6 +89,47 @@ describe("Trade2 optional currency filters, inner-query passthrough, and bounded
+     );
+   });
+ 
++  it("applies --ilvl-min/--ilvl-max/--uncorrupted into misc_filters while preserving existing misc filters", () => {
++    const base = buildBasicSecurableQuery({ type: "Inscribed Ultimatum" });
++    const filtered = applyTradeFilters(base, {
++      ilvlMin: 76,
++      ilvlMax: 76,
++      uncorrupted: true,
++    });
++    assert.deepEqual(filtered.query.filters?.misc_filters?.filters?.ilvl, {
++      min: 76,
++      max: 76,
++    });
++    assert.deepEqual(filtered.query.filters?.misc_filters?.filters?.corrupted, {
++      option: "false",
++    });
++
++    const existing = lockSecurableQuery({
++      query: {
++        status: { option: "securable" },
++        type: "Inscribed Ultimatum",
++        filters: {
++          misc_filters: {
++            filters: {
++              ilvl: { min: 80 },
++              unrevealed: { min: 1 },
++            },
++          },
++        },
++      },
++    });
++    const merged = applyTradeFilters(existing, { ilvlMin: 70, ilvlMax: 85 });
++    assert.deepEqual(merged.query.filters?.misc_filters?.filters?.ilvl, {
++      min: 70,
++      max: 85,
++    });
++    assert.deepEqual(merged.query.filters?.misc_filters?.filters?.unrevealed, { min: 1 });
++    assert.equal(merged.query.filters?.misc_filters?.filters?.corrupted, undefined);
++
++    const untouched = applyTradeFilters(existing);
++    assert.deepEqual(untouched.query.filters?.misc_filters?.filters?.ilvl, { min: 80 });
++  });
++
+   it("auto-wraps bare inner queries, preserves stat value.option & passthrough trade/type filters, hard-locks securable, and rejects garbage or nested prototype pollution", () => {
+     const bareInner = {
+       status: { option: "online" },
+-- 
+2.56.1
+

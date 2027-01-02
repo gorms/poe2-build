@@ -204,3 +204,16 @@ The active Shadow Assassin files live under `/workspace/builds/`:
 - `shadow_assassin_l50_10ex_code.txt` — PoB2 share code
 - `shadow_assassin_l50_10ex_summary.json` — simulator summary
 - `shadow_assassin_l50_10ex_meta.json` — build/report metadata
+
+## 11. Rebuild on another machine
+
+Tracked here: build sources/outputs (`builds/`), docs, `env.sh`, `tools/generate_build_pages.py`, and the local `pob4agents` trade-search patch (`tools/patches/`). Ignored/rebuildable: `.local/` binaries, `.pi-dev/`, caches, agent skill copies, and the `pob4agents`/`poe2brain` clones.
+
+Prereqs: `git`, Node >= 26, `pnpm` (or corepack/npx), `uv`, `python3`. Then:
+
+```bash
+bash /workspace/tools/bootstrap.sh   # clone pinned repos, apply patch, build pob2, seed engine, install skills, uv sync
+source /workspace/env.sh
+```
+
+The script is idempotent for fresh clones; existing patched checkouts are left in place. Regenerate HTML pages with the `tools/generate_build_pages.py` command in section 1.
