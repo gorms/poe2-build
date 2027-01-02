@@ -58,9 +58,17 @@ Pass these `options` to `firecrawl_scrape` to click **Copy PoB code** in the pag
 
 Find the `/pob-export/` entry in `network`, parse its JSON `body`, and save its `export` string to `builds/<char>_code.txt`. Run `pob2 load @builds/<char>_code.txt --json` and `pob2 diagnose --json`. Large Firecrawl responses are saved under `/workspace/.pi-dev/firecrawl/`. If capture fails, ask the user to paste the code from the page's button. Markdown scraping still works for the visible profile summary.
 
+### Fallback market history (`poe2price.com`)
+
+Use when `poe2brain econ history` is empty or you need hourly/24h ranges. Works with plain `curl` (no Cloudflare).
+
+- Item page: `https://poe2price.com/item/<slug>?league=<League>` (league = full display name, e.g. `Conquerors of Wraeclast` / `HC Conquerors of Wraeclast`). Page embeds the metadata path the API needs, e.g. `data-item="Metadata/Items/SoulCores/IdolBat"`.
+- Hourly JSON: `curl -s "https://poe2price.com/api/history?league=Conquerors+of+Wraeclast&item=<metadata path>&days=7"` → `{"points":[{"time":<epoch s>,"price":<Exalted>,"volume":<n>}]}`. Only `days=7|30|365` work; slice 24h yourself.
+- Caveats: GGG hourly digests, ~1–2h lag; price is the highest-volume market (Ex/Chaos/Div) over ~10h, averaged when <200 units/h trade (so it can differ from single-hour quotes such as poe2scout's). About page: `https://poe2price.com/about`.
+
 ### When to use the web
 
 Only fall back to web search or raw web pages when:
 
 1. the user explicitly asks you to search the web, or
-2. the local tools lack the requested data, return an error/empty result, or are stale and cannot refresh — and say clearly which tool you tried and why it failed before falling back.
+2. the local tools lack the requested data, return an error/empty result, or are stale and cannot refresh — and say clearly which tool you tried and why it failed before falling back. For hourly price history specifically, try `poe2price.com` (see above) before other web sources.
