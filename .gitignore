@@ -1,2 +1,14 @@
 __pycache__/
 *.pyc
+
+# Machine-local tool installs, caches, and clones (rebuilt by tools/bootstrap.sh)
+.local/
+.pnpm-store/
+.pi-dev/
+.agents/
+.claude/
+.dsh/
+pob4agents/
+poe2brain/
+.venv/
+node_modules/
