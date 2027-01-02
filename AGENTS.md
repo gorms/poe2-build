@@ -34,6 +34,17 @@ uv run --offline poe2brain econ history "Divine Orb" --json # price history
 - Realm is **international** (player confirmed); only ask if a query is clearly realm-specific and the data disagrees.
 - Do not persist market quotes into notes or docs for reuse.
 
+### Pricing any base / rare item at a level (`pob2 trade search`)
+
+`poe2brain econ price` only covers currencies/uniques. For bases, gear, maps, and Inscribed Ultimata use Trade2 directly — "level N" on these items is item level (`misc_filters.ilvl`):
+
+```bash
+pob2 trade search --type "<Base>" --ilvl-min 76 --ilvl-max 76 --uncorrupted --top 10 --json
+```
+
+- Add `--stat <phrase|id>` / `--stat-filter <spec>` for mods, `--budget <N> --currency exalted|chaos|divine` for a price cap, and `--name` only for uniques (`--type` for base types).
+- `--top/--fetch` max is 50. Non-Exalted listings (e.g. Orb of Chance "chance") include converted `priceEx`.
+
 ### Build simulation, trade & crafting (`pob2`)
 
 Use `pob2` (from `/workspace/.local/bin`, after `source /workspace/env.sh`) for PoB2 build diagnosis, what-if calculations, crafting plans, and Trade2 search/shopping/tablet/relic queries. Follow the skill at `/workspace/.agents/skills/pob2/SKILL.md` (and its `references/`).
