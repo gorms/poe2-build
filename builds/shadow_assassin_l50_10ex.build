@@ -1,0 +1,200 @@
+{
+  "name": "Shadow - Assassin (Lv50)",
+  "ascendancy": "Shadow1",
+  "passives": [
+    "dagger5",
+    "dexterity46",
+    "poison12",
+    "dagger4",
+    "poison14",
+    "criticals11",
+    "dagger17",
+    "AscendancyShadow1Start",
+    "poison11",
+    "poison22",
+    "life_on_kill14",
+    "mana10",
+    "dexterity41",
+    "AscendancyShadow1Notable1",
+    "dexterity3",
+    "attributes27",
+    "dexterity48",
+    "dexterity70",
+    "dexterity42",
+    "attributes34",
+    "dexterity47",
+    "poison16",
+    "movement_speed11",
+    "dexterity68",
+    "evasion_and_energy_shield3",
+    "dagger7",
+    "dexterity21",
+    "dexterity13",
+    "AscendancyShadow1Notable3",
+    "poison33",
+    "poison10",
+    "dexterity40",
+    "dexterity66",
+    "life_on_kill2",
+    "dexterity20",
+    "dagger6",
+    "poison7",
+    "dexterity87",
+    "dexterity38",
+    "dexterity67_",
+    "attributes11",
+    "attributes22_",
+    "dexterity39",
+    "poison32",
+    "attributes75",
+    "poison15",
+    "dexterity8",
+    "criticals3",
+    "poison17",
+    "dagger15",
+    "mana11",
+    "attributes26",
+    "AscendancyShadow1Small3",
+    "poison29",
+    "poison18",
+    "six704",
+    "poison24_",
+    "shadow_monk_notable2",
+    "attributes30_",
+    "AscendancyShadow1Small1",
+    "shadow_monk_notable1",
+    "dexterity30_",
+    "attributes35",
+    "attributes66",
+    "evasion_and_energy_shield1",
+    "dagger14",
+    "dagger13",
+    "dexterity69",
+    "life_on_kill1",
+    "dexterity19",
+    "poison25",
+    "movement_speed8_",
+    "energy_shield_recovery12",
+    "poison27",
+    "strength37",
+    "dexterity36",
+    "energy_shield_recovery4"
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gems/SkillGemViperStrike",
+      "additional_text": "Viper Strike (Poison)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemDeadlyPoisonTwo",
+        "Metadata/Items/Gem/SupportGemSwiftAfflictionTwo",
+        "Metadata/Items/Gems/SupportGemComorbidity"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemShroud",
+      "additional_text": "Shroud (Stealth / Ambush)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+        "Metadata/Items/Gem/SupportGemConceal"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemBladeOfNight",
+      "additional_text": "Blade of Night (Ambush Clear)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemMartialTempo",
+        "Metadata/Items/Gems/SupportGemMomentum"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemShadowExtraction",
+      "additional_text": "Shadow Extraction (Shades / Boss Burst)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemMartialTempo",
+        "Metadata/Items/Gems/SupportGemCloseCombat"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemEtherealKnives",
+      "additional_text": "Ethereal Knives (Ranged Impale)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemLongshot",
+        "Metadata/Items/Gem/SupportGemRicochet"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemShrapnelTrap",
+      "additional_text": "Shrapnel Trap (Impale Stack)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemBrutality",
+        "Metadata/Items/Gem/SupportGemRearm"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFreezingTrap",
+      "additional_text": "Freezing Trap (Impale Detonate)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemIceBite"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned",
+      "additional_text": "Whispers of the Damned (Empower)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemShadowAssault",
+      "additional_text": "Shadow Assault (Ambush Burst)",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemCrescendoTwo",
+        "Metadata/Items/Gems/SupportGemCloseCombat"
+      ]
+    }
+  ],
+  "inventory_slots": [
+    {
+      "inventory_id": "Weapon1",
+      "additional_text": "<gold>{Bloodletting Dagger}\n\n<grey>{Key Modifiers\n- Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to 22% of Damage dealt\n- 58% increased Physical Damage\n- +141 to Accuracy Rating\n- Gain 8 Life per enemy killed\n- 5% increased Light Radius\n- <ModRange id=\"2\" range=\"0.5\"/>}"
+    },
+    {
+      "inventory_id": "Offhand1",
+      "additional_text": "<gold>{Moon Dagger}\n\n<grey>{Key Modifiers\n- Ambushing Strikes are Lunaris Boosted\n- 62% increased Physical Damage\n- Adds 6 to 8 Fire Damage\n- Adds 4 to 9 Cold Damage\n- +11% to Critical Damage Bonus\n- +1 to Level of all Melee Skills}"
+    },
+    {
+      "inventory_id": "Helm1",
+      "additional_text": "<gold>{Veiled Mask}\n\n<grey>{Key Modifiers\n- 58% increased Evasion and Energy Shield\n- +121 to maximum Life\n- +23 to maximum Mana\n- +27% to Cold Resistance\n- <ModRange id=\"1\" range=\"0.5\"/>\n- <ModRange id=\"2\" range=\"0.5\"/>}"
+    },
+    {
+      "inventory_id": "BodyArmour1",
+      "additional_text": "<gold>{Pathfinder Coat}\n\n<grey>{Key Modifiers\n- +5 to Evasion Rating\n- 23% increased Evasion Rating\n- +57 to maximum Life\n- +8 to Dexterity\n- Gain Deflection Rating equal to 15% of Evasion Rating\n- <ModRange id=\"1\" range=\"0.5\"/>}"
+    },
+    {
+      "inventory_id": "Gloves1",
+      "unique_name": "Plaguefinger",
+      "additional_text": "<unique>{Plaguefinger}\n<silver>{Gauze Wraps}\n\n<grey>{Key Modifiers\n- +40 to maximum Mana\n- 36% increased Evasion and Energy Shield\n- 5% increased Attack Speed\n- Cannot inflict Elemental Ailments\n- All Damage from Hits Contributes to Poison Magnitude\n- 24% chance to Poison on Hit}"
+    },
+    {
+      "inventory_id": "Boots1",
+      "additional_text": "<gold>{Steelpoint Shoes}\n\n<grey>{Key Modifiers\n- 25% increased Movement Speed\n- +62 to Evasion Rating\n- +18 to maximum Energy Shield\n- +56 to maximum Life\n- +33% to Cold Resistance\n- +9% to Lightning Resistance}"
+    },
+    {
+      "inventory_id": "Amulet1",
+      "additional_text": "<gold>{Jade Amulet}\n\n<grey>{Key Modifiers\n- +15 to Dexterity\n- +50 to maximum Life\n- +25 to Intelligence\n- +30% to Fire Resistance\n- +30% to Lightning Resistance\n- <ModRange id=\"1\" range=\"0.5\"/>}"
+    },
+    {
+      "inventory_id": "Ring1",
+      "unique_name": "Icefang Orbit",
+      "additional_text": "<unique>{Icefang Orbit}\n<silver>{Iron Ring}\n\n<grey>{Key Modifiers\n- Adds 1 to 4 Physical Damage to Attacks\n- Adds 6 to 11 Physical Damage to Attacks\n- +25 to Dexterity\n- All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you\n- All Damage from Hits against Poisoned targets Contributes to Chill Magnitude\n- 33% increased Magnitude of Poison you inflict}"
+    },
+    {
+      "inventory_id": "Ring2",
+      "additional_text": "<gold>{Gold Ring}\n\n<grey>{Key Modifiers\n- 8% increased Rarity of Items found\n- +134 to Accuracy Rating\n- +44 to maximum Life\n- +19 to Intelligence\n- +28% to Fire Resistance\n- +22% to Lightning Resistance}"
+    },
+    {
+      "inventory_id": "Belt1",
+      "additional_text": "<gold>{Ornate Belt}\n\n<grey>{Key Modifiers\n- Charm Slots: 2\n- Has 2 Charm Slots\n- 12% reduced Charm Charges used\n- +154 to maximum Life\n- 27% increased Flask Mana Recovery rate\n- +16% to Fire Resistance}"
+    }
+  ]
+}

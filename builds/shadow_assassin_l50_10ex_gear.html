@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 50 Shadow Assassin — Campaign Viper Strike Poison Daggers — Gear</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1c232d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #9da7b3;
+  --accent: #d6b36a;
+  --accent-2: #7ee0c3;
+  --red: #ff7b72;
+  --orange: #f0883e;
+  --blue: #79c0ff;
+  --purple: #d2a8ff;
+  --green: #7ee787;
+  --shadow: 0 10px 30px rgba(0,0,0,.28);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #1a2333 0, var(--bg) 42rem);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 60px; }
+header.top { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 22px; }
+h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; letter-spacing: .01em; }
+h3 { margin: 0 0 8px; font-size: 1rem; }
+.sub { color: var(--muted); margin: 0; }
+.meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.badge, .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-size: .78rem; white-space: nowrap;
+}
+.badge.gold { border-color: #6b5522; color: #f0d48a; background: #2a2110; }
+.badge.rare { border-color: #6b5b1f; color: #f5e27a; background: #262210; }
+.badge.unique { border-color: #7c4b1f; color: #ffb86b; background: #2b1b0f; }
+.badge.free { border-color: #285a40; color: #8ee6b0; background: #10251a; }
+.badge.budget { border-color: #6b5522; color: #f0d48a; background: #2a2110; font-weight: 700; }
+.badge.warn { border-color: #6b3a2b; color: #ffb2a8; background: #2a1512; }
+.nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.nav-links a { padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.panel {
+  background: linear-gradient(180deg, var(--panel), #141a21);
+  border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.stat-card { min-height: 108px; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.stat-value { font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 750; line-height: 1.1; margin-top: 4px; }
+.stat-note { color: var(--muted); font-size: .78rem; margin-top: 6px; }
+.big { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 700; }
+.muted { color: var(--muted); }
+.section { margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #252c35; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.url { word-break: break-all; }
+.item-card { display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+.item-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--border); }
+.item-card.unique::before { background: var(--orange); }
+.item-card.rare::before { background: var(--accent); }
+.item-card.magic::before { background: var(--blue); }
+.item-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding-left: 6px; }
+.item-slot { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; }
+.item-name { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+.item-base { color: var(--muted); font-size: .84rem; margin-top: 2px; }
+.cost { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.cost.free { color: var(--green); }
+.mods { list-style: none; margin: 0; padding: 0 0 0 6px; display: grid; gap: 3px; font-size: .86rem; }
+.mods li { color: #cfd8e3; }
+.mods li.implicit { color: #9ecbff; }
+.tag { display: inline-block; font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; border: 1px solid #2c4a6b; color: #9ecbff; background: #112033; border-radius: 4px; padding: 1px 5px; margin-right: 5px; vertical-align: 1px; }
+.bar-track { height: 10px; background: #222a35; border-radius: 999px; overflow: hidden; border: 1px solid #2c3540; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.bar-fire { background: linear-gradient(90deg, #ff7b72, #ffb86b); }
+.bar-cold { background: linear-gradient(90deg, #79c0ff, #a5e5ff); }
+.bar-light { background: linear-gradient(90deg, #d2a8ff, #f0d48a); }
+.bar-chaos { background: linear-gradient(90deg, #7ee787, #7ee0c3); }
+.bar-row { display: grid; grid-template-columns: 78px 1fr 110px; gap: 10px; align-items: center; margin: 7px 0; font-size: .88rem; }
+.budget-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); background: #202833; }
+.budget-seg { height: 100%; }
+.budget-seg:nth-child(1) { background: #f0883e; }
+.budget-seg:nth-child(2) { background: #d6b36a; }
+.budget-seg:nth-child(3) { background: #79c0ff; }
+.budget-seg:nth-child(4) { background: #d2a8ff; }
+.budget-seg:nth-child(5) { background: #7ee787; }
+.budget-seg:nth-child(6) { background: #ffb86b; }
+.budget-seg:nth-child(7) { background: #7ee0c3; }
+.budget-seg:nth-child(8) { background: #ff9bc2; }
+ul.clean { margin: 6px 0 0; padding-left: 18px; }
+ul.clean li { margin: 4px 0; }
+.callout { border-left: 4px solid var(--orange); background: #21160f; padding: 12px 14px; border-radius: 8px; }
+.callout.info { border-left-color: var(--blue); background: #101d2b; }
+.callout.good { border-left-color: var(--green); background: #10251a; }
+code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; padding: 1px 5px; font-size: .86em; }
+.tree-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #0b1017; }
+/* Inventory-screen style gear panel */
+.inventory-wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); gap: 16px; align-items: start; }
+.inventory-panel {
+  background: linear-gradient(180deg, #1c1813, #0e0b08);
+  border: 1px solid #5a4a34;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #2b2319, var(--shadow);
+  position: relative;
+}
+.inventory-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.inventory-title { color: #ead9b8; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.inventory-sub { color: #a99b84; font-size: .76rem; }
+.equip-stage { display: flex; justify-content: center; padding: 8px 0 4px; }
+.equip-grid {
+  display: grid;
+  width: min(100%, 440px);
+  aspect-ratio: 440 / 340;
+  grid-template-columns: 104fr 64fr 96fr 64fr 104fr;
+  grid-template-rows: 88fr 56fr 140fr 48fr;
+  gap: 6px;
+}
+.slot-area-weapon1 { grid-column: 1; grid-row: 1 / span 4; }
+.slot-area-weapon2 { grid-column: 5; grid-row: 1 / span 4; }
+.slot-area-helmet { grid-column: 3; grid-row: 1; }
+.slot-area-ring1 { grid-column: 2; grid-row: 2; }
+.slot-area-amulet { grid-column: 3; grid-row: 2; }
+.slot-area-ring2 { grid-column: 4; grid-row: 2; }
+.slot-area-gloves { grid-column: 2; grid-row: 3 / span 2; }
+.slot-area-body { grid-column: 3; grid-row: 3; }
+.slot-area-boots { grid-column: 4; grid-row: 3 / span 2; }
+.slot-area-belt { grid-column: 3; grid-row: 4; }
+.inv-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 5px;
+  border: 2px solid #3d352a;
+  border-radius: 7px;
+  background: radial-gradient(circle at 50% 45%, #27221c, #100d0a 74%);
+  color: var(--text);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px #221c15;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.inv-slot:hover, .inv-slot:focus-visible, .inv-slot.active {
+  border-color: #d6b36a;
+  box-shadow: 0 0 0 2px rgba(214,179,106,.16), 0 0 20px rgba(214,179,106,.16), inset 0 0 0 1px #2b2319;
+  transform: translateY(-1px);
+  outline: none;
+}
+.inv-slot.rarity-unique { border-color: #8a5621; background: radial-gradient(circle at 50% 45%, #352414, #110c07 74%); }
+.inv-slot.rarity-rare { border-color: #8b7528; background: radial-gradient(circle at 50% 45%, #302b18, #11100a 74%); }
+.inv-slot.rarity-magic { border-color: #365d95; background: radial-gradient(circle at 50% 45%, #18253a, #0b1018 74%); }
+.slot-label {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  z-index: 3;
+  font-size: .52rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #b9a88d;
+  line-height: 1;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.item-art-wrap {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6cf72;
+  flex: 1 1 auto;
+}
+.inv-slot.rarity-unique .item-art-wrap { color: #f0a35a; }
+.item-svg, .item-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 5px 5px rgba(0,0,0,.55)); }
+.inv-cost { display: none; }
+.utility-row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #30271d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.utility-slot {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #3a3024;
+  border-radius: 6px;
+  background: #0f0c09;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f6250;
+  font-size: .5rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.utility-sep { width: 10px; }
+.inventory-details {
+  position: sticky;
+  top: 16px;
+  min-height: 360px;
+  background: linear-gradient(180deg, #17130f, #0d0b08);
+  border: 1px solid #5a4a34;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #29221a, var(--shadow);
+}
+.details-hint { color: #a99b84; font-size: .82rem; line-height: 1.5; }
+.details-head { display: flex; gap: 12px; align-items: center; }
+.details-icon { width: 82px; height: 82px; border: 2px solid #5c4d36; border-radius: 10px; background: radial-gradient(circle at 50% 45%, #2b2720, #100d09 72%); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+.details-icon .item-art-wrap { width: 100%; height: 100%; padding: 4px; background: transparent; }
+.details-title { font-size: 1.1rem; font-weight: 750; color: #f1e6ce; }
+.details-title.unique { color: #ffbd7a; }
+.details-title.rare { color: #f5e27a; }
+.details-base { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.details-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.details-mods { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 5px; font-size: .84rem; color: #d7e0ea; }
+.details-mods li { padding-left: 10px; border-left: 2px solid #2e3946; }
+.details-mods li.implicit { color: #9ecbff; border-left-color: #2c4a6b; }
+.details-note { margin-top: 10px; color: #a99b84; font-size: .76rem; line-height: 1.45; }
+.details-source { margin-top: 10px; color: var(--muted); font-size: .76rem; }
+@media (max-width: 1000px) {
+  .inventory-wrap { grid-template-columns: 1fr; }
+  .inventory-details { position: static; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .equip-grid { gap: 4px; }
+}
+
+.tt-stats { list-style: none; margin: 8px 0 0; padding: 0 0 7px; display: grid; gap: 3px; border-bottom: 1px solid #2a3340; font-size: .78rem; color: #f0d48a; }
+.tt-stats li strong { color: #fff2cc; }
+.details-stats { list-style: none; margin: 12px 0 0; padding: 0 0 10px; display: grid; gap: 5px; border-bottom: 1px solid #2a3340; font-size: .84rem; color: #f0d48a; }
+.details-stats li strong { color: #fff2cc; }
+.rolls-table td:first-child { white-space: nowrap; color: var(--muted); }
+.rolls-table .roll-val { color: #f0d48a; }
+.allocated-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.allocated-group { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.allocated-head { display: flex; gap: 12px; align-items: flex-start; }
+.allocated-active-icon { width: 64px; height: 64px; border: 2px solid #6b5522; border-radius: 8px; padding: 3px; background: radial-gradient(circle at 50% 40%, #2a2110, #100d08 75%); flex: 0 0 auto; }
+.allocated-active-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 5px; }
+.allocated-title { font-size: 1.05rem; font-weight: 750; color: #f1e6ce; }
+.allocated-sublabel { font-size: .78rem; margin-top: 2px; }
+.allocated-role { color: #cfd8e3; font-size: .8rem; margin-top: 6px; }
+.allocated-supports { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #26303a; }
+.allocated-support { display: flex; gap: 9px; align-items: center; }
+.allocated-support-icon { width: 34px; height: 34px; border: 1px solid #285a40; border-radius: 6px; padding: 2px; background: #10251a; flex: 0 0 auto; }
+.allocated-support-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.allocated-support-name { font-size: .84rem; color: #f1e6ce; font-weight: 650; }
+.rotation-icon { width: 44px; height: 44px; border: 2px solid #6b5522; border-radius: 7px; padding: 2px; background: radial-gradient(circle at 50% 40%, #2a2110, #100d08 75%); flex: 0 0 auto; }
+.rotation-icon-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.gem-icon-img { width: 22px; height: 22px; flex: 0 0 auto; object-fit: contain; border-radius: 4px; border: 1px solid #3d5a4a; padding: 1px; background: #0c1410; }
+.gem-pill.active .gem-icon-img { border-color: #6b5522; background: #1b1508; }
+@media (max-width: 760px) { .allocated-grid { grid-template-columns: 1fr; } }
+/* Maxroll-style skill order */
+.skill-order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.skill-plan { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.skill-plan-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 6px; }
+.skill-plan h3 { margin: 0; font-size: 1.05rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.skill-summary { color: var(--muted); font-size: .82rem; margin: 0 0 8px; }
+.rotation-step { display: flex; gap: 10px; padding: 11px; border: 1px solid #2c3540; border-radius: 10px; background: #10161f; margin-top: 10px; }
+.rotation-num { width: 28px; height: 28px; border-radius: 50%; background: #2a2110; border: 1px solid #6b5522; color: #f0d48a; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto; }
+.rotation-body { min-width: 0; flex: 1; }
+.rotation-head { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; }
+.rotation-head strong { color: #f1e6ce; }
+.rotation-head .muted { font-size: .76rem; }
+.gem-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.gem-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2c4a6b; border-radius: 999px; padding: 3px 9px 3px 5px; background: #101b27; font-size: .76rem; color: #d7e6f4; }
+.gem-pill.active { border-color: #6b5522; background: #2a2110; color: #f0d48a; }
+.gem-pill.support { border-color: #285a40; background: #10251a; color: #c6f0d4; }
+.gem-icon { width: 20px; height: 20px; flex: 0 0 auto; }
+.gem-note { color: var(--muted); font-size: .73rem; margin-top: 5px; }
+.rotation-text { color: #cfd8e3; font-size: .8rem; margin-top: 7px; }
+.plan-notes { margin-top: 12px; padding-top: 10px; border-top: 1px solid #26303a; }
+.plan-notes ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .79rem; }
+.plan-notes li { margin: 4px 0; }
+@media (max-width: 1000px) {
+  .inventory-wrap { grid-template-columns: 1fr; }
+  .inventory-details { position: static; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .skill-order-grid { grid-template-columns: 1fr; }
+  .rolls-table { min-width: 560px; }
+}
+
+.footer { margin-top: 24px; color: var(--muted); font-size: .78rem; }
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 68px 1fr; }
+  .bar-row .bar-value { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Level 50 Shadow Assassin — Campaign Viper Strike Poison Daggers — <span style="color:var(--accent)">Gear</span></h1>
+    <p class="sub">Campaign-ready version with physical-damage daggers, Plaguefinger and Icefang Orbit; all items usable at level 50</p>
+    <div class="meta-row">
+      <span class="badge gold">League: Conquerors of Wraeclast</span>
+      <span class="badge">Realm: International default</span>
+      <span class="badge budget">Budget: 10 ex</span>
+      <span class="badge good">Selected spend: 10 ex</span>
+      <span class="badge good">All items wearable at Level 50</span>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="shadow_assassin_l50_10ex_character_sheet.html">Character Sheet</a>
+    <a href="shadow_assassin_l50_10ex_tree_en.svg">Tree Overview SVG</a>
+    <a href="shadow_assassin_l50_10ex_plan.md">Written Plan</a>
+  </nav>
+</header>
+
+<div class="grid grid-4">
+  <div class="panel stat-card"><div><div class="stat-label">Trade budget</div><div class="stat-value">10 ex</div></div><div class="stat-note">Exalted Orbs</div></div>
+  <div class="panel stat-card"><div><div class="stat-label">Selected spend</div><div class="stat-value">10 ex</div></div><div class="stat-note">On budget</div></div>
+  <div class="panel stat-card"><div><div class="stat-label">Equipped slots</div><div class="stat-value">10</div></div><div class="stat-note">Weapons, armour, jewellery</div></div>
+  <div class="panel stat-card"><div><div class="stat-label">Self-found slots</div><div class="stat-value">1</div></div><div class="stat-note">Not counted in the 10 ex</div></div>
+</div>
+
+<section class="section">
+  <div class="inventory-wrap">
+    <div class="inventory-panel">
+      <div class="inventory-top">
+        <div class="inventory-title">Equipment</div>
+        <div class="inventory-sub">In-game equipment layout · click a slot to pin item stats</div>
+      </div>
+      <div class="equip-stage"><div class="equip-grid"><div class="inv-slot slot-area-weapon1 slot-large rarity-rare" role="button" tabindex="0" data-index="0" aria-label="Weapon 1: Demon Slicer"><span class="slot-label">Weapon 1</span><span class="item-art-wrap"><img class="item-img" src="item_icons/demon_slicer.webp" alt="Demon Slicer item art" loading="lazy"></span></div><div class="inv-slot slot-area-weapon2 slot-large rarity-rare" role="button" tabindex="0" data-index="1" aria-label="Weapon 2: Maelström Razor"><span class="slot-label">Weapon 2</span><span class="item-art-wrap"><img class="item-img" src="item_icons/maelstrom_razor.webp" alt="Maelström Razor item art" loading="lazy"></span></div><div class="inv-slot slot-area-helmet slot-large rarity-rare" role="button" tabindex="0" data-index="2" aria-label="Helmet: Eagle Crown"><span class="slot-label">Helmet</span><span class="item-art-wrap"><img class="item-img" src="item_icons/eagle_crown.webp" alt="Eagle Crown item art" loading="lazy"></span></div><div class="inv-slot slot-area-body slot-large rarity-rare" role="button" tabindex="0" data-index="3" aria-label="Body Armour: Chimeric Sanctuary"><span class="slot-label">Body Armour</span><span class="item-art-wrap"><img class="item-img" src="item_icons/chimeric_sanctuary.webp" alt="Chimeric Sanctuary item art" loading="lazy"></span></div><div class="inv-slot slot-area-gloves  rarity-unique" role="button" tabindex="0" data-index="4" aria-label="Gloves: Plaguefinger"><span class="slot-label">Gloves</span><span class="item-art-wrap"><img class="item-img" src="item_icons/plaguefinger.webp" alt="Plaguefinger item art" loading="lazy"></span></div><div class="inv-slot slot-area-boots slot-large rarity-rare" role="button" tabindex="0" data-index="5" aria-label="Boots: Anarchy March"><span class="slot-label">Boots</span><span class="item-art-wrap"><img class="item-img" src="item_icons/anarchy_march.webp" alt="Anarchy March item art" loading="lazy"></span></div><div class="inv-slot slot-area-ring1  rarity-unique" role="button" tabindex="0" data-index="6" aria-label="Ring 1: Icefang Orbit"><span class="slot-label">Ring 1</span><span class="item-art-wrap"><img class="item-img" src="item_icons/icefang_orbit.webp" alt="Icefang Orbit item art" loading="lazy"></span></div><div class="inv-slot slot-area-ring2  rarity-rare" role="button" tabindex="0" data-index="7" aria-label="Ring 2: Vortex Twirl"><span class="slot-label">Ring 2</span><span class="item-art-wrap"><img class="item-img" src="item_icons/vortex_twirl.webp" alt="Vortex Twirl item art" loading="lazy"></span></div><div class="inv-slot slot-area-amulet  rarity-rare" role="button" tabindex="0" data-index="8" aria-label="Amulet: Gale Charm"><span class="slot-label">Amulet</span><span class="item-art-wrap"><img class="item-img" src="item_icons/gale_charm.webp" alt="Gale Charm item art" loading="lazy"></span></div><div class="inv-slot slot-area-belt  rarity-rare" role="button" tabindex="0" data-index="9" aria-label="Belt: Rage Snare"><span class="slot-label">Belt</span><span class="item-art-wrap"><img class="item-img" src="item_icons/rage_snare.webp" alt="Rage Snare item art" loading="lazy"></span></div></div></div>
+      <div class="utility-row" aria-label="Utility slots not included in the 10 ex gear plan">
+        <span class="utility-slot">Life</span><span class="utility-slot">Mana</span>
+        <span class="utility-sep"></span>
+        <span class="utility-slot">Charm 1</span><span class="utility-slot">Charm 2</span>
+        <span class="utility-slot">Charm 3</span><span class="utility-slot">Charm 4</span>
+        <span class="utility-slot">Charm 5</span><span class="utility-slot">Charm 6</span>
+      </div>
+    </div>
+    <aside class="inventory-details" id="item-details" aria-live="polite">
+      <div class="details-hint"><strong>Item details</strong><br>Click an equipment slot to pin its stats. Click again or press Escape to unpin.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="panel section">
+  <h2>Item stats and rolls</h2>
+  <p class="muted" style="margin-top:0;font-size:.82rem">Computed base stats plus selected rolls; click an equipment slot for full modifiers.</p>
+  <table class="rolls-table">
+    <thead><tr><th>Slot</th><th>Item</th><th>Stats / rolls</th></tr></thead>
+    <tbody><tr><td>Weapon 1</td><td><strong>Demon Slicer</strong><br><span class="muted">Bloodletting Dagger</span></td><td><span class="roll-val">Physical Damage: 21-54 (base 13-34, 58% increased)</span><br><span class="roll-val">Attacks per Second: 1.70 (base 1.701)</span><br><span class="roll-val">Critical Hit Chance: 15.00%</span><br><span class="roll-val">Accuracy Rating: +141</span><br><span class="roll-val">Approx. Hit DPS: 64 (physical)</span><br><span class="roll-val">Requires: Level 39, 46 Dex, 33 Int</span></td></tr><tr><td>Weapon 2</td><td><strong>Maelström Razor</strong><br><span class="muted">Moon Dagger</span></td><td><span class="roll-val">Physical Damage: 15-32 (base 9-20, 62% increased)</span><br><span class="roll-val">Fire Damage: 6-8 (added)</span><br><span class="roll-val">Cold Damage: 4-9 (added)</span><br><span class="roll-val">Attacks per Second: 1.80 (base 1.799)</span><br><span class="roll-val">Critical Hit Chance: 15.00%</span><br><span class="roll-val">Critical Damage Bonus: +11%</span><br><span class="roll-val">Melee Skill Levels: +1</span><br><span class="roll-val">Approx. Hit DPS: 42 (physical)</span><br><span class="roll-val">Requires: Level 20, 25 Dex, 19 Int</span></td></tr><tr><td>Helmet</td><td><strong>Eagle Crown</strong><br><span class="muted">Veiled Mask</span></td><td><span class="roll-val">Evasion Rating: 119 (75 base, 58% increased)</span><br><span class="roll-val">Energy Shield: 43 (27 base, 58% increased)</span><br><span class="roll-val">Requires: Level 28, 23 Dex, 23 Int</span></td></tr><tr><td>Body Armour</td><td><strong>Chimeric Sanctuary</strong><br><span class="muted">Pathfinder Coat</span></td><td><span class="roll-val">Evasion Rating: 124 (PoB2 computed)</span><br><span class="roll-val">Deflection Rating: 15% of Evasion Rating</span><br><span class="roll-val">Requires: Level 11, 21 Dex</span></td></tr><tr><td>Gloves</td><td><strong>Plaguefinger</strong><br><span class="muted">Gauze Wraps</span></td><td><span class="roll-val">Evasion Rating: 12 (9 base, 36% increased)</span><br><span class="roll-val">Energy Shield: 8 (6 base, 36% increased)</span><br><span class="roll-val">Attack Speed: +5%</span><br><span class="roll-val">Poison on Hit: 24% chance</span><br><span class="roll-val">Rune: +40 maximum Mana; Bonded: +20 Life and +20 Mana</span><br><span class="roll-val">Requires: Level 4, 6 Dex, 6 Int</span></td></tr><tr><td>Boots</td><td><strong>Anarchy March</strong><br><span class="muted">Steelpoint Shoes</span></td><td><span class="roll-val">Evasion Rating: 148 (PoB2 computed)</span><br><span class="roll-val">Energy Shield: 46 (PoB2 computed)</span><br><span class="roll-val">Movement Speed: +25%</span><br><span class="roll-val">Requires: Level 45, 34 Dex, 34 Int</span></td></tr><tr><td>Ring 1</td><td><strong>Icefang Orbit</strong><br><span class="muted">Iron Ring</span></td><td><span class="roll-val">Physical Damage to Attacks: 7-15 (1-4 implicit + 6-11 explicit)</span><br><span class="roll-val">Dexterity: +25</span><br><span class="roll-val">Poison Magnitude: +33%</span><br><span class="roll-val">Requires: Level 1</span></td></tr><tr><td>Ring 2</td><td><strong>Vortex Twirl</strong><br><span class="muted">Gold Ring</span></td><td><span class="roll-val">Accuracy Rating: +134</span><br><span class="roll-val">Intelligence: +19</span><br><span class="roll-val">Requires: Level 40</span></td></tr><tr><td>Amulet</td><td><strong>Gale Charm</strong><br><span class="muted">Jade Amulet</span></td><td><span class="roll-val">Dexterity: +15 (implicit)</span><br><span class="roll-val">Intelligence: +25</span><br><span class="roll-val">Requires: Level 8</span></td></tr><tr><td>Belt</td><td><strong>Rage Snare</strong><br><span class="muted">Ornate Belt</span></td><td><span class="roll-val">Charm Slots: 2 (implicit)</span><br><span class="roll-val">Charm Charges: 12% reduced Charm Charges used (implicit)</span><br><span class="roll-val">Requires: Level 31</span></td></tr></tbody>
+  </table>
+</section>
+
+<section class="panel section">
+  <h2>Budget allocation</h2>
+  <div class="budget-bar"><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:20.0000%" title="2 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div><div class="budget-seg" style="width:10.0000%" title="1 ex"></div></div>
+  <div class="meta-row" style="margin-top:10px">
+    <span class="badge">Demon Slicer · 1 ex</span><span class="badge">Maelström Razor · 1 ex</span><span class="badge">Eagle Crown · 1 ex</span><span class="badge">Chimeric Sanctuary · 1 ex</span><span class="badge">Plaguefinger · 2 ex</span><span class="badge">Anarchy March · 1 ex</span><span class="badge">Icefang Orbit · 1 ex</span><span class="badge">Vortex Twirl · 1 ex</span><span class="badge">Rage Snare · 1 ex</span>
+  </div>
+  <p class="muted" style="margin:10px 0 0;font-size:.84rem">Price check: 2027-01-01T06:44:00Z · Trade2 securable listings (seller account names and indexed timestamps included). Listing ages are relative to the price-check timestamp. Trade availability changes; re-check live before buying. Self-found amulet has no seller/listing.</p>
+</section>
+
+<section class="panel section">
+  <h2>Gear summary table</h2>
+  <table>
+    <thead><tr><th>Slot</th><th>Item</th><th>Rarity</th><th class="num">Cost</th><th>Source</th></tr></thead>
+    <tbody><tr><td>Weapon 1</td><td><strong>Demon Slicer</strong><br><span class="muted">Bloodletting Dagger</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller mininoobkilla#8103 · listed 1d 3h ago</td></tr><tr><td>Weapon 2</td><td><strong>Maelström Razor</strong><br><span class="muted">Moon Dagger</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller circadian24-7#6679 · listed 5m ago</td></tr><tr><td>Helmet</td><td><strong>Eagle Crown</strong><br><span class="muted">Veiled Mask</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller erykk605#9510 · listed 5d 9h ago</td></tr><tr><td>Body Armour</td><td><strong>Chimeric Sanctuary</strong><br><span class="muted">Pathfinder Coat</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller spiritweaver#2563 · listed 14d 11h ago</td></tr><tr><td>Gloves</td><td><strong>Plaguefinger</strong><br><span class="muted">Gauze Wraps</span></td><td>Unique</td><td class="num">2 ex</td><td>Trade2 securable · seller oreo#6637 · listed 3m ago</td></tr><tr><td>Boots</td><td><strong>Anarchy March</strong><br><span class="muted">Steelpoint Shoes</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller semivivus8#5703 · listed 3h 44m ago</td></tr><tr><td>Ring 1</td><td><strong>Icefang Orbit</strong><br><span class="muted">Iron Ring</span></td><td>Unique</td><td class="num">1 ex</td><td>Trade2 securable · seller spacebear_97#3343 · listed 5h 20m ago</td></tr><tr><td>Ring 2</td><td><strong>Vortex Twirl</strong><br><span class="muted">Gold Ring</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller gizmo161#1162 · listed 1d 18h ago</td></tr><tr><td>Amulet</td><td><strong>Gale Charm</strong><br><span class="muted">Jade Amulet</span></td><td>Rare</td><td class="num">Self-found</td><td>Self-found / campaign drop</td></tr><tr><td>Belt</td><td><strong>Rage Snare</strong><br><span class="muted">Ornate Belt</span></td><td>Rare</td><td class="num">1 ex</td><td>Trade2 securable · seller iqbalmasmin#4436 · listed 2h 8m ago</td></tr><tr><td colspan="3"><strong>Total trade spend</strong></td><td class="num"><strong>10 ex</strong></td><td>of 10 ex budget</td></tr></tbody>
+  </table>
+</section>
+
+<section class="panel section">
+  <h2>Upgrade priorities</h2>
+  <ul class="clean"><li>Raise Fire and Lightning resistance first with campaign/self-found rares, runes, and charms before maps.</li><li>Replace self-found amulet/belt with cap-res + life/attribute rares.</li><li>Add the 4th support socket with a Greater Jeweller&#x27;s Orb.</li><li>Add Despair or Assassin&#x27;s Mark once intelligence/gear supports it.</li><li>Upgrade weapons toward higher flat elemental/physical damage and attack speed.</li></ul>
+</section>
+
+<p class="footer">Generated in English from the PoB2 XML build and summary JSON. Item art is from the poe2db.tw CDN and stored locally under <code>builds/item_icons/</code>; equipment layout follows the Path of Exile 2 inventory screen. Values are simulator outputs unless marked as live market prices.</p>
+</div>
+<script>
+(function () {
+  const ITEMS = [{"slot": "Weapon 1", "name": "Demon Slicer", "base": "Bloodletting Dagger", "rarity": "Rare", "ilvl": "iLvl 43", "implicits": ["Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to 22% of Damage dealt"], "mods": ["58% increased Physical Damage", "+141 to Accuracy Rating", "Gain 8 Life per enemy killed", "5% increased Light Radius"], "stats": [{"label": "Physical Damage", "value": "21-54 (base 13-34, 58% increased)"}, {"label": "Attacks per Second", "value": "1.70 (base 1.701)"}, {"label": "Critical Hit Chance", "value": "15.00%"}, {"label": "Accuracy Rating", "value": "+141"}, {"label": "Approx. Hit DPS", "value": "64 (physical)"}, {"label": "Requires", "value": "Level 39, 46 Dex, 33 Int"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller mininoobkilla#8103 \u00b7 listed 1d 3h ago", "note": "Indexed 2026-12-31T03:08:49Z \u00b7 iLvl 43 \u00b7 required level 39"}, {"slot": "Weapon 2", "name": "Maelstr\u00f6m Razor", "base": "Moon Dagger", "rarity": "Rare", "ilvl": "iLvl 20", "implicits": ["Ambushing Strikes are Lunaris Boosted"], "mods": ["62% increased Physical Damage", "Adds 6 to 8 Fire Damage", "Adds 4 to 9 Cold Damage", "+11% to Critical Damage Bonus", "+1 to Level of all Melee Skills", "Gain 8 Life per enemy killed"], "stats": [{"label": "Physical Damage", "value": "15-32 (base 9-20, 62% increased)"}, {"label": "Fire Damage", "value": "6-8 (added)"}, {"label": "Cold Damage", "value": "4-9 (added)"}, {"label": "Attacks per Second", "value": "1.80 (base 1.799)"}, {"label": "Critical Hit Chance", "value": "15.00%"}, {"label": "Critical Damage Bonus", "value": "+11%"}, {"label": "Melee Skill Levels", "value": "+1"}, {"label": "Approx. Hit DPS", "value": "42 (physical)"}, {"label": "Requires", "value": "Level 20, 25 Dex, 19 Int"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller circadian24-7#6679 \u00b7 listed 5m ago", "note": "Indexed 2027-01-01T06:38:11Z \u00b7 iLvl 20 \u00b7 required level 20"}, {"slot": "Helmet", "name": "Eagle Crown", "base": "Veiled Mask", "rarity": "Rare", "ilvl": "iLvl 55", "implicits": [], "mods": ["58% increased Evasion and Energy Shield", "+121 to maximum Life", "+23 to maximum Mana", "+27% to Cold Resistance"], "stats": [{"label": "Evasion Rating", "value": "119 (75 base, 58% increased)"}, {"label": "Energy Shield", "value": "43 (27 base, 58% increased)"}, {"label": "Requires", "value": "Level 28, 23 Dex, 23 Int"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller erykk605#9510 \u00b7 listed 5d 9h ago", "note": "Indexed 2026-12-26T21:12:45Z \u00b7 iLvl 55 \u00b7 required level 28"}, {"slot": "Body Armour", "name": "Chimeric Sanctuary", "base": "Pathfinder Coat", "rarity": "Rare", "ilvl": "iLvl 36", "implicits": [], "mods": ["+5 to Evasion Rating", "23% increased Evasion Rating", "+57 to maximum Life", "+8 to Dexterity", "Gain Deflection Rating equal to 15% of Evasion Rating"], "stats": [{"label": "Evasion Rating", "value": "124 (PoB2 computed)"}, {"label": "Deflection Rating", "value": "15% of Evasion Rating"}, {"label": "Requires", "value": "Level 11, 21 Dex"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller spiritweaver#2563 \u00b7 listed 14d 11h ago", "note": "Indexed 2026-12-17T19:06:40Z \u00b7 iLvl 36 \u00b7 required level 11"}, {"slot": "Gloves", "name": "Plaguefinger", "base": "Gauze Wraps", "rarity": "Unique", "ilvl": "iLvl 78", "implicits": [], "mods": ["36% increased Evasion and Energy Shield", "5% increased Attack Speed", "Cannot inflict Elemental Ailments", "All Damage from Hits Contributes to Poison Magnitude", "24% chance to Poison on Hit", "+40 to maximum Mana (rune)", "Bonded: +20 to maximum Life (rune)", "Bonded: +20 to maximum Mana (rune)"], "stats": [{"label": "Evasion Rating", "value": "12 (9 base, 36% increased)"}, {"label": "Energy Shield", "value": "8 (6 base, 36% increased)"}, {"label": "Attack Speed", "value": "+5%"}, {"label": "Poison on Hit", "value": "24% chance"}, {"label": "Rune", "value": "+40 maximum Mana; Bonded: +20 Life and +20 Mana"}, {"label": "Requires", "value": "Level 4, 6 Dex, 6 Int"}], "cost": "2 ex", "source": "Trade2 securable \u00b7 seller oreo#6637 \u00b7 listed 3m ago", "note": "Indexed 2027-01-01T06:40:18Z \u00b7 iLvl 78 \u00b7 required level 4"}, {"slot": "Boots", "name": "Anarchy March", "base": "Steelpoint Shoes", "rarity": "Rare", "ilvl": "iLvl 76", "implicits": [], "mods": ["25% increased Movement Speed", "+62 to Evasion Rating", "+18 to maximum Energy Shield", "+56 to maximum Life", "+33% to Cold Resistance", "+9% to Lightning Resistance", "47% reduced Freeze Duration on you"], "stats": [{"label": "Evasion Rating", "value": "148 (PoB2 computed)"}, {"label": "Energy Shield", "value": "46 (PoB2 computed)"}, {"label": "Movement Speed", "value": "+25%"}, {"label": "Requires", "value": "Level 45, 34 Dex, 34 Int"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller semivivus8#5703 \u00b7 listed 3h 44m ago", "note": "Indexed 2027-01-01T02:59:18Z \u00b7 iLvl 76 \u00b7 required level 45"}, {"slot": "Ring 1", "name": "Icefang Orbit", "base": "Iron Ring", "rarity": "Unique", "ilvl": "iLvl 53", "implicits": ["Adds 1 to 4 Physical Damage to Attacks"], "mods": ["Adds 6 to 11 Physical Damage to Attacks", "+25 to Dexterity", "All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you", "All Damage from Hits against Poisoned targets Contributes to Chill Magnitude", "33% increased Magnitude of Poison you inflict"], "stats": [{"label": "Physical Damage to Attacks", "value": "7-15 (1-4 implicit + 6-11 explicit)"}, {"label": "Dexterity", "value": "+25"}, {"label": "Poison Magnitude", "value": "+33%"}, {"label": "Requires", "value": "Level 1"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller spacebear_97#3343 \u00b7 listed 5h 20m ago", "note": "Indexed 2027-01-01T01:23:09Z \u00b7 iLvl 53 \u00b7 required level 1"}, {"slot": "Ring 2", "name": "Vortex Twirl", "base": "Gold Ring", "rarity": "Rare", "ilvl": "iLvl 79", "implicits": ["8% increased Rarity of Items found"], "mods": ["+134 to Accuracy Rating", "+44 to maximum Life", "+19 to Intelligence", "+28% to Fire Resistance", "+22% to Lightning Resistance"], "stats": [{"label": "Accuracy Rating", "value": "+134"}, {"label": "Intelligence", "value": "+19"}, {"label": "Requires", "value": "Level 40"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller gizmo161#1162 \u00b7 listed 1d 18h ago", "note": "Indexed 2026-12-30T12:22:01Z \u00b7 iLvl 79 \u00b7 required level 40"}, {"slot": "Amulet", "name": "Gale Charm", "base": "Jade Amulet", "rarity": "Rare", "ilvl": "iLvl 50", "implicits": ["+15 to Dexterity"], "mods": ["+50 to maximum Life", "+25 to Intelligence", "+30% to Fire Resistance", "+30% to Lightning Resistance"], "stats": [{"label": "Dexterity", "value": "+15 (implicit)"}, {"label": "Intelligence", "value": "+25"}, {"label": "Requires", "value": "Level 8"}], "cost": "Self-found", "source": "Self-found / campaign drop", "note": "No seller or trade listing \u00b7 legal campaign rare \u00b7 required level 8"}, {"slot": "Belt", "name": "Rage Snare", "base": "Ornate Belt", "rarity": "Rare", "ilvl": "iLvl 68", "implicits": ["Has 2 Charm Slots", "12% reduced Charm Charges used"], "mods": ["+154 to maximum Life", "27% increased Flask Mana Recovery rate", "+16% to Fire Resistance", "+31% to Cold Resistance"], "stats": [{"label": "Charm Slots", "value": "2 (implicit)"}, {"label": "Charm Charges", "value": "12% reduced Charm Charges used (implicit)"}, {"label": "Requires", "value": "Level 31"}], "cost": "1 ex", "source": "Trade2 securable \u00b7 seller iqbalmasmin#4436 \u00b7 listed 2h 8m ago", "note": "Indexed 2027-01-01T04:35:29Z \u00b7 iLvl 68 \u00b7 required level 31"}];
+  const slots = Array.from(document.querySelectorAll(".inv-slot"));
+  const details = document.getElementById("item-details");
+  let pinned = null;
+  function escHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function showItem(index, isPinned) {
+    const item = ITEMS[index];
+    if (!item || !details) return;
+    const icon = slots[index] ? slots[index].querySelector(".item-art-wrap").innerHTML : "";
+    const rarityClass = item.rarity.toLowerCase();
+    const mods = [];
+    item.implicits.forEach(function (line) {
+      mods.push("<li class=\"implicit\"><span class=\"tag\">Implicit</span>" + escHtml(line) + "</li>");
+    });
+    item.mods.forEach(function (line) {
+      mods.push("<li>" + escHtml(line) + "</li>");
+    });
+    const modsHtml = mods.length ? mods.join("") : "<li class=\"muted\">No modifiers parsed</li>";
+    const stats = Array.isArray(item.stats) ? item.stats : [];
+    const statsHtml = stats.length
+      ? "<ul class=\"details-stats\">" + stats.map(function (st) {
+          return "<li><span class=\"muted\">" + escHtml(st.label) + ":</span> <strong>" + escHtml(st.value) + "</strong></li>";
+        }).join("") + "</ul>"
+      : "";
+    const noteHtml = item.note ? "<div class=\"details-note\">" + escHtml(item.note) + "</div>" : "";
+    const pinLabel = isPinned ? "Pinned" : "Preview — click to pin";
+    details.innerHTML =
+      "<div class=\"details-head\"><div class=\"details-icon\">" + icon + "</div><div>" +
+      "<div class=\"details-title " + escHtml(rarityClass) + "\">" + escHtml(item.name) + "</div>" +
+      "<div class=\"details-base\">" + escHtml(item.base) + " · " + escHtml(item.ilvl) + "</div>" +
+      "<div class=\"details-meta\"><span class=\"badge " + escHtml(rarityClass) + "\">" + escHtml(item.rarity) + "</span>" +
+      "<span class=\"badge\">" + escHtml(item.slot) + "</span><span class=\"badge gold\">" + escHtml(item.cost) + "</span></div>" +
+      "</div></div>" + statsHtml + "<ul class=\"details-mods\">" + modsHtml + "</ul>" + noteHtml +
+      "<div class=\"details-source\">" + escHtml(item.source) + " · " + pinLabel + "</div>";
+  }
+  slots.forEach(function (el) {
+    const idx = Number(el.dataset.index);
+    el.addEventListener("click", function () {
+      if (pinned === idx) {
+        pinned = null;
+        slots.forEach(function (s) { s.classList.remove("active"); });
+        showItem(idx, false);
+      } else {
+        pinned = idx;
+        slots.forEach(function (s) { s.classList.remove("active"); });
+        el.classList.add("active");
+        showItem(idx, true);
+      }
+    });
+    el.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        el.click();
+      }
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      pinned = null;
+      slots.forEach(function (s) { s.classList.remove("active"); });
+      showItem(0, false);
+    }
+  });
+  showItem(0, false);
+})();
+</script>
+</body>
+</html>

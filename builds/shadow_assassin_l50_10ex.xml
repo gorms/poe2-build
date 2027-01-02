@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+  <Build level="50" targetVersion="0_1" className="Shadow" ascendClassName="Assassin" mainSocketGroup="1" characterLevelAutoMode="false"/>
+  <Tree activeSpec="1">
+    <Spec treeVersion="1_0" classId="4" classInternalId="4" ascendClassId="1" secondaryAscendClassId="nil" ascendancyInternalId="Shadow1" nodes="632,722,2500,3419,4083,4157,4423,5162,6030,6078,7344,11938,12253,12799,13411,14262,14267,14340,14658,15671,15775,15986,17340,18882,18970,20429,21280,21755,22050,22517,23374,26598,26786,26931,28050,28797,28976,29479,29517,30047,30808,32183,32701,32896,33463,33815,34136,34168,35644,35755,39964,41017,42596,42959,43677,44683,45304,48198,48635,49159,49220,49657,49996,50469,52980,54058,56366,58109,58182,60505,61119,62051,63064,63431,63526,65009,65437" masteryEffects="">
+      <WeaponSet1 nodes=""/>
+      <WeaponSet2 nodes=""/>
+    </Spec>
+  </Tree>
+  <Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0">
+    <SkillSet id="1">
+      <Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1" includeInFullDPS="true" label="Viper Strike (Poison)">
+        <Gem count="1" nameSpec="Viper Strike" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Deadly Poison II" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Swift Affliction II" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Escalating Poison" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Shroud (Stealth / Ambush)">
+        <Gem count="1" nameSpec="Shroud" level="4" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Magnified Area I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Conceal" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Blade of Night (Ambush Clear)">
+        <Gem count="1" nameSpec="Blade of Night" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Rapid Attacks I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Momentum" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Shadow Extraction (Shades / Boss Burst)">
+        <Gem count="1" nameSpec="Shadow Extraction" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Rapid Attacks I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Close Combat I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Ethereal Knives (Ranged Impale)">
+        <Gem count="1" nameSpec="Ethereal Knives" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Longshot I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Ricochet I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Shrapnel Trap (Impale Stack)">
+        <Gem count="1" nameSpec="Shrapnel Trap" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Brutality I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Rearm I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Freezing Trap (Impale Detonate)">
+        <Gem count="1" nameSpec="Freezing Trap" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Ice Bite I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Whispers of the Damned (Empower)">
+        <Gem count="1" nameSpec="Whispers of the Damned" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Magnified Area I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+      <Skill enabled="true" label="Shadow Assault (Ambush Burst)">
+        <Gem count="1" nameSpec="Shadow Assault" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Crescendo II" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+        <Gem count="1" nameSpec="Close Combat I" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true"/>
+      </Skill>
+    </SkillSet>
+  </Skills>
+  <Config activeConfigSet="1">
+    <ConfigSet id="1" title="Default">
+      <Input name="enemyIsBoss" string="Pinnacle"/>
+    </ConfigSet>
+  </Config>
+  <Items activeItemSet="1" useSecondWeaponSet="false" weaponSet="1" showStatDifferences="true">
+    <Item id="1">
+Rarity: RARE
+Demon Slicer
+Bloodletting Dagger
+Item Level: 43
+Implicits: 1
+Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to 22% of Damage dealt
+58% increased Physical Damage
++141 to Accuracy Rating
+Gain 8 Life per enemy killed
+5% increased Light Radius
+    </Item>
+    <Item id="2">
+Rarity: RARE
+Maelström Razor
+Moon Dagger
+Item Level: 20
+Implicits: 1
+Ambushing Strikes are Lunaris Boosted
+62% increased Physical Damage
+Adds 6 to 8 Fire Damage
+Adds 4 to 9 Cold Damage
++11% to Critical Damage Bonus
++1 to Level of all Melee Skills
+Gain 8 Life per enemy killed
+    </Item>
+    <Item id="3">
+Rarity: RARE
+Eagle Crown
+Veiled Mask
+Item Level: 55
+Implicits: 0
+58% increased Evasion and Energy Shield
++121 to maximum Life
++23 to maximum Mana
++27% to Cold Resistance
+    </Item>
+    <Item id="4">
+Rarity: RARE
+Chimeric Sanctuary
+Pathfinder Coat
+Item Level: 36
+Implicits: 0
++5 to Evasion Rating
+23% increased Evasion Rating
++57 to maximum Life
++8 to Dexterity
+Gain Deflection Rating equal to 15% of Evasion Rating
+    </Item>
+    <Item id="5">
+Rarity: UNIQUE
+Plaguefinger
+Gauze Wraps
+Item Level: 78
+Implicits: 0
+36% increased Evasion and Energy Shield
+5% increased Attack Speed
+Cannot inflict Elemental Ailments
+All Damage from Hits Contributes to Poison Magnitude
+24% chance to Poison on Hit
++40 to maximum Mana (rune)
+Bonded: +20 to maximum Life (rune)
+Bonded: +20 to maximum Mana (rune)
+    </Item>
+    <Item id="6">
+Rarity: RARE
+Anarchy March
+Steelpoint Shoes
+Item Level: 76
+Implicits: 0
+25% increased Movement Speed
++62 to Evasion Rating
++18 to maximum Energy Shield
++56 to maximum Life
++33% to Cold Resistance
++9% to Lightning Resistance
+47% reduced Freeze Duration on you
+    </Item>
+    <Item id="7">
+Rarity: UNIQUE
+Icefang Orbit
+Iron Ring
+Item Level: 53
+Implicits: 1
+Adds 1 to 4 Physical Damage to Attacks
+Adds 6 to 11 Physical Damage to Attacks
++25 to Dexterity
+All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
+All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
+33% increased Magnitude of Poison you inflict
+    </Item>
+    <Item id="8">
+Rarity: RARE
+Vortex Twirl
+Gold Ring
+Item Level: 79
+Implicits: 1
+8% increased Rarity of Items found
++134 to Accuracy Rating
++44 to maximum Life
++19 to Intelligence
++28% to Fire Resistance
++22% to Lightning Resistance
+    </Item>
+    <Item id="9">
+Rarity: RARE
+Gale Charm
+Jade Amulet
+Item Level: 50
+Implicits: 1
++15 to Dexterity
++50 to maximum Life
++25 to Intelligence
++30% to Fire Resistance
++30% to Lightning Resistance
+    </Item>
+    <Item id="10">
+Rarity: RARE
+Rage Snare
+Ornate Belt
+Item Level: 68
+Implicits: 2
+Has 2 Charm Slots
+12% reduced Charm Charges used
++154 to maximum Life
+27% increased Flask Mana Recovery rate
++16% to Fire Resistance
++31% to Cold Resistance
+    </Item>
+    <ItemSet id="1" useSecondWeaponSet="false" weaponSet="1" title="Default">
+      <Slot name="Weapon 1" itemId="1"/>
+      <Slot name="Weapon 2" itemId="2"/>
+      <Slot name="Helmet" itemId="3"/>
+      <Slot name="Body Armour" itemId="4"/>
+      <Slot name="Gloves" itemId="5"/>
+      <Slot name="Boots" itemId="6"/>
+      <Slot name="Ring 1" itemId="7"/>
+      <Slot name="Ring 2" itemId="8"/>
+      <Slot name="Amulet" itemId="9"/>
+      <Slot name="Belt" itemId="10"/>
+    </ItemSet>
+  </Items>
+  <Notes>Level 50 Shadow Assassin — campaign-ready rare-gear revision. 9 skill gems + weapon default Dagger Stab (10 active skills). Main Viper Strike poison links; Shroud for Stealth/Ambush; Blade of Night clear; Shadow Extraction shades; Ethereal Knives/Shrapnel Trap/Freezing Trap impale tools; Whispers of the Damned empower; Shadow Assault burst. 10 ex total budget: Demon Slicer 1, Maelström Razor 1, Eagle Crown 1, Chimeric Sanctuary 1, Plaguefinger 2, Anarchy March 1, Icefang Orbit 1, Vortex Twirl 1, Rage Snare 1; Gale Charm is a legal campaign-found amulet (0 ex). Purchased items are Trade2 securable listings with seller account names and indexed timestamps. Tree routed with pob2 tree route (71 shared + 4 ascendancy points).</Notes>
+</PathOfBuilding2>

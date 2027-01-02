@@ -1,0 +1,1008 @@
+{
+  "title": "Level 50 Shadow Assassin — Campaign Viper Strike Poison Daggers",
+  "subtitle": "Campaign-ready version with physical-damage daggers, Plaguefinger and Icefang Orbit; all items usable at level 50",
+  "league": "Conquerors of Wraeclast",
+  "realm": "International default",
+  "budget_ex": 10,
+  "spare_passive_points": 2,
+  "price_checked_at": "2027-01-01T06:44:00Z",
+  "price_sources": "Trade2 securable listings (seller account names and indexed timestamps included)",
+  "price_note": "Listing ages are relative to the price-check timestamp. Trade availability changes; re-check live before buying. Self-found amulet has no seller/listing.",
+  "items": {
+    "Demon Slicer": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller mininoobkilla#8103 · listed 1d 3h ago",
+      "note": "Indexed 2026-12-31T03:08:49Z · iLvl 43 · required level 39",
+      "icon": "item_icons/demon_slicer.webp",
+      "stats": [
+        {
+          "label": "Physical Damage",
+          "value": "21-54 (base 13-34, 58% increased)"
+        },
+        {
+          "label": "Attacks per Second",
+          "value": "1.70 (base 1.701)"
+        },
+        {
+          "label": "Critical Hit Chance",
+          "value": "15.00%"
+        },
+        {
+          "label": "Accuracy Rating",
+          "value": "+141"
+        },
+        {
+          "label": "Approx. Hit DPS",
+          "value": "64 (physical)"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 39, 46 Dex, 33 Int"
+        }
+      ],
+      "level_req": 39,
+      "listing": {
+        "seller": "mininoobkilla#8103",
+        "indexed": "2026-12-31T03:08:49Z",
+        "age_at_price_check": "1d 3h"
+      }
+    },
+    "Maelström Razor": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller circadian24-7#6679 · listed 5m ago",
+      "note": "Indexed 2027-01-01T06:38:11Z · iLvl 20 · required level 20",
+      "icon": "item_icons/maelstrom_razor.webp",
+      "stats": [
+        {
+          "label": "Physical Damage",
+          "value": "15-32 (base 9-20, 62% increased)"
+        },
+        {
+          "label": "Fire Damage",
+          "value": "6-8 (added)"
+        },
+        {
+          "label": "Cold Damage",
+          "value": "4-9 (added)"
+        },
+        {
+          "label": "Attacks per Second",
+          "value": "1.80 (base 1.799)"
+        },
+        {
+          "label": "Critical Hit Chance",
+          "value": "15.00%"
+        },
+        {
+          "label": "Critical Damage Bonus",
+          "value": "+11%"
+        },
+        {
+          "label": "Melee Skill Levels",
+          "value": "+1"
+        },
+        {
+          "label": "Approx. Hit DPS",
+          "value": "42 (physical)"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 20, 25 Dex, 19 Int"
+        }
+      ],
+      "level_req": 20,
+      "listing": {
+        "seller": "circadian24-7#6679",
+        "indexed": "2027-01-01T06:38:11Z",
+        "age_at_price_check": "5m"
+      }
+    },
+    "Eagle Crown": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller erykk605#9510 · listed 5d 9h ago",
+      "note": "Indexed 2026-12-26T21:12:45Z · iLvl 55 · required level 28",
+      "icon": "item_icons/eagle_crown.webp",
+      "stats": [
+        {
+          "label": "Evasion Rating",
+          "value": "119 (75 base, 58% increased)"
+        },
+        {
+          "label": "Energy Shield",
+          "value": "43 (27 base, 58% increased)"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 28, 23 Dex, 23 Int"
+        }
+      ],
+      "level_req": 28,
+      "listing": {
+        "seller": "erykk605#9510",
+        "indexed": "2026-12-26T21:12:45Z",
+        "age_at_price_check": "5d 9h"
+      }
+    },
+    "Chimeric Sanctuary": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller spiritweaver#2563 · listed 14d 11h ago",
+      "note": "Indexed 2026-12-17T19:06:40Z · iLvl 36 · required level 11",
+      "icon": "item_icons/chimeric_sanctuary.webp",
+      "stats": [
+        {
+          "label": "Evasion Rating",
+          "value": "124 (PoB2 computed)"
+        },
+        {
+          "label": "Deflection Rating",
+          "value": "15% of Evasion Rating"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 11, 21 Dex"
+        }
+      ],
+      "level_req": 11,
+      "listing": {
+        "seller": "spiritweaver#2563",
+        "indexed": "2026-12-17T19:06:40Z",
+        "age_at_price_check": "14d 11h"
+      }
+    },
+    "Plaguefinger": {
+      "cost_ex": 2,
+      "source": "Trade2 securable · seller oreo#6637 · listed 3m ago",
+      "note": "Indexed 2027-01-01T06:40:18Z · iLvl 78 · required level 4",
+      "icon": "item_icons/plaguefinger.webp",
+      "stats": [
+        {
+          "label": "Evasion Rating",
+          "value": "12 (9 base, 36% increased)"
+        },
+        {
+          "label": "Energy Shield",
+          "value": "8 (6 base, 36% increased)"
+        },
+        {
+          "label": "Attack Speed",
+          "value": "+5%"
+        },
+        {
+          "label": "Poison on Hit",
+          "value": "24% chance"
+        },
+        {
+          "label": "Rune",
+          "value": "+40 maximum Mana; Bonded: +20 Life and +20 Mana"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 4, 6 Dex, 6 Int"
+        }
+      ],
+      "level_req": 4,
+      "listing": {
+        "seller": "oreo#6637",
+        "indexed": "2027-01-01T06:40:18Z",
+        "age_at_price_check": "3m"
+      }
+    },
+    "Anarchy March": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller semivivus8#5703 · listed 3h 44m ago",
+      "note": "Indexed 2027-01-01T02:59:18Z · iLvl 76 · required level 45",
+      "icon": "item_icons/anarchy_march.webp",
+      "stats": [
+        {
+          "label": "Evasion Rating",
+          "value": "148 (PoB2 computed)"
+        },
+        {
+          "label": "Energy Shield",
+          "value": "46 (PoB2 computed)"
+        },
+        {
+          "label": "Movement Speed",
+          "value": "+25%"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 45, 34 Dex, 34 Int"
+        }
+      ],
+      "level_req": 45,
+      "listing": {
+        "seller": "semivivus8#5703",
+        "indexed": "2027-01-01T02:59:18Z",
+        "age_at_price_check": "3h 44m"
+      }
+    },
+    "Icefang Orbit": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller spacebear_97#3343 · listed 5h 20m ago",
+      "note": "Indexed 2027-01-01T01:23:09Z · iLvl 53 · required level 1",
+      "icon": "item_icons/icefang_orbit.webp",
+      "stats": [
+        {
+          "label": "Physical Damage to Attacks",
+          "value": "7-15 (1-4 implicit + 6-11 explicit)"
+        },
+        {
+          "label": "Dexterity",
+          "value": "+25"
+        },
+        {
+          "label": "Poison Magnitude",
+          "value": "+33%"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 1"
+        }
+      ],
+      "level_req": 1,
+      "listing": {
+        "seller": "spacebear_97#3343",
+        "indexed": "2027-01-01T01:23:09Z",
+        "age_at_price_check": "5h 20m"
+      }
+    },
+    "Vortex Twirl": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller gizmo161#1162 · listed 1d 18h ago",
+      "note": "Indexed 2026-12-30T12:22:01Z · iLvl 79 · required level 40",
+      "icon": "item_icons/vortex_twirl.webp",
+      "stats": [
+        {
+          "label": "Accuracy Rating",
+          "value": "+134"
+        },
+        {
+          "label": "Intelligence",
+          "value": "+19"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 40"
+        }
+      ],
+      "level_req": 40,
+      "listing": {
+        "seller": "gizmo161#1162",
+        "indexed": "2026-12-30T12:22:01Z",
+        "age_at_price_check": "1d 18h"
+      }
+    },
+    "Gale Charm": {
+      "cost_ex": 0,
+      "source": "Self-found / campaign drop",
+      "note": "No seller or trade listing · legal campaign rare · required level 8",
+      "icon": "item_icons/gale_charm.webp",
+      "stats": [
+        {
+          "label": "Dexterity",
+          "value": "+15 (implicit)"
+        },
+        {
+          "label": "Intelligence",
+          "value": "+25"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 8"
+        }
+      ],
+      "level_req": 8,
+      "listing": null
+    },
+    "Rage Snare": {
+      "cost_ex": 1,
+      "source": "Trade2 securable · seller iqbalmasmin#4436 · listed 2h 8m ago",
+      "note": "Indexed 2027-01-01T04:35:29Z · iLvl 68 · required level 31",
+      "icon": "item_icons/rage_snare.webp",
+      "stats": [
+        {
+          "label": "Charm Slots",
+          "value": "2 (implicit)"
+        },
+        {
+          "label": "Charm Charges",
+          "value": "12% reduced Charm Charges used (implicit)"
+        },
+        {
+          "label": "Requires",
+          "value": "Level 31"
+        }
+      ],
+      "level_req": 31,
+      "listing": {
+        "seller": "iqbalmasmin#4436",
+        "indexed": "2027-01-01T04:35:29Z",
+        "age_at_price_check": "2h 8m"
+      }
+    }
+  },
+  "ascendancy": [
+    {
+      "points": 2,
+      "path": "#42596 Poison Damage -> #22050 Lethal Venom",
+      "why": "Poisons deal damage 30% faster; 50% chance on expiry to re-inflict as 16s Necrotic Poison."
+    },
+    {
+      "points": 2,
+      "path": "#49159 Crit vs Unique -> #12799 Reaper's Touch",
+      "why": "15% more damage vs Rare/Unique enemies; gains Reaper's Touch stacks from slain Rare/Unique enemies."
+    }
+  ],
+  "next_ascendancy": "#25344 Reduced Enemy Detection Range -> #11312 Into the Shadows -> #40007 Movement Speed while Stealthed -> #63282 Dark Fortune (4 points, third trial).",
+  "key_notables": [
+    "Low Tolerance",
+    "Leeching Toxins",
+    "Crippling Toxins",
+    "Building Toxins",
+    "Blighted Blade",
+    "Assassinate",
+    "From the Shadows",
+    "Nimble Hands",
+    "Shadewalk",
+    "Adrenaline Rush",
+    "Reaping"
+  ],
+  "red_gate": {
+    "required": true,
+    "gate_key": "ad1308b83ef9",
+    "core": [
+      {
+        "source": "Assassin: Lethal Venom",
+        "detail": "Non-Necrotic Poison limit and 50% chance to re-inflict as 16s Necrotic Poison on expiry are not parsed by PoB2 (DPS/mechanics uncertain)."
+      },
+      {
+        "source": "Assassin: Reaper's Touch",
+        "detail": "Gain 1 Reaper's Touch per Power of slain Rare/Unique enemies is not parsed (panel likely understated; native config hint conditionEnemyRareOrUnique)."
+      }
+    ],
+    "impactful": [
+      "Assassinate: 10% increased Critical Hit Chance against targets on Low Life (native config hint conditionEnemyLowLife)",
+      "Assassinate: Recover 10 Mana when you Kill an Enemy with a Critical Hit",
+      "Blighted Blade: 50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills",
+      "Crippling Toxins: 25% chance for Attacks to Maim on Hit against Poisoned Enemies (native config hint conditionEnemyMaimed)",
+      "From the Shadows: 30% increased Damage with Ambushing Skills",
+      "Leeching Toxins: Recover 3% of maximum Life on Killing a Poisoned Enemy",
+      "Demon Slicer: Ambushing Hits with this Weapon inflict Corrupted Blood equal to 22% of Damage dealt",
+      "Maelström Razor: Ambushing Strikes are Lunaris Boosted"
+    ]
+  },
+  "upgrade_priorities": [
+    "Raise Fire and Lightning resistance first with campaign/self-found rares, runes, and charms before maps.",
+    "Replace self-found amulet/belt with cap-res + life/attribute rares.",
+    "Add the 4th support socket with a Greater Jeweller's Orb.",
+    "Add Despair or Assassin's Mark once intelligence/gear supports it.",
+    "Upgrade weapons toward higher flat elemental/physical damage and attack speed."
+  ],
+  "caveats": [
+    "Every equipped item has a required level of 50 or lower and the final PoB2 build has no attribute/requirement warnings.",
+    "PoB2 applies the endgame -60% resistance penalty even at level 50; the tool warns to calibrate resistancePenalty for the current campaign act.",
+    "Deflection/EHP weighting: raw max hit is 1,219 Physical / 1,219 Elemental; Total EHP 1,333 includes small evade/deflect weighting.",
+    "Mana is sustainable at +0 gem level; Viper Strike hits the OOM redline at +2 gem level (max sustainable delta +1).",
+    "Campaign Spirit (+100 total) is not allocated in this baseline; no persistent Spirit buffs are enabled.",
+    "Gems are treated as campaign drops/uncut gems and are not counted in the 10 ex gear budget."
+  ],
+  "files": {
+    "plan": "shadow_assassin_l50_10ex_plan.md",
+    "gear": "shadow_assassin_l50_10ex_gear.html",
+    "sheet": "shadow_assassin_l50_10ex_character_sheet.html",
+    "build": "shadow_assassin_l50_10ex.build",
+    "xml": "shadow_assassin_l50_10ex.xml",
+    "code": "shadow_assassin_l50_10ex_code.txt",
+    "summary": "shadow_assassin_l50_10ex_summary.json",
+    "tree_en_svg": "shadow_assassin_l50_10ex_tree_en.svg"
+  },
+  "skill_order": {
+    "clear": {
+      "title": "Clear",
+      "summary": "Use Shroud to enter Stealth, Ambush with Blade of Night to clear packs and apply Engulfed in Darkness, then use Shadow Extraction on survivors.",
+      "steps": [
+        {
+          "order": 1,
+          "skill": "Shroud",
+          "gem_level": "4",
+          "role": "Enter Stealth / move between packs",
+          "gems": [
+            {
+              "name": "Shroud",
+              "kind": "Active",
+              "note": "Enter Stealth; Ambush kill resets cooldown"
+            },
+            {
+              "name": "Magnified Area I",
+              "kind": "Support",
+              "note": "Larger area"
+            },
+            {
+              "name": "Conceal",
+              "kind": "Support",
+              "note": "Stealth/Darkness utility"
+            }
+          ],
+          "rotation": "Use Shroud to enter Stealth and position before the pack. An Ambush kill resets Shroud so you can chain packs."
+        },
+        {
+          "order": 2,
+          "skill": "Blade of Night",
+          "gem_level": "12",
+          "role": "Ambush clear",
+          "gems": [
+            {
+              "name": "Blade of Night",
+              "kind": "Active",
+              "note": "Ambush clears packs and applies Engulfed in Darkness"
+            },
+            {
+              "name": "Rapid Attacks I",
+              "kind": "Support",
+              "note": "Faster attacks"
+            },
+            {
+              "name": "Momentum",
+              "kind": "Support",
+              "note": "Attack speed / movement utility"
+            }
+          ],
+          "rotation": "Ambush from Stealth into the pack. Blade of Night sweeps the group and applies Engulfed in Darkness."
+        },
+        {
+          "order": 3,
+          "skill": "Shadow Extraction",
+          "gem_level": "12",
+          "role": "Finish survivors",
+          "gems": [
+            {
+              "name": "Shadow Extraction",
+              "kind": "Active",
+              "note": "Consumes Engulfed in Darkness; creates Shades"
+            },
+            {
+              "name": "Rapid Attacks I",
+              "kind": "Support",
+              "note": "Faster attacks"
+            },
+            {
+              "name": "Close Combat I",
+              "kind": "Support",
+              "note": "Close-range damage"
+            }
+          ],
+          "rotation": "If anything survives the Ambush, use Shadow Extraction to consume Engulfed in Darkness and create Shades that finish the target."
+        },
+        {
+          "order": 4,
+          "skill": "Dagger Stab",
+          "gem_level": "12",
+          "role": "Optional filler / trap trigger",
+          "gems": [
+            {
+              "name": "Dagger Stab",
+              "kind": "Active",
+              "note": "Weapon default attack; no supports"
+            }
+          ],
+          "rotation": "Optional filler to finish stragglers or trigger traps while moving; repeat the loop when Shroud is ready."
+        }
+      ]
+    },
+    "single_target": {
+      "title": "Single Target",
+      "summary": "Empower with Whispers of the Damned, enter Stealth with Shroud, stack Impales with Shrapnel Trap (or Ethereal Knives), detonate with Freezing Trap, then Ambush with Viper Strike and Shadow Assault.",
+      "steps": [
+        {
+          "order": 1,
+          "skill": "Whispers of the Damned",
+          "gem_level": "12",
+          "role": "Empower opener",
+          "gems": [
+            {
+              "name": "Whispers of the Damned",
+              "kind": "Active",
+              "note": "Empowers subsequent attacks with extra Chaos damage"
+            },
+            {
+              "name": "Magnified Area I",
+              "kind": "Support",
+              "note": "Larger warcry area"
+            }
+          ],
+          "rotation": "Cast before the burst to empower subsequent attacks. It does not break Stealth."
+        },
+        {
+          "order": 2,
+          "skill": "Shroud",
+          "gem_level": "4",
+          "role": "Enter Stealth",
+          "gems": [
+            {
+              "name": "Shroud",
+              "kind": "Active",
+              "note": "Enter Stealth; traps placed in Stealth do not break it"
+            },
+            {
+              "name": "Magnified Area I",
+              "kind": "Support",
+              "note": "Larger area"
+            },
+            {
+              "name": "Conceal",
+              "kind": "Support",
+              "note": "Stealth/Darkness utility"
+            }
+          ],
+          "rotation": "Enter Stealth and close to medium range before the Ambush sequence."
+        },
+        {
+          "order": 3,
+          "skill": "Shrapnel Trap",
+          "gem_level": "12",
+          "role": "Stack Impale (1-4x)",
+          "gems": [
+            {
+              "name": "Shrapnel Trap",
+              "kind": "Active",
+              "note": "Stack Impale from Stealth"
+            },
+            {
+              "name": "Brutality I",
+              "kind": "Support",
+              "note": "Physical damage"
+            },
+            {
+              "name": "Rearm I",
+              "kind": "Support",
+              "note": "Hazard rearm utility"
+            }
+          ],
+          "rotation": "Throw 1-4 Shrapnel Traps while in Stealth to stack Impales on the boss."
+        },
+        {
+          "order": 4,
+          "skill": "Ethereal Knives",
+          "gem_level": "12",
+          "role": "Alternative Impale (1-2x)",
+          "gems": [
+            {
+              "name": "Ethereal Knives",
+              "kind": "Active",
+              "note": "Ranged Spectral Impale from Stealth"
+            },
+            {
+              "name": "Longshot I",
+              "kind": "Support",
+              "note": "Ranged damage"
+            },
+            {
+              "name": "Ricochet I",
+              "kind": "Support",
+              "note": "Projectile ricochet"
+            }
+          ],
+          "rotation": "Alternative to Shrapnel Trap: throw Ethereal Knives 1-2 times from Stealth to apply Spectral Impales without breaking Stealth."
+        },
+        {
+          "order": 5,
+          "skill": "Freezing Trap",
+          "gem_level": "12",
+          "role": "Detonate Impales (1-2x)",
+          "gems": [
+            {
+              "name": "Freezing Trap",
+              "kind": "Active",
+              "note": "Extracts Impales for ice bursts and freeze"
+            },
+            {
+              "name": "Ice Bite I",
+              "kind": "Support",
+              "note": "Cold / freeze support"
+            }
+          ],
+          "rotation": "Use 1-2 Freezing Traps on tougher enemies to consume Impales and create ice bursts."
+        },
+        {
+          "order": 6,
+          "skill": "Viper Strike",
+          "gem_level": "12",
+          "role": "Ambush single-target attack",
+          "gems": [
+            {
+              "name": "Viper Strike",
+              "kind": "Active",
+              "note": "Ambush triggers Virulent Burst"
+            },
+            {
+              "name": "Deadly Poison II",
+              "kind": "Support",
+              "note": "+100% poison magnitude"
+            },
+            {
+              "name": "Swift Affliction II",
+              "kind": "Support",
+              "note": "DoT damage / ailment effect"
+            },
+            {
+              "name": "Escalating Poison",
+              "kind": "Support",
+              "note": "+1 poison stack"
+            }
+          ],
+          "rotation": "Ambush from Stealth with Viper Strike; it triggers Virulent Burst and detonates the trap setup."
+        },
+        {
+          "order": 7,
+          "skill": "Shadow Assault",
+          "gem_level": "12",
+          "role": "Ambush burst / Shades",
+          "gems": [
+            {
+              "name": "Shadow Assault",
+              "kind": "Active",
+              "note": "Ambush burst; Crescendo II repeats final strike"
+            },
+            {
+              "name": "Crescendo II",
+              "kind": "Support",
+              "note": "Repeats final strike"
+            },
+            {
+              "name": "Close Combat I",
+              "kind": "Support",
+              "note": "Close-range damage"
+            }
+          ],
+          "rotation": "Ambush in with Shadow Assault. Crescendo II repeats the final strike and existing Shades repeat the dash."
+        },
+        {
+          "order": 8,
+          "skill": "Blade of Night",
+          "gem_level": "12",
+          "role": "Apply Engulfed in Darkness",
+          "gems": [
+            {
+              "name": "Blade of Night",
+              "kind": "Active",
+              "note": "Applies Engulfed in Darkness"
+            },
+            {
+              "name": "Rapid Attacks I",
+              "kind": "Support",
+              "note": "Faster attacks"
+            },
+            {
+              "name": "Momentum",
+              "kind": "Support",
+              "note": "Attack speed / movement utility"
+            }
+          ],
+          "rotation": "One hit to apply Engulfed in Darkness for Shadow Extraction."
+        },
+        {
+          "order": 9,
+          "skill": "Shadow Extraction",
+          "gem_level": "12",
+          "role": "Create Shades (1-3x)",
+          "gems": [
+            {
+              "name": "Shadow Extraction",
+              "kind": "Active",
+              "note": "Consumes Engulfed in Darkness; creates Shades"
+            },
+            {
+              "name": "Rapid Attacks I",
+              "kind": "Support",
+              "note": "Faster attacks"
+            },
+            {
+              "name": "Close Combat I",
+              "kind": "Support",
+              "note": "Close-range damage"
+            }
+          ],
+          "rotation": "Use 1-3 times on bosses after Engulfed in Darkness. Repeat from Shroud when it comes off cooldown."
+        }
+      ],
+      "notes": [
+        "Shroud is the allocated Stealth skill; Ambush is the attack-from-Stealth mechanic that Shroud enables.",
+        "The saved level-50 build uses all 9 skill gem slots plus two item/weapon-granted skills (Dagger Stab and Serpent Bearer) = 11 active skills.",
+        "Ethereal Knives is an alternative to Shrapnel Trap; use one or the other in the Impale step.",
+        "Gems are treated as campaign drops/uncut gems and are not counted in the 10 ex gear budget."
+      ]
+    }
+  },
+  "icon_credit": "Item art downloaded from the poe2db.tw CDN (Path of Exile 2 item assets) and stored locally under builds/item_icons/.",
+  "character_level": 50,
+  "skill_icons": {
+    "Viper Strike": "skill_icons/viper_strike.webp",
+    "Dagger Stab": "skill_icons/dagger_stab.webp",
+    "Deadly Poison II": "skill_icons/deadly_poison_ii.webp",
+    "Swift Affliction II": "skill_icons/swift_affliction_ii.webp",
+    "Escalating Poison": "skill_icons/escalating_poison.webp",
+    "Shroud": "skill_icons/shroud.webp",
+    "Blade of Night": "skill_icons/blade_of_night.webp",
+    "Shadow Extraction": "skill_icons/shadow_extraction.webp",
+    "Ethereal Knives": "skill_icons/ethereal_knives.webp",
+    "Shrapnel Trap": "skill_icons/shrapnel_trap.webp",
+    "Freezing Trap": "skill_icons/freezing_trap.webp",
+    "Whispers of the Damned": "skill_icons/whispers_of_the_damned.webp",
+    "Shadow Assault": "skill_icons/shadow_assault.webp",
+    "Magnified Area I": "skill_icons/magnified_area_i.webp",
+    "Conceal": "skill_icons/conceal.webp",
+    "Rapid Attacks I": "skill_icons/rapid_attacks_i.webp",
+    "Momentum": "skill_icons/momentum.webp",
+    "Close Combat I": "skill_icons/close_combat_i.webp",
+    "Longshot I": "skill_icons/longshot_i.webp",
+    "Ricochet I": "skill_icons/ricochet_i.webp",
+    "Brutality I": "skill_icons/brutality_i.webp",
+    "Rearm I": "skill_icons/rearm_i.webp",
+    "Ice Bite I": "skill_icons/ice_bite_i.webp",
+    "Crescendo II": "skill_icons/crescendo_ii.webp"
+  },
+  "allocated_groups": [
+    {
+      "group": "Viper Strike",
+      "label": "Main skill group",
+      "role": "Main poison attack. Ambush dashes in and triggers Virulent Burst; used for single target and as a pack finisher.",
+      "gems": [
+        {
+          "name": "Viper Strike",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Main poison attack; Ambush triggers Virulent Burst"
+        },
+        {
+          "name": "Deadly Poison II",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "+100% poison magnitude"
+        },
+        {
+          "name": "Swift Affliction II",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "+30% damage over time and +30% damaging ailment effect"
+        },
+        {
+          "name": "Escalating Poison",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "+1 poison stack, 20% shorter poison duration"
+        }
+      ]
+    },
+    {
+      "group": "Shroud",
+      "label": "Stealth / Ambush mobility",
+      "role": "Enters Stealth, dashes, Blinds nearby enemies, creates a Shade, and enables Ambush attacks. Kept low level to reduce Mana cost.",
+      "gems": [
+        {
+          "name": "Shroud",
+          "kind": "Active",
+          "level": "4",
+          "quality": "0",
+          "role": "Enter Stealth / dash; enables Ambush attacks; kill resets cooldown"
+        },
+        {
+          "name": "Magnified Area I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Increases Shroud area"
+        },
+        {
+          "name": "Conceal",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Adds Darkness / stealth utility"
+        }
+      ]
+    },
+    {
+      "group": "Blade of Night",
+      "label": "Ambush clear",
+      "role": "Ambushing dagger sweep that clears packs and applies Engulfed in Darkness for Shadow Extraction.",
+      "gems": [
+        {
+          "name": "Blade of Night",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Ambush clear; applies Engulfed in Darkness"
+        },
+        {
+          "name": "Rapid Attacks I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Faster attacks"
+        },
+        {
+          "name": "Momentum",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Attack speed / movement utility"
+        }
+      ]
+    },
+    {
+      "group": "Shadow Extraction",
+      "label": "Shades / boss burst",
+      "role": "Consumes Engulfed in Darkness to create Shades that backstab; use 1-3 times on bosses while Shroud recharges.",
+      "gems": [
+        {
+          "name": "Shadow Extraction",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Consume Engulfed in Darkness; create Shades and backstab"
+        },
+        {
+          "name": "Rapid Attacks I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Faster attacks"
+        },
+        {
+          "name": "Close Combat I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "More damage at close range"
+        }
+      ]
+    },
+    {
+      "group": "Ethereal Knives",
+      "label": "Ranged Impale alternative",
+      "role": "Throw knives from Stealth to apply Spectral Impales without breaking Stealth; alternative to Shrapnel Trap.",
+      "gems": [
+        {
+          "name": "Ethereal Knives",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Ranged Impale stacking from Stealth"
+        },
+        {
+          "name": "Longshot I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Damage at range"
+        },
+        {
+          "name": "Ricochet I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Projectile chain/ricochet"
+        }
+      ]
+    },
+    {
+      "group": "Shrapnel Trap",
+      "label": "Impale stacking",
+      "role": "Throw 1-4 traps from Stealth to stack Impales for Viper Strike / Freezing Trap detonation.",
+      "gems": [
+        {
+          "name": "Shrapnel Trap",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Stack Impale (1-4x from Stealth)"
+        },
+        {
+          "name": "Brutality I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Physical damage support"
+        },
+        {
+          "name": "Rearm I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Hazard rearm utility"
+        }
+      ]
+    },
+    {
+      "group": "Freezing Trap",
+      "label": "Impale detonation",
+      "role": "Consumes Impales to create ice bursts and freeze; use 1-2 times on tougher enemies.",
+      "gems": [
+        {
+          "name": "Freezing Trap",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Detonate Impales; ice bursts and freeze"
+        },
+        {
+          "name": "Ice Bite I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Cold / freeze support"
+        }
+      ]
+    },
+    {
+      "group": "Whispers of the Damned",
+      "label": "Empower opener",
+      "role": "Warcry that links enemies and empowers subsequent attacks with extra Chaos damage; does not break Stealth.",
+      "gems": [
+        {
+          "name": "Whispers of the Damned",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Empowers subsequent attacks with extra Chaos damage"
+        },
+        {
+          "name": "Magnified Area I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Increases warcry area"
+        }
+      ]
+    },
+    {
+      "group": "Shadow Assault",
+      "label": "Ambush burst",
+      "role": "Ambushing strike that repeats its final strike with Crescendo II and has Shades dash through the target.",
+      "gems": [
+        {
+          "name": "Shadow Assault",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Ambush burst; final strike repeat via Crescendo II; Shades repeat dash"
+        },
+        {
+          "name": "Crescendo II",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "Repeats final strike"
+        },
+        {
+          "name": "Close Combat I",
+          "kind": "Support",
+          "level": "1",
+          "quality": "0",
+          "role": "More damage at close range"
+        }
+      ]
+    },
+    {
+      "group": "Dagger Stab",
+      "label": "Weapon default attack",
+      "role": "Free weapon default skill. Optional filler/straggler kill or trap trigger; no support gems allocated.",
+      "gems": [
+        {
+          "name": "Dagger Stab",
+          "kind": "Active",
+          "level": "12",
+          "quality": "0",
+          "role": "Weapon default dagger attack; no supports"
+        }
+      ]
+    }
+  ],
+  "weapon_default_skill": "Dagger Stab",
+  "skill_slot_count": 9
+}

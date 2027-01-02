@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 50 Shadow Assassin — Campaign Viper Strike Poison Daggers — Character Sheet</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1c232d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #9da7b3;
+  --accent: #d6b36a;
+  --accent-2: #7ee0c3;
+  --red: #ff7b72;
+  --orange: #f0883e;
+  --blue: #79c0ff;
+  --purple: #d2a8ff;
+  --green: #7ee787;
+  --shadow: 0 10px 30px rgba(0,0,0,.28);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #1a2333 0, var(--bg) 42rem);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 60px; }
+header.top { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 22px; }
+h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; letter-spacing: .01em; }
+h3 { margin: 0 0 8px; font-size: 1rem; }
+.sub { color: var(--muted); margin: 0; }
+.meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.badge, .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-size: .78rem; white-space: nowrap;
+}
+.badge.gold { border-color: #6b5522; color: #f0d48a; background: #2a2110; }
+.badge.rare { border-color: #6b5b1f; color: #f5e27a; background: #262210; }
+.badge.unique { border-color: #7c4b1f; color: #ffb86b; background: #2b1b0f; }
+.badge.free { border-color: #285a40; color: #8ee6b0; background: #10251a; }
+.badge.budget { border-color: #6b5522; color: #f0d48a; background: #2a2110; font-weight: 700; }
+.badge.warn { border-color: #6b3a2b; color: #ffb2a8; background: #2a1512; }
+.nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.nav-links a { padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.panel {
+  background: linear-gradient(180deg, var(--panel), #141a21);
+  border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.stat-card { min-height: 108px; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.stat-value { font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 750; line-height: 1.1; margin-top: 4px; }
+.stat-note { color: var(--muted); font-size: .78rem; margin-top: 6px; }
+.big { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 700; }
+.muted { color: var(--muted); }
+.section { margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #252c35; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.url { word-break: break-all; }
+.item-card { display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+.item-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--border); }
+.item-card.unique::before { background: var(--orange); }
+.item-card.rare::before { background: var(--accent); }
+.item-card.magic::before { background: var(--blue); }
+.item-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding-left: 6px; }
+.item-slot { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; }
+.item-name { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+.item-base { color: var(--muted); font-size: .84rem; margin-top: 2px; }
+.cost { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.cost.free { color: var(--green); }
+.mods { list-style: none; margin: 0; padding: 0 0 0 6px; display: grid; gap: 3px; font-size: .86rem; }
+.mods li { color: #cfd8e3; }
+.mods li.implicit { color: #9ecbff; }
+.tag { display: inline-block; font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; border: 1px solid #2c4a6b; color: #9ecbff; background: #112033; border-radius: 4px; padding: 1px 5px; margin-right: 5px; vertical-align: 1px; }
+.bar-track { height: 10px; background: #222a35; border-radius: 999px; overflow: hidden; border: 1px solid #2c3540; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.bar-fire { background: linear-gradient(90deg, #ff7b72, #ffb86b); }
+.bar-cold { background: linear-gradient(90deg, #79c0ff, #a5e5ff); }
+.bar-light { background: linear-gradient(90deg, #d2a8ff, #f0d48a); }
+.bar-chaos { background: linear-gradient(90deg, #7ee787, #7ee0c3); }
+.bar-row { display: grid; grid-template-columns: 78px 1fr 110px; gap: 10px; align-items: center; margin: 7px 0; font-size: .88rem; }
+.budget-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); background: #202833; }
+.budget-seg { height: 100%; }
+.budget-seg:nth-child(1) { background: #f0883e; }
+.budget-seg:nth-child(2) { background: #d6b36a; }
+.budget-seg:nth-child(3) { background: #79c0ff; }
+.budget-seg:nth-child(4) { background: #d2a8ff; }
+.budget-seg:nth-child(5) { background: #7ee787; }
+.budget-seg:nth-child(6) { background: #ffb86b; }
+.budget-seg:nth-child(7) { background: #7ee0c3; }
+.budget-seg:nth-child(8) { background: #ff9bc2; }
+ul.clean { margin: 6px 0 0; padding-left: 18px; }
+ul.clean li { margin: 4px 0; }
+.callout { border-left: 4px solid var(--orange); background: #21160f; padding: 12px 14px; border-radius: 8px; }
+.callout.info { border-left-color: var(--blue); background: #101d2b; }
+.callout.good { border-left-color: var(--green); background: #10251a; }
+code { background: #0b1017; border: 1px solid #26303a; border-radius: 4px; padding: 1px 5px; font-size: .86em; }
+.tree-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #0b1017; }
+/* Inventory-screen style gear panel */
+.inventory-wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); gap: 16px; align-items: start; }
+.inventory-panel {
+  background: linear-gradient(180deg, #1c1813, #0e0b08);
+  border: 1px solid #5a4a34;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #2b2319, var(--shadow);
+  position: relative;
+}
+.inventory-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.inventory-title { color: #ead9b8; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.inventory-sub { color: #a99b84; font-size: .76rem; }
+.equip-stage { display: flex; justify-content: center; padding: 8px 0 4px; }
+.equip-grid {
+  display: grid;
+  width: min(100%, 440px);
+  aspect-ratio: 440 / 340;
+  grid-template-columns: 104fr 64fr 96fr 64fr 104fr;
+  grid-template-rows: 88fr 56fr 140fr 48fr;
+  gap: 6px;
+}
+.slot-area-weapon1 { grid-column: 1; grid-row: 1 / span 4; }
+.slot-area-weapon2 { grid-column: 5; grid-row: 1 / span 4; }
+.slot-area-helmet { grid-column: 3; grid-row: 1; }
+.slot-area-ring1 { grid-column: 2; grid-row: 2; }
+.slot-area-amulet { grid-column: 3; grid-row: 2; }
+.slot-area-ring2 { grid-column: 4; grid-row: 2; }
+.slot-area-gloves { grid-column: 2; grid-row: 3 / span 2; }
+.slot-area-body { grid-column: 3; grid-row: 3; }
+.slot-area-boots { grid-column: 4; grid-row: 3 / span 2; }
+.slot-area-belt { grid-column: 3; grid-row: 4; }
+.inv-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 5px;
+  border: 2px solid #3d352a;
+  border-radius: 7px;
+  background: radial-gradient(circle at 50% 45%, #27221c, #100d0a 74%);
+  color: var(--text);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px #221c15;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.inv-slot:hover, .inv-slot:focus-visible, .inv-slot.active {
+  border-color: #d6b36a;
+  box-shadow: 0 0 0 2px rgba(214,179,106,.16), 0 0 20px rgba(214,179,106,.16), inset 0 0 0 1px #2b2319;
+  transform: translateY(-1px);
+  outline: none;
+}
+.inv-slot.rarity-unique { border-color: #8a5621; background: radial-gradient(circle at 50% 45%, #352414, #110c07 74%); }
+.inv-slot.rarity-rare { border-color: #8b7528; background: radial-gradient(circle at 50% 45%, #302b18, #11100a 74%); }
+.inv-slot.rarity-magic { border-color: #365d95; background: radial-gradient(circle at 50% 45%, #18253a, #0b1018 74%); }
+.slot-label {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  z-index: 3;
+  font-size: .52rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #b9a88d;
+  line-height: 1;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.item-art-wrap {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6cf72;
+  flex: 1 1 auto;
+}
+.inv-slot.rarity-unique .item-art-wrap { color: #f0a35a; }
+.item-svg, .item-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 5px 5px rgba(0,0,0,.55)); }
+.inv-cost { display: none; }
+.utility-row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #30271d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.utility-slot {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #3a3024;
+  border-radius: 6px;
+  background: #0f0c09;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f6250;
+  font-size: .5rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.utility-sep { width: 10px; }
+.inventory-details {
+  position: sticky;
+  top: 16px;
+  min-height: 360px;
+  background: linear-gradient(180deg, #17130f, #0d0b08);
+  border: 1px solid #5a4a34;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #29221a, var(--shadow);
+}
+.details-hint { color: #a99b84; font-size: .82rem; line-height: 1.5; }
+.details-head { display: flex; gap: 12px; align-items: center; }
+.details-icon { width: 82px; height: 82px; border: 2px solid #5c4d36; border-radius: 10px; background: radial-gradient(circle at 50% 45%, #2b2720, #100d09 72%); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+.details-icon .item-art-wrap { width: 100%; height: 100%; padding: 4px; background: transparent; }
+.details-title { font-size: 1.1rem; font-weight: 750; color: #f1e6ce; }
+.details-title.unique { color: #ffbd7a; }
+.details-title.rare { color: #f5e27a; }
+.details-base { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.details-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.details-mods { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 5px; font-size: .84rem; color: #d7e0ea; }
+.details-mods li { padding-left: 10px; border-left: 2px solid #2e3946; }
+.details-mods li.implicit { color: #9ecbff; border-left-color: #2c4a6b; }
+.details-note { margin-top: 10px; color: #a99b84; font-size: .76rem; line-height: 1.45; }
+.details-source { margin-top: 10px; color: var(--muted); font-size: .76rem; }
+@media (max-width: 1000px) {
+  .inventory-wrap { grid-template-columns: 1fr; }
+  .inventory-details { position: static; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .equip-grid { gap: 4px; }
+}
+
+.tt-stats { list-style: none; margin: 8px 0 0; padding: 0 0 7px; display: grid; gap: 3px; border-bottom: 1px solid #2a3340; font-size: .78rem; color: #f0d48a; }
+.tt-stats li strong { color: #fff2cc; }
+.details-stats { list-style: none; margin: 12px 0 0; padding: 0 0 10px; display: grid; gap: 5px; border-bottom: 1px solid #2a3340; font-size: .84rem; color: #f0d48a; }
+.details-stats li strong { color: #fff2cc; }
+.rolls-table td:first-child { white-space: nowrap; color: var(--muted); }
+.rolls-table .roll-val { color: #f0d48a; }
+.allocated-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.allocated-group { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.allocated-head { display: flex; gap: 12px; align-items: flex-start; }
+.allocated-active-icon { width: 64px; height: 64px; border: 2px solid #6b5522; border-radius: 8px; padding: 3px; background: radial-gradient(circle at 50% 40%, #2a2110, #100d08 75%); flex: 0 0 auto; }
+.allocated-active-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 5px; }
+.allocated-title { font-size: 1.05rem; font-weight: 750; color: #f1e6ce; }
+.allocated-sublabel { font-size: .78rem; margin-top: 2px; }
+.allocated-role { color: #cfd8e3; font-size: .8rem; margin-top: 6px; }
+.allocated-supports { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #26303a; }
+.allocated-support { display: flex; gap: 9px; align-items: center; }
+.allocated-support-icon { width: 34px; height: 34px; border: 1px solid #285a40; border-radius: 6px; padding: 2px; background: #10251a; flex: 0 0 auto; }
+.allocated-support-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.allocated-support-name { font-size: .84rem; color: #f1e6ce; font-weight: 650; }
+.rotation-icon { width: 44px; height: 44px; border: 2px solid #6b5522; border-radius: 7px; padding: 2px; background: radial-gradient(circle at 50% 40%, #2a2110, #100d08 75%); flex: 0 0 auto; }
+.rotation-icon-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.gem-icon-img { width: 22px; height: 22px; flex: 0 0 auto; object-fit: contain; border-radius: 4px; border: 1px solid #3d5a4a; padding: 1px; background: #0c1410; }
+.gem-pill.active .gem-icon-img { border-color: #6b5522; background: #1b1508; }
+@media (max-width: 760px) { .allocated-grid { grid-template-columns: 1fr; } }
+/* Maxroll-style skill order */
+.skill-order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.skill-plan { background: #141a21; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.skill-plan-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 6px; }
+.skill-plan h3 { margin: 0; font-size: 1.05rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.skill-summary { color: var(--muted); font-size: .82rem; margin: 0 0 8px; }
+.rotation-step { display: flex; gap: 10px; padding: 11px; border: 1px solid #2c3540; border-radius: 10px; background: #10161f; margin-top: 10px; }
+.rotation-num { width: 28px; height: 28px; border-radius: 50%; background: #2a2110; border: 1px solid #6b5522; color: #f0d48a; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto; }
+.rotation-body { min-width: 0; flex: 1; }
+.rotation-head { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; }
+.rotation-head strong { color: #f1e6ce; }
+.rotation-head .muted { font-size: .76rem; }
+.gem-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.gem-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2c4a6b; border-radius: 999px; padding: 3px 9px 3px 5px; background: #101b27; font-size: .76rem; color: #d7e6f4; }
+.gem-pill.active { border-color: #6b5522; background: #2a2110; color: #f0d48a; }
+.gem-pill.support { border-color: #285a40; background: #10251a; color: #c6f0d4; }
+.gem-icon { width: 20px; height: 20px; flex: 0 0 auto; }
+.gem-note { color: var(--muted); font-size: .73rem; margin-top: 5px; }
+.rotation-text { color: #cfd8e3; font-size: .8rem; margin-top: 7px; }
+.plan-notes { margin-top: 12px; padding-top: 10px; border-top: 1px solid #26303a; }
+.plan-notes ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .79rem; }
+.plan-notes li { margin: 4px 0; }
+@media (max-width: 1000px) {
+  .inventory-wrap { grid-template-columns: 1fr; }
+  .inventory-details { position: static; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .skill-order-grid { grid-template-columns: 1fr; }
+  .rolls-table { min-width: 560px; }
+}
+
+.footer { margin-top: 24px; color: var(--muted); font-size: .78rem; }
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 68px 1fr; }
+  .bar-row .bar-value { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Level 50 Shadow Assassin — Campaign Viper Strike Poison Daggers — <span style="color:var(--accent-2)">Character Sheet</span></h1>
+    <p class="sub">Campaign-ready version with physical-damage daggers, Plaguefinger and Icefang Orbit; all items usable at level 50</p>
+    <div class="meta-row">
+      <span class="badge gold">Level 50</span>
+      <span class="badge">Shadow / Assassin</span>
+      <span class="badge">League: Conquerors of Wraeclast</span>
+      <span class="badge budget">Budget: 10 ex</span>
+      <span class="badge warn">Red-text gate: BLOCKED</span>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="shadow_assassin_l50_10ex_gear.html">Selected Gear</a>
+    <a href="shadow_assassin_l50_10ex_tree_en.svg">Tree Overview SVG</a>
+    <a href="shadow_assassin_l50_10ex_plan.md">Written Plan</a>
+  </nav>
+</header>
+
+<div class="grid grid-4">
+  <div class="panel stat-card"><div><div class="stat-label">Full DPS</div><div class="stat-value">1,506</div></div><div class="stat-note">Main skill: Viper Strike poison</div></div>
+  <div class="panel stat-card"><div><div class="stat-label">Total EHP</div><div class="stat-value">1,333</div></div><div class="stat-note">Includes small evade/deflect weighting</div></div>
+  <div class="panel stat-card"><div><div class="stat-label">Life</div><div class="stat-value">1,112</div></div><div class="stat-note">ES 107 · Mana 423</div></div>
+  <div class="panel stat-card"><div><div class="stat-label">Spirit</div><div class="stat-value">0</div></div><div class="stat-note">Campaign Spirit not allocated in baseline</div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <section class="panel">
+    <h2>Attributes</h2>
+    <div class="grid grid-3">
+      <div><div class="stat-label">Strength</div><div class="big">7</div></div>
+      <div><div class="stat-label">Dexterity</div><div class="big">69</div></div>
+      <div><div class="stat-label">Intelligence</div><div class="big">65</div></div>
+    </div>
+    <h3 style="margin-top:16px">Point budget</h3>
+    <table>
+      <tbody>
+        <tr><td>Passive points used</td><td class="num">71</td></tr>
+        <tr><td>Spare passive points</td><td class="num">2</td></tr>
+        <tr><td>Ascendancy points</td><td class="num">4 / 8</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin-top:16px">Simulator warnings</h3>
+    <ul class="clean"><li class="muted">No simulator attribute/requirement warnings.</li></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Resistances</h2>
+    <div class="bar-row"><div>Fire</div><div class="bar-track"><div class="bar-fill bar-fire" style="width:18.7%"></div></div><div class="bar-value">14 / 75% <span class="muted">(missing 61%)</span></div></div>
+    <div class="bar-row"><div>Cold</div><div class="bar-track"><div class="bar-fill bar-cold" style="width:41.3%"></div></div><div class="bar-value">31 / 75% <span class="muted">(missing 44%)</span></div></div>
+    <div class="bar-row"><div>Lightning</div><div class="bar-track"><div class="bar-fill bar-light" style="width:1.3%"></div></div><div class="bar-value">1 / 75% <span class="muted">(missing 74%)</span></div></div>
+    <div class="bar-row"><div>Chaos</div><div class="bar-track"><div class="bar-fill bar-chaos" style="width:0.0%"></div></div><div class="bar-value">0 / 75% <span class="muted">(missing 75%)</span></div></div>
+    <p class="muted" style="font-size:.8rem;margin:12px 0 0">PoB2 applies the endgame −60% resistance penalty even at level 50; the tool warns to calibrate <code>resistancePenalty</code> for the current campaign act. Cold is the weakest slot in this snapshot.</p>
+  </section>
+</div>
+
+<div class="grid grid-2 section">
+  <section class="panel">
+    <h2>Offense</h2>
+    <table><tbody><tr><td>Full DPS</td><td class="num">1,505.8</td></tr><tr><td>Total DoT DPS</td><td class="num">1,451.8</td></tr><tr><td>Combined hit DPS</td><td class="num">14.05</td></tr><tr><td>Total hit DPS</td><td class="num">50.96</td></tr><tr><td>Average damage</td><td class="num">14.05</td></tr><tr><td>Attack speed</td><td class="num">1.81 /s</td></tr><tr><td>Critical hit chance</td><td class="num">13.5%</td></tr><tr><td>Critical damage multiplier</td><td class="num">3.06x</td></tr><tr><td>Hit chance</td><td class="num">90.0%</td></tr><tr><td>Mana cost</td><td class="num">22</td></tr></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Defense</h2>
+    <table><tbody><tr><td>Life (unreserved)</td><td class="num">1,112</td></tr><tr><td>Energy Shield</td><td class="num">107</td></tr><tr><td>Mana</td><td class="num">423</td></tr><tr><td>Mana (unreserved)</td><td class="num">423</td></tr><tr><td>Armour</td><td class="num">0</td></tr><tr><td>Evasion rating</td><td class="num">490</td></tr><tr><td>Evade chance</td><td class="num">5%</td></tr><tr><td>Deflection rating</td><td class="num">74</td></tr><tr><td>Deflect chance</td><td class="num">1%</td></tr><tr><td>Life regeneration</td><td class="num">0.0 /s</td></tr><tr><td>Mana regeneration</td><td class="num">22.8 /s</td></tr><tr><td>Physical max hit</td><td class="num">1,219</td></tr><tr><td>Elemental max hit</td><td class="num">1,219</td></tr><tr><td>Chaos max hit</td><td class="num">1,166</td></tr></tbody></table>
+  </section>
+</div>
+
+<section class="panel section"><h2>Allocated skills and gems</h2><p class="muted" style="margin-top:0;font-size:.84rem">Everything currently allocated in the saved level-50 build: 10 active skills (9 slotted skill gems + 1 item/weapon-granted skills) + 17 support gems across 10 groups.</p><div class="allocated-grid"><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/viper_strike.webp" alt="Viper Strike icon" loading="lazy"></div><div><div class="allocated-title">Viper Strike</div><div class="muted allocated-sublabel">Main skill group · Lv 12 · Q0</div><div class="allocated-role">Main poison attack. Ambush dashes in and triggers Virulent Burst; used for single target and as a pack finisher.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/deadly_poison_ii.webp" alt="Deadly Poison II icon" loading="lazy"></span><div><div class="allocated-support-name">Deadly Poison II <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">+100% poison magnitude</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/swift_affliction_ii.webp" alt="Swift Affliction II icon" loading="lazy"></span><div><div class="allocated-support-name">Swift Affliction II <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">+30% damage over time and +30% damaging ailment effect</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/escalating_poison.webp" alt="Escalating Poison icon" loading="lazy"></span><div><div class="allocated-support-name">Escalating Poison <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">+1 poison stack, 20% shorter poison duration</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/shroud.webp" alt="Shroud icon" loading="lazy"></div><div><div class="allocated-title">Shroud</div><div class="muted allocated-sublabel">Stealth / Ambush mobility · Lv 4 · Q0</div><div class="allocated-role">Enters Stealth, dashes, Blinds nearby enemies, creates a Shade, and enables Ambush attacks. Kept low level to reduce Mana cost.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/magnified_area_i.webp" alt="Magnified Area I icon" loading="lazy"></span><div><div class="allocated-support-name">Magnified Area I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Increases Shroud area</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/conceal.webp" alt="Conceal icon" loading="lazy"></span><div><div class="allocated-support-name">Conceal <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Adds Darkness / stealth utility</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/blade_of_night.webp" alt="Blade of Night icon" loading="lazy"></div><div><div class="allocated-title">Blade of Night</div><div class="muted allocated-sublabel">Ambush clear · Lv 12 · Q0</div><div class="allocated-role">Ambushing dagger sweep that clears packs and applies Engulfed in Darkness for Shadow Extraction.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/rapid_attacks_i.webp" alt="Rapid Attacks I icon" loading="lazy"></span><div><div class="allocated-support-name">Rapid Attacks I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Faster attacks</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/momentum.webp" alt="Momentum icon" loading="lazy"></span><div><div class="allocated-support-name">Momentum <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Attack speed / movement utility</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/shadow_extraction.webp" alt="Shadow Extraction icon" loading="lazy"></div><div><div class="allocated-title">Shadow Extraction</div><div class="muted allocated-sublabel">Shades / boss burst · Lv 12 · Q0</div><div class="allocated-role">Consumes Engulfed in Darkness to create Shades that backstab; use 1-3 times on bosses while Shroud recharges.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/rapid_attacks_i.webp" alt="Rapid Attacks I icon" loading="lazy"></span><div><div class="allocated-support-name">Rapid Attacks I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Faster attacks</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/close_combat_i.webp" alt="Close Combat I icon" loading="lazy"></span><div><div class="allocated-support-name">Close Combat I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">More damage at close range</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/ethereal_knives.webp" alt="Ethereal Knives icon" loading="lazy"></div><div><div class="allocated-title">Ethereal Knives</div><div class="muted allocated-sublabel">Ranged Impale alternative · Lv 12 · Q0</div><div class="allocated-role">Throw knives from Stealth to apply Spectral Impales without breaking Stealth; alternative to Shrapnel Trap.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/longshot_i.webp" alt="Longshot I icon" loading="lazy"></span><div><div class="allocated-support-name">Longshot I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Damage at range</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/ricochet_i.webp" alt="Ricochet I icon" loading="lazy"></span><div><div class="allocated-support-name">Ricochet I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Projectile chain/ricochet</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/shrapnel_trap.webp" alt="Shrapnel Trap icon" loading="lazy"></div><div><div class="allocated-title">Shrapnel Trap</div><div class="muted allocated-sublabel">Impale stacking · Lv 12 · Q0</div><div class="allocated-role">Throw 1-4 traps from Stealth to stack Impales for Viper Strike / Freezing Trap detonation.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/brutality_i.webp" alt="Brutality I icon" loading="lazy"></span><div><div class="allocated-support-name">Brutality I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Physical damage support</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/rearm_i.webp" alt="Rearm I icon" loading="lazy"></span><div><div class="allocated-support-name">Rearm I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Hazard rearm utility</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/freezing_trap.webp" alt="Freezing Trap icon" loading="lazy"></div><div><div class="allocated-title">Freezing Trap</div><div class="muted allocated-sublabel">Impale detonation · Lv 12 · Q0</div><div class="allocated-role">Consumes Impales to create ice bursts and freeze; use 1-2 times on tougher enemies.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/ice_bite_i.webp" alt="Ice Bite I icon" loading="lazy"></span><div><div class="allocated-support-name">Ice Bite I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Cold / freeze support</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/whispers_of_the_damned.webp" alt="Whispers of the Damned icon" loading="lazy"></div><div><div class="allocated-title">Whispers of the Damned</div><div class="muted allocated-sublabel">Empower opener · Lv 12 · Q0</div><div class="allocated-role">Warcry that links enemies and empowers subsequent attacks with extra Chaos damage; does not break Stealth.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/magnified_area_i.webp" alt="Magnified Area I icon" loading="lazy"></span><div><div class="allocated-support-name">Magnified Area I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Increases warcry area</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/shadow_assault.webp" alt="Shadow Assault icon" loading="lazy"></div><div><div class="allocated-title">Shadow Assault</div><div class="muted allocated-sublabel">Ambush burst · Lv 12 · Q0</div><div class="allocated-role">Ambushing strike that repeats its final strike with Crescendo II and has Shades dash through the target.</div></div></div><div class="allocated-supports"><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/crescendo_ii.webp" alt="Crescendo II icon" loading="lazy"></span><div><div class="allocated-support-name">Crescendo II <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">Repeats final strike</div></div></div><div class="allocated-support"><span class="allocated-support-icon"><img class="allocated-support-img" src="skill_icons/close_combat_i.webp" alt="Close Combat I icon" loading="lazy"></span><div><div class="allocated-support-name">Close Combat I <span class="muted">Lv 1 · Q0 · Support</span></div><div class="allocated-role">More damage at close range</div></div></div></div></article><article class="allocated-group"><div class="allocated-head"><div class="allocated-active-icon"><img class="allocated-active-img" src="skill_icons/dagger_stab.webp" alt="Dagger Stab icon" loading="lazy"></div><div><div class="allocated-title">Dagger Stab</div><div class="muted allocated-sublabel">Weapon default attack · Lv 12 · Q0</div><div class="allocated-role">Free weapon default skill. Optional filler/straggler kill or trap trigger; no support gems allocated.</div></div></div><div class="allocated-supports"><div class="muted">No support gems allocated.</div></div></article></div></section>
+<section class="panel section"><h2>Skill order - clear and single target</h2><p class="muted" style="margin-top:0;font-size:.84rem">Maxroll-style rotation order with skill and support icons. The allocated gem list is in the separate section above; hover a gem pill for its role.</p><div class="skill-order-grid"><article class="skill-plan"><div class="skill-plan-head"><h3>Clear</h3><span class="badge">4 steps</span></div><p class="skill-summary">Use Shroud to enter Stealth, Ambush with Blade of Night to clear packs and apply Engulfed in Darkness, then use Shadow Extraction on survivors.</p><div class="rotation-step"><div class="rotation-num">1</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/shroud.webp" alt="Shroud icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Shroud</strong><span class="muted">Lv 4 · Enter Stealth / move between packs</span></div><div class="gem-row"><span class="gem-pill active" title="Enter Stealth; Ambush kill resets cooldown"><img class="gem-icon-img" src="skill_icons/shroud.webp" alt="Shroud icon" loading="lazy"><span>Shroud</span></span><span class="gem-pill support" title="Larger area"><img class="gem-icon-img" src="skill_icons/magnified_area_i.webp" alt="Magnified Area I icon" loading="lazy"><span>Magnified Area I</span></span><span class="gem-pill support" title="Stealth/Darkness utility"><img class="gem-icon-img" src="skill_icons/conceal.webp" alt="Conceal icon" loading="lazy"><span>Conceal</span></span></div><div class="rotation-text"><span class="tag">Use</span>Use Shroud to enter Stealth and position before the pack. An Ambush kill resets Shroud so you can chain packs.</div></div></div><div class="rotation-step"><div class="rotation-num">2</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/blade_of_night.webp" alt="Blade of Night icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Blade of Night</strong><span class="muted">Lv 12 · Ambush clear</span></div><div class="gem-row"><span class="gem-pill active" title="Ambush clears packs and applies Engulfed in Darkness"><img class="gem-icon-img" src="skill_icons/blade_of_night.webp" alt="Blade of Night icon" loading="lazy"><span>Blade of Night</span></span><span class="gem-pill support" title="Faster attacks"><img class="gem-icon-img" src="skill_icons/rapid_attacks_i.webp" alt="Rapid Attacks I icon" loading="lazy"><span>Rapid Attacks I</span></span><span class="gem-pill support" title="Attack speed / movement utility"><img class="gem-icon-img" src="skill_icons/momentum.webp" alt="Momentum icon" loading="lazy"><span>Momentum</span></span></div><div class="rotation-text"><span class="tag">Use</span>Ambush from Stealth into the pack. Blade of Night sweeps the group and applies Engulfed in Darkness.</div></div></div><div class="rotation-step"><div class="rotation-num">3</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/shadow_extraction.webp" alt="Shadow Extraction icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Shadow Extraction</strong><span class="muted">Lv 12 · Finish survivors</span></div><div class="gem-row"><span class="gem-pill active" title="Consumes Engulfed in Darkness; creates Shades"><img class="gem-icon-img" src="skill_icons/shadow_extraction.webp" alt="Shadow Extraction icon" loading="lazy"><span>Shadow Extraction</span></span><span class="gem-pill support" title="Faster attacks"><img class="gem-icon-img" src="skill_icons/rapid_attacks_i.webp" alt="Rapid Attacks I icon" loading="lazy"><span>Rapid Attacks I</span></span><span class="gem-pill support" title="Close-range damage"><img class="gem-icon-img" src="skill_icons/close_combat_i.webp" alt="Close Combat I icon" loading="lazy"><span>Close Combat I</span></span></div><div class="rotation-text"><span class="tag">Use</span>If anything survives the Ambush, use Shadow Extraction to consume Engulfed in Darkness and create Shades that finish the target.</div></div></div><div class="rotation-step"><div class="rotation-num">4</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/dagger_stab.webp" alt="Dagger Stab icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Dagger Stab</strong><span class="muted">Lv 12 · Optional filler / trap trigger</span></div><div class="gem-row"><span class="gem-pill active" title="Weapon default attack; no supports"><img class="gem-icon-img" src="skill_icons/dagger_stab.webp" alt="Dagger Stab icon" loading="lazy"><span>Dagger Stab</span></span></div><div class="rotation-text"><span class="tag">Use</span>Optional filler to finish stragglers or trigger traps while moving; repeat the loop when Shroud is ready.</div></div></div></article><article class="skill-plan"><div class="skill-plan-head"><h3>Single Target</h3><span class="badge">9 steps</span></div><p class="skill-summary">Empower with Whispers of the Damned, enter Stealth with Shroud, stack Impales with Shrapnel Trap (or Ethereal Knives), detonate with Freezing Trap, then Ambush with Viper Strike and Shadow Assault.</p><div class="rotation-step"><div class="rotation-num">1</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/whispers_of_the_damned.webp" alt="Whispers of the Damned icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Whispers of the Damned</strong><span class="muted">Lv 12 · Empower opener</span></div><div class="gem-row"><span class="gem-pill active" title="Empowers subsequent attacks with extra Chaos damage"><img class="gem-icon-img" src="skill_icons/whispers_of_the_damned.webp" alt="Whispers of the Damned icon" loading="lazy"><span>Whispers of the Damned</span></span><span class="gem-pill support" title="Larger warcry area"><img class="gem-icon-img" src="skill_icons/magnified_area_i.webp" alt="Magnified Area I icon" loading="lazy"><span>Magnified Area I</span></span></div><div class="rotation-text"><span class="tag">Use</span>Cast before the burst to empower subsequent attacks. It does not break Stealth.</div></div></div><div class="rotation-step"><div class="rotation-num">2</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/shroud.webp" alt="Shroud icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Shroud</strong><span class="muted">Lv 4 · Enter Stealth</span></div><div class="gem-row"><span class="gem-pill active" title="Enter Stealth; traps placed in Stealth do not break it"><img class="gem-icon-img" src="skill_icons/shroud.webp" alt="Shroud icon" loading="lazy"><span>Shroud</span></span><span class="gem-pill support" title="Larger area"><img class="gem-icon-img" src="skill_icons/magnified_area_i.webp" alt="Magnified Area I icon" loading="lazy"><span>Magnified Area I</span></span><span class="gem-pill support" title="Stealth/Darkness utility"><img class="gem-icon-img" src="skill_icons/conceal.webp" alt="Conceal icon" loading="lazy"><span>Conceal</span></span></div><div class="rotation-text"><span class="tag">Use</span>Enter Stealth and close to medium range before the Ambush sequence.</div></div></div><div class="rotation-step"><div class="rotation-num">3</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/shrapnel_trap.webp" alt="Shrapnel Trap icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Shrapnel Trap</strong><span class="muted">Lv 12 · Stack Impale (1-4x)</span></div><div class="gem-row"><span class="gem-pill active" title="Stack Impale from Stealth"><img class="gem-icon-img" src="skill_icons/shrapnel_trap.webp" alt="Shrapnel Trap icon" loading="lazy"><span>Shrapnel Trap</span></span><span class="gem-pill support" title="Physical damage"><img class="gem-icon-img" src="skill_icons/brutality_i.webp" alt="Brutality I icon" loading="lazy"><span>Brutality I</span></span><span class="gem-pill support" title="Hazard rearm utility"><img class="gem-icon-img" src="skill_icons/rearm_i.webp" alt="Rearm I icon" loading="lazy"><span>Rearm I</span></span></div><div class="rotation-text"><span class="tag">Use</span>Throw 1-4 Shrapnel Traps while in Stealth to stack Impales on the boss.</div></div></div><div class="rotation-step"><div class="rotation-num">4</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/ethereal_knives.webp" alt="Ethereal Knives icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Ethereal Knives</strong><span class="muted">Lv 12 · Alternative Impale (1-2x)</span></div><div class="gem-row"><span class="gem-pill active" title="Ranged Spectral Impale from Stealth"><img class="gem-icon-img" src="skill_icons/ethereal_knives.webp" alt="Ethereal Knives icon" loading="lazy"><span>Ethereal Knives</span></span><span class="gem-pill support" title="Ranged damage"><img class="gem-icon-img" src="skill_icons/longshot_i.webp" alt="Longshot I icon" loading="lazy"><span>Longshot I</span></span><span class="gem-pill support" title="Projectile ricochet"><img class="gem-icon-img" src="skill_icons/ricochet_i.webp" alt="Ricochet I icon" loading="lazy"><span>Ricochet I</span></span></div><div class="rotation-text"><span class="tag">Use</span>Alternative to Shrapnel Trap: throw Ethereal Knives 1-2 times from Stealth to apply Spectral Impales without breaking Stealth.</div></div></div><div class="rotation-step"><div class="rotation-num">5</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/freezing_trap.webp" alt="Freezing Trap icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Freezing Trap</strong><span class="muted">Lv 12 · Detonate Impales (1-2x)</span></div><div class="gem-row"><span class="gem-pill active" title="Extracts Impales for ice bursts and freeze"><img class="gem-icon-img" src="skill_icons/freezing_trap.webp" alt="Freezing Trap icon" loading="lazy"><span>Freezing Trap</span></span><span class="gem-pill support" title="Cold / freeze support"><img class="gem-icon-img" src="skill_icons/ice_bite_i.webp" alt="Ice Bite I icon" loading="lazy"><span>Ice Bite I</span></span></div><div class="rotation-text"><span class="tag">Use</span>Use 1-2 Freezing Traps on tougher enemies to consume Impales and create ice bursts.</div></div></div><div class="rotation-step"><div class="rotation-num">6</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/viper_strike.webp" alt="Viper Strike icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Viper Strike</strong><span class="muted">Lv 12 · Ambush single-target attack</span></div><div class="gem-row"><span class="gem-pill active" title="Ambush triggers Virulent Burst"><img class="gem-icon-img" src="skill_icons/viper_strike.webp" alt="Viper Strike icon" loading="lazy"><span>Viper Strike</span></span><span class="gem-pill support" title="+100% poison magnitude"><img class="gem-icon-img" src="skill_icons/deadly_poison_ii.webp" alt="Deadly Poison II icon" loading="lazy"><span>Deadly Poison II</span></span><span class="gem-pill support" title="DoT damage / ailment effect"><img class="gem-icon-img" src="skill_icons/swift_affliction_ii.webp" alt="Swift Affliction II icon" loading="lazy"><span>Swift Affliction II</span></span><span class="gem-pill support" title="+1 poison stack"><img class="gem-icon-img" src="skill_icons/escalating_poison.webp" alt="Escalating Poison icon" loading="lazy"><span>Escalating Poison</span></span></div><div class="rotation-text"><span class="tag">Use</span>Ambush from Stealth with Viper Strike; it triggers Virulent Burst and detonates the trap setup.</div></div></div><div class="rotation-step"><div class="rotation-num">7</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/shadow_assault.webp" alt="Shadow Assault icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Shadow Assault</strong><span class="muted">Lv 12 · Ambush burst / Shades</span></div><div class="gem-row"><span class="gem-pill active" title="Ambush burst; Crescendo II repeats final strike"><img class="gem-icon-img" src="skill_icons/shadow_assault.webp" alt="Shadow Assault icon" loading="lazy"><span>Shadow Assault</span></span><span class="gem-pill support" title="Repeats final strike"><img class="gem-icon-img" src="skill_icons/crescendo_ii.webp" alt="Crescendo II icon" loading="lazy"><span>Crescendo II</span></span><span class="gem-pill support" title="Close-range damage"><img class="gem-icon-img" src="skill_icons/close_combat_i.webp" alt="Close Combat I icon" loading="lazy"><span>Close Combat I</span></span></div><div class="rotation-text"><span class="tag">Use</span>Ambush in with Shadow Assault. Crescendo II repeats the final strike and existing Shades repeat the dash.</div></div></div><div class="rotation-step"><div class="rotation-num">8</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/blade_of_night.webp" alt="Blade of Night icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Blade of Night</strong><span class="muted">Lv 12 · Apply Engulfed in Darkness</span></div><div class="gem-row"><span class="gem-pill active" title="Applies Engulfed in Darkness"><img class="gem-icon-img" src="skill_icons/blade_of_night.webp" alt="Blade of Night icon" loading="lazy"><span>Blade of Night</span></span><span class="gem-pill support" title="Faster attacks"><img class="gem-icon-img" src="skill_icons/rapid_attacks_i.webp" alt="Rapid Attacks I icon" loading="lazy"><span>Rapid Attacks I</span></span><span class="gem-pill support" title="Attack speed / movement utility"><img class="gem-icon-img" src="skill_icons/momentum.webp" alt="Momentum icon" loading="lazy"><span>Momentum</span></span></div><div class="rotation-text"><span class="tag">Use</span>One hit to apply Engulfed in Darkness for Shadow Extraction.</div></div></div><div class="rotation-step"><div class="rotation-num">9</div><div class="rotation-icon"><img class="rotation-icon-img" src="skill_icons/shadow_extraction.webp" alt="Shadow Extraction icon" loading="lazy"></div><div class="rotation-body"><div class="rotation-head"><strong>Shadow Extraction</strong><span class="muted">Lv 12 · Create Shades (1-3x)</span></div><div class="gem-row"><span class="gem-pill active" title="Consumes Engulfed in Darkness; creates Shades"><img class="gem-icon-img" src="skill_icons/shadow_extraction.webp" alt="Shadow Extraction icon" loading="lazy"><span>Shadow Extraction</span></span><span class="gem-pill support" title="Faster attacks"><img class="gem-icon-img" src="skill_icons/rapid_attacks_i.webp" alt="Rapid Attacks I icon" loading="lazy"><span>Rapid Attacks I</span></span><span class="gem-pill support" title="Close-range damage"><img class="gem-icon-img" src="skill_icons/close_combat_i.webp" alt="Close Combat I icon" loading="lazy"><span>Close Combat I</span></span></div><div class="rotation-text"><span class="tag">Use</span>Use 1-3 times on bosses after Engulfed in Darkness. Repeat from Shroud when it comes off cooldown.</div></div></div><div class="plan-notes"><strong>Notes</strong><ul><li>Shroud is the allocated Stealth skill; Ambush is the attack-from-Stealth mechanic that Shroud enables.</li><li>The saved level-50 build uses all 9 skill gem slots plus two item/weapon-granted skills (Dagger Stab and Serpent Bearer) = 11 active skills.</li><li>Ethereal Knives is an alternative to Shrapnel Trap; use one or the other in the Impale step.</li><li>Gems are treated as campaign drops/uncut gems and are not counted in the 10 ex gear budget.</li></ul></div></article></div></section>
+
+<div class="grid grid-2 section">
+  <section class="panel">
+    <h2>Ascendancy</h2>
+    <table>
+      <thead><tr><th class="num">Pts</th><th>Path</th><th>Why</th></tr></thead>
+      <tbody><tr><td class="num">2</td><td>#42596 Poison Damage -&gt; #22050 Lethal Venom</td><td>Poisons deal damage 30% faster; 50% chance on expiry to re-inflict as 16s Necrotic Poison.</td></tr><tr><td class="num">2</td><td>#49159 Crit vs Unique -&gt; #12799 Reaper&#x27;s Touch</td><td>15% more damage vs Rare/Unique enemies; gains Reaper&#x27;s Touch stacks from slain Rare/Unique enemies.</td></tr></tbody>
+    </table>
+    <p class="muted" style="font-size:.82rem;margin:10px 0 0"><strong>Next points:</strong> #25344 Reduced Enemy Detection Range -&gt; #11312 Into the Shadows -&gt; #40007 Movement Speed while Stealthed -&gt; #63282 Dark Fortune (4 points, third trial).</p>
+  </section>
+
+  <section class="panel">
+    <h2>Key passive notables</h2>
+    <div class="meta-row"><span class="badge">Low Tolerance</span><span class="badge">Leeching Toxins</span><span class="badge">Crippling Toxins</span><span class="badge">Building Toxins</span><span class="badge">Blighted Blade</span><span class="badge">Assassinate</span><span class="badge">From the Shadows</span><span class="badge">Nimble Hands</span><span class="badge">Shadewalk</span><span class="badge">Adrenaline Rush</span><span class="badge">Reaping</span></div>
+    <p class="muted" style="font-size:.82rem;margin:12px 0 0">Campaign-ready version with physical-damage daggers, Plaguefinger and Icefang Orbit; all items usable at level 50</p>
+  </section>
+</div>
+
+<section class="panel section callout">
+  <h2>Red-text gate — not counted in the panel (ad1308b83ef9)</h2>
+  <p style="margin-top:0">PoB2 flags these mechanics as unparsed. Optimization was stopped until the player confirms the mechanics and protected slots.</p>
+  <h3>Core suspects</h3>
+  <ul class="clean"><li><strong>Assassin: Lethal Venom</strong> — Non-Necrotic Poison limit and 50% chance to re-inflict as 16s Necrotic Poison on expiry are not parsed by PoB2 (DPS/mechanics uncertain).</li><li><strong>Assassin: Reaper&#x27;s Touch</strong> — Gain 1 Reaper&#x27;s Touch per Power of slain Rare/Unique enemies is not parsed (panel likely understated; native config hint conditionEnemyRareOrUnique).</li></ul>
+  <h3 style="margin-top:12px">Other impactful unparsed lines</h3>
+  <ul class="clean"><li>Assassinate: 10% increased Critical Hit Chance against targets on Low Life (native config hint conditionEnemyLowLife)</li><li>Assassinate: Recover 10 Mana when you Kill an Enemy with a Critical Hit</li><li>Blighted Blade: 50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills</li><li>Crippling Toxins: 25% chance for Attacks to Maim on Hit against Poisoned Enemies (native config hint conditionEnemyMaimed)</li><li>From the Shadows: 30% increased Damage with Ambushing Skills</li><li>Leeching Toxins: Recover 3% of maximum Life on Killing a Poisoned Enemy</li><li>Demon Slicer: Ambushing Hits with this Weapon inflict Corrupted Blood equal to 22% of Damage dealt</li><li>Maelström Razor: Ambushing Strikes are Lunaris Boosted</li></ul>
+</section>
+
+<div class="grid grid-2 section">
+  <section class="panel callout info">
+    <h2>Caveats and assumptions</h2>
+    <ul class="clean"><li>Every equipped item has a required level of 50 or lower and the final PoB2 build has no attribute/requirement warnings.</li><li>PoB2 applies the endgame -60% resistance penalty even at level 50; the tool warns to calibrate resistancePenalty for the current campaign act.</li><li>Deflection/EHP weighting: raw max hit is 1,219 Physical / 1,219 Elemental; Total EHP 1,333 includes small evade/deflect weighting.</li><li>Mana is sustainable at +0 gem level; Viper Strike hits the OOM redline at +2 gem level (max sustainable delta +1).</li><li>Campaign Spirit (+100 total) is not allocated in this baseline; no persistent Spirit buffs are enabled.</li><li>Gems are treated as campaign drops/uncut gems and are not counted in the 10 ex gear budget.</li></ul>
+  </section>
+  <section class="panel callout good">
+    <h2>Upgrade priorities</h2>
+    <ul class="clean"><li>Raise Fire and Lightning resistance first with campaign/self-found rares, runes, and charms before maps.</li><li>Replace self-found amulet/belt with cap-res + life/attribute rares.</li><li>Add the 4th support socket with a Greater Jeweller&#x27;s Orb.</li><li>Add Despair or Assassin&#x27;s Mark once intelligence/gear supports it.</li><li>Upgrade weapons toward higher flat elemental/physical damage and attack speed.</li></ul>
+  </section>
+</div>
+
+<section class="panel section">
+  <h2>Passive tree visual</h2>
+  <img class="tree-img" src="shadow_assassin_l50_10ex_tree_en.svg" alt="English passive tree overview for the level 50 Shadow Assassin">
+  <p class="muted" style="font-size:.8rem;margin:8px 0 0">English overview of the selected clusters and Ascendancy. The original PoB2 tree export files are kept in <code>builds/</code> if needed.</p>
+</section>
+
+<p class="footer">Generated in English from <code>shadow_assassin_l50_10ex.xml</code>, <code>shadow_assassin_l50_10ex_summary.json</code>, and <code>shadow_assassin_l50_10ex_meta.json</code>. Generated at 2027-01-01T06:45:55Z.</p>
+</div>
+</body>
+</html>
