@@ -6,6 +6,14 @@
 - Speaks **English** — reply in English; no need to mirror Chinese realm/UI terms unless quoting the CN client.
 - League context: *Conquerors of Wraeclast* (PoE2 1.0).
 
+## Efficiency
+
+- Finish a lookup in one round trip: batch fetch + parse + stats (floor/median/conversion) in a single shell call; don't spend extra calls on unsolicited verification or comparisons.
+- Price queries: one `pob2 trade search` with all filters, report source/age/staleness. Cross-check only if the number looks anomalous.
+- Test the real command before reading `--help` (e.g. `poe2brain wiki community "Inscribed Ultimatum"`); consult help only for unknown flags. Wiki access: `poe2brain wiki {community,search,mechanic,base,unique,gem,patches}`.
+- Prefer local SQLite/poe2brain/wiki over web; parallelize independent calls via codemode `Promise.allSettled`.
+- Keep tool output small: parse/filter inline, use targeted reads, avoid dumping large compressed blocks.
+
 ## Tools first: do not use raw web search for PoE2 data
 
 This workspace ships local PoE2 tooling that already queries live market and game data. Use these tools instead of `web_search`, browsing, or fetching raw pages for PoE2 prices, currency conversion rates, market listings, meta builds, item/stat data, or gamedata lookups.
@@ -31,7 +39,6 @@ uv run --offline poe2brain econ history "Divine Orb" --json # price history
 
 - Quotes are live and cache-bounded (`fetched_at`, `data_age_seconds`, `ttl_seconds`, `stale`); re-run rather than reusing old numbers in later turns.
 - Report the league, source, timestamp/age, and whether the snapshot was stale.
-- Realm is **international** (player confirmed); only ask if a query is clearly realm-specific and the data disagrees.
 - Do not persist market quotes into notes or docs for reuse.
 
 ### Pricing any base / rare item at a level (`pob2 trade search`)
